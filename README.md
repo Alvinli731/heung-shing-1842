@@ -1,6 +1,6 @@
 # 香城中學：六點四十二分
 
-**[直接試玩（免費、免登入）](https://heung-shing-1842.guidingdandelion6.chatgpt.site)**
+**[直接試玩（免費、免登入）](https://alvinli731.github.io/heung-shing-1842/)**
 
 一個用廣東話寫嘅單人網頁推理遊戲。香城中學校慶夜，頒獎之前，廣播突然播出一句「認錯」。你係校刊值日生，要比對口供同證物，決定成件事應該點樣寫。
 
