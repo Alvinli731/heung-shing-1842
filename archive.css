@@ -1,4 +1,4 @@
-@font-face{font-family:Archive;src:url(art/type.woff) format('woff');font-weight:700;font-display:swap}
+@font-face{font-family:Archive;src:url(art/type.woff?v=7) format('woff');font-weight:700;font-display:swap}
 :root{
   color-scheme:dark;
   --cream:#fff3dc;

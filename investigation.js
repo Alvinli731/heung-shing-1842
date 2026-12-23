@@ -1,9 +1,6 @@
 'use strict';
 const $ = (s,root=document) => root.querySelector(s);
 const main=$('main'), bar=$('#bar'), modal=$('dialog');
-const ids=Object.keys(cases);
-// Match the rows in the portrait sheet regardless of the order of the case scripts.
-const portraitRows={school:0,cinema:1,ferry:2};
 const icons={
   pin:'<path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.6"/>',
   book:'<path d="M2 5q5-2 10 1 5-3 10-1v15q-5-2-10 1-5-3-10-1zM12 6v15"/>',
@@ -24,57 +21,40 @@ const btn = (action,body,cls='',attrs='') => `<button type="button" data-do="${a
 const heading = (small,big) => `<div class="heading"><div class="eyebrow">${small}</div><h1>${big}</h1></div>`;
 const join = (list,fn) => list.map(fn).join('');
 const marker = n => String(n).padStart(2,'0');
-let game,id,s,question,pair=[],persistent=true;
-const cache={};
-const key=()=>`hc-trial-v1-${id}`;
-function fresh(){
-  return {tab:'start',found:[],done:[],place:0,who:0,order:[],suspect:null,proof:[],ending:null};
-}
-function save(){
-  if(!game)return;
-  cache[id]=s;
-  try {localStorage.setItem(key(), JSON.stringify(s))} catch {persistent=false}
-}
+Object.assign(icons,{
+ map:'<path d="M2 5l7-3 6 3 7-3v17l-7 3-6-3-7 3zM9 2v17m6-14v17"/>',
+ clock:'<circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/>',
+ lock:'<rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 1 1 8 0v3m-4 4v3"/>',
+ bulb:'<path d="M9 18c0-5-4-4-4-9a7 7 0 1 1 14 0c0 5-4 4-4 9ZM10 21h4"/>'
+});
+let game,id,s,question,pair=[];
+const pending=()=>game.required.filter(k=>!s.done.includes(k));
 function route(){
-  modal.close();
-  id=location.hash.slice(1);
-  game=ids.includes(id)?cases[id]:null;
-  if(game){
-    s=cache[id];
-    if(!s) try{s=JSON.parse(localStorage.getItem(key()))}catch{persistent=false}
-    s=s||fresh();
-  }
-  render();
+ modal.close(); stopVoice();
+ id=location.hash.slice(1);
+ game=ids.includes(id)&&unlocked(id)?cases[id]:null;
+ if(game){s=read(id);selected=id;warmArt()}
+ else if(id){history.replaceState(null,'',location.pathname+location.search)}
+ render();mix();
 }
 function jump(tab){
-  s.tab=tab;
-  render();
+ stopVoice();s.tab=tab;render();mix();
 }
 function render(top=true){
-  save();
-  const home=!game;
-  document.title=`${home?'選擇案件':game.title}｜香城探案錄`;
-  document.body.className=home?'home':'playing';
-  const logo=`<div class="brand"><img src="art/mark.svg" alt="">香城探案錄</div>`;
-  bar.innerHTML=(home?logo:btn('home',`${icon('back')}<span>${game.title}</span>`,'back','aria-label="返回選擇案件"'))+
-    `<div class="tools">${home?'':btn('notes',`${icon('folder')}筆記`)}
-     ${btn('help',`${icon('book')}<span>玩法指南</span>`,'help','aria-label="玩法指南"')}
-     <i></i>${soundButton()}</div>`;
-  if(home){
-    main.innerHTML=heading('CASE FILES','選擇案件')+
-      `<div class="cases">${join(ids,k=>{
-        const a=cases[k];
-        return `<a class="case" href="#${k}"><img src="art/${k}.webp" alt="">
-          <div class="caption"><div class="map">${icon('pin')}${a.location}</div>
-          <h2>${a.title}<svg aria-hidden="true" viewBox="0 0 38 16"><path d="M1 8h35M28 1l8 7-8 7" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></h2>
-          <p>${a.hook}</p></div></a>`;
-      })}</div><footer>所有人物、地點及案件純屬虛構</footer>`;
-  }else{
-    const tabs=[['room','room','口供室'],['search','search','現場搜證'],['report','pen','結案']];
-    const nav=['start','end'].includes(s.tab)?'':`<nav>${join(tabs,([key,ic,label])=>btn('tab '+key,icon(ic)+label,key===s.tab?'active':''))}</nav>`;
-    main.innerHTML=nav+({start:opening,room,search,report,end:reveal})[s.tab]();
-  }
-  if(top){window.scrollTo(0,0); main.focus({preventScroll:true})}
+ save();
+ document.title=`${game?game.title:'事務所'}｜香城私家偵探`;
+ document.body.className=game?'playing':'home';
+ const head=game?btn('home',icon('back')+`<span>${game.title}</span>`,'back','aria-label="返回事務所"'):`<div class="brand"><img src="art/mark.svg" alt="">香城私家偵探</div>`;
+ bar.innerHTML=head+`<div class="tools">${game?btn('notes',icon('folder')+'記事簿')+(!['fail','end'].includes(s.tab)?btn('hint',icon('bulb')+'<span>提示</span>','help','aria-label="搭檔提示"'):''):btn('files',icon('folder')+'<span>案件檔案</span>','help','aria-label="案件檔案"')}
+ ${btn('help',icon('book')+'<span>玩法指南</span>','help','aria-label="玩法指南"')}<i></i>${soundButton()}</div>`;
+ if(!game)main.innerHTML=office();
+ else{
+   const tabs=[['room','room','口供室'],['search','search','現場搜證'],['report','pen','結案']];
+   const nav=['start','end','fail'].includes(s.tab)?'':`<nav>${join(tabs,([key,ic,label])=>btn('tab '+key,icon(ic)+label,key===s.tab?'active':''))}</nav>`;
+   main.innerHTML=nav+({start:opening,room,search,report,end:reveal,fail:failure})[s.tab]();
+ }
+ if(!persistent)main.insertAdjacentHTML('afterbegin','<p role="alert">瀏覽器未開放儲存，重新載入會失去進度。</p>');
+ if(top){window.scrollTo(0,0);main.focus({preventScroll:true})}
 }
 function show(title,body,cls=''){
   modal.className=cls;
@@ -85,28 +65,25 @@ function show(title,body,cls=''){
 }
 function help(){
   show('玩法指南',`<div class="instructions">${join([
-    ['聽口供','揀一宗案，先聽齊三個人喺同一間房講嘅口供。'],
-    ['去現場搜證','揀地點，逐件打開現場物件。證物同口供都會記入筆記，隨時可以翻查。'],
+    ['聽口供','程朗擅長搵矛盾，沈澄負責查證。揀一個做主角，另一個會成為搭檔。先聽齊三個人喺同一間房講嘅口供。'],
+    ['去現場搜證','揀地點，直接撳畫面上嘅實物。三星或以下有微光，高難度可以用提示幫手。證物同口供都會記入筆記，隨時可以翻查。'],
     ['返房質問','揀人，再揀一句原話。用兩件證物一齊質問，留意辯解同插話。可以再問新口供，問錯幾多次都得。'],
     ['還原真相','查齊證物、問清楚關鍵口供，再按先後次序點選事件，指認犯案人同兩件證物。講過大話，未必就係犯案嗰個。']
   ],([title,line],i)=>`<section><b>${marker(i+1)}</b><div><h3>${title}</h3><p>${line}</p></div></section>`)}</div>
-  <p class="muted">${persistent?'三案獨立存檔。用同一個瀏覽器再揀同一宗案，就可以繼續。':'瀏覽器未開放儲存。進度只會保留到關閉或重新載入網頁。'}</p>
+  <p class="muted">${persistent?'七案獨立存檔。開局可揀兩宗九龍案，頭五宗各自破案後會開放下一區。提示同失敗次數會影響評級，唔會扣體力。':'瀏覽器未開放儲存。進度只會保留到關閉或重新載入網頁。'}</p>
   ${game?btn('reset',icon('reset')+'由頭再玩呢一案','sub'):btn('close','知道喇','primary wide')}`);
-}
-function face(i){
-  return `<span class="face" aria-hidden="true" style="background-position:${i*50}% ${portraitRows[id]*50}%"></span>`;
 }
 function person(i){
   const p=game.people[i];
   return `${face(i)}<span class="name">${p.name}<small>${p.role}</small></span>`;
 }
-function banner(label){
-  return `<section class="banner" style="--cover:url(art/${id}.webp)"><div class="map">${icon('pin')}${game.location} · ${game.room}</div><h1>${label}</h1><p>${game.intro}</p></section>`;
-}
 function opening(){
-  return banner('初次口供')+
-    `<div class="witnesses">${join(game.people,(p,i)=>`<section class="panel"><h3>${person(i)}</h3>${join(p.lines,line=>`<p>「${line}」</p>`)}</section>`)}</div>
-     <div class="actions">${btn('tab search','出發搜證'+icon('next'),'primary')}</div>`;
+ const r=partner(),v=id==='tape';
+ return `<section class="banner">${cover(id)}<div class="map">${icon('pin')}${game.location} · ${game.room}</div><h1>${game.title}</h1><p>${game.intro}</p></section>
+ <div class="partner">${portrait(r)}<div><small>${staff[r][0]}　·　${staff[r][1]}</small><p>${v?voices[r+'Intro']:world[id].pair[r==='m'?0:1]}</p></div>${v?btn('listen intro',icon('volume')+'聽口供','listen'):''}</div>
+ <div class="witnesses">${join(game.people,(p,i)=>`<section class="panel"><h3>${person(i)}${v?btn('listen '+tapeCast[i],icon('volume'),'hear',`aria-label="重聽${p.name}口供"`):''}</h3>${join(p.lines,line=>`<p>「${line}」</p>`)}</section>`)}</div>
+ ${v?'<div class="lesson">入門教學　·　先撳三道櫃門，再去收銀枱。返試音室揀一句原話，配兩件證物質問。只有便條受真假規則限制。</div>':''}
+ <div class="actions">${btn('tab search','出發搜證'+icon('next'),'primary')}</div>`;
 }
 function choosePeople(action,who){
   return `<div class="people">${join(game.people,(p,i)=>btn(action+' '+i,person(i),'panel',`aria-pressed="${i===who}"`))}</div>`;
@@ -133,42 +110,14 @@ function room(){
   const p=game.people[s.who];
   return `<section class="chapter"><div class="kicker">${icon('pin')}${game.location}</div><h1>${game.room}</h1>
     <p>三個人都喺度。先揀人，再揀一句原話，用兩件證物一齊質問。</p></section>
+    <div class="progress">關鍵口供　${game.required.length-pending().length} / ${game.required.length}　·　${pending().length?game.need:'可以開始重組經過。'}</div>
     ${choosePeople('who',s.who)}
     <section class="panel quotes"><h2>${p.name}嘅口供</h2>
-    ${join(lines(s.who),([ref,line,source])=>btn('ask '+ref,`<span><small>${source}</small>「${line}」</span>${icon('right')}`,'quote'))}</section>
+    ${join(lines(s.who),([ref,line,source])=>btn('ask '+ref,`<span><small>${source}${s.log.some(q=>q.ref===ref&&q.success)?' · 已核對':''}</small>「${line}」</span>${icon('right')}`,'quote'))}</section>
     <div class="actions">${btn('tab search',icon('search')+'去搜證','sub')}${btn('tab report','整理推理'+icon('next'),'sub')}</div>`;
 }
-function search(){
-  const place=game.places[s.place];
-  return `<section class="chapter"><div class="kicker">${icon('pin')}${game.location}</div><h1>現場搜證</h1><p>揀地點，打開物件仔細睇。已收集 ${s.found.length} / ${Object.keys(game.items).length} 件證物。</p></section>
-  <div class="searchgrid"><div class="places">${join(game.places,({name,items},i)=>btn('place '+i,`${name}<small>${items.filter(k=>s.found.includes(k)).length} / ${items.length}</small>`,'panel',`aria-pressed="${s.place===i}"`))}</div>
-  <section class="panel scene"><h2>${place.name}</h2><p>${place.scene}</p>
-  ${join(place.items,k=>btn('inspect '+k,`${icon('paper')}${game.items[k].title}${s.found.includes(k)?`<small>${icon('check')}已收錄</small>`:icon('right')}`,'object'))}</section></div>
-  <div class="actions">${btn('tab room','返'+game.room+icon('next'),'primary')}</div>`;
-}
-function detail(k){
-  const a=game.items[k];
-  return `<div class="item"><small>${a.kind}</small><p>${a.body}</p></div>`;
-}
-function inspect(k){
-  if(!s.found.includes(k))s.found.push(k);
-  render(false);
-  const next=game.places[s.place].items.find(x=>!s.found.includes(x));
-  show(game.items[k].title,detail(k)+`<div class="stamp">${icon('check')}已收錄入筆記</div><div class="actions">${btn('close','收好',next?'sub':'primary')}${next?btn('inspect '+next,'睇下一件'+icon('next'),'primary'):''}</div>`,'evidence');
-}
-function notes(){
-  show('調查筆記',`<div class="notes"><h3>${game.question}</h3><p>${game.intro}</p>
-    <h3>證物　${s.found.length} / ${Object.keys(game.items).length}</h3>
-    ${join(s.found,k=>`<details><summary>${game.items[k].title}</summary>${detail(k)}</details>`)||'<p>去現場打開物件，就可以收集證物。</p>'}
-    <h3>口供記錄</h3>
-    ${join(game.people,(p,i)=>`<details><summary>${p.name} · ${p.role}</summary>${join(lines(i),([ref,line,tag])=>`<small>${tag}</small><p>「${line}」</p>`)}</details>`)}
-    ${s.done.length?`<h3>質問記錄</h3>${join(s.done,key=>{
-      const ch=challenge(key);
-      return `<details><summary>${game.people[speaker(ch.line)].name} · ${quote(ch.line)}</summary>${dialogue(ch)}</details>`;
-    })}`:''}</div>`);
-}
 function dialogue(ch){
-  return `<p class="why"><small>你</small>${ch.why}</p>${join(ch.responses,([i,line])=>`<div class="response">${face(i)}<p><small>${game.people[i].name}${i!==speaker(ch.line)?' · 插話':''}</small>${line}</p></div>`)}`;
+  return `<p class="why"><small>${id==='tape'?'物證比對':staff[prefs.role][0]}</small>${ch.why}</p>${join(ch.responses,([i,line])=>`<div class="response">${face(i)}<p><small>${game.people[i].name}${i!==speaker(ch.line)?' · 插話':''}</small>${line}</p></div>`)}`;
 }
 function picker(arr,action){
   return `<div class="picker">${join(s.found,k=>`<div class="pick">
@@ -189,6 +138,7 @@ function samePair(a,b){return b.length===2 && a.every(k=>b.includes(k))}
 function answer(){
   const ch=game.challenges.find(c=>c.line===question && [c.pair,...(c.alternatives||[])].some(x=>samePair(x,pair)));
   const p=game.people[speaker(question)];
+  s.log.push({ref:question,pair:[...pair],success:ch?.id||null}); save();
   if(!ch){
     let miss=p.miss;
     if(id==='school' && question==='0:0' && pair.includes('splice'))miss='淨係睇到兩段時間，點知我嗰陣講緊咩？';
@@ -197,15 +147,17 @@ function answer(){
     if(id==='ferry' && question==='2:1' && pair.includes('gate'))miss='有話道閘開過，冇話邊個揸匙喎。';
     if(id==='ferry' && question==='1:1' && pair.includes('note'))miss='我係有覆過阿媽，你對過響鐘時間未？';
     if(id==='school' && question==='2:1' && pair.includes('play'))miss='張紙得個代碼，你點知佢代表啲咩？';
-    if(id==='school' && question==='2:1' && pair.includes('manual'))miss='本說明書講咁多種播法，知道今次係邊種咩？';
-    $('.feedback',modal).textContent=`${p.name}：「${miss}」　撳已揀嘅證物可以換。`;
+    if(id==='school' && question==='2:1' && pair.includes('splice'))miss='媒體庫講咁多種播法，知道今次係邊種咩？';
+    $('.feedback',modal).textContent=(id==='tape'?miss:`${p.name}：「${miss}」`)+'　撳已揀嘅證物可以換。';
     return;
   }
   const old=s.done.includes(ch.id);
   if(!old)s.done.push(ch.id);
   render(false);
+
   show(old?'重溫對話':'同場回應',`<blockquote>${p.name}：「${quote(question)}」</blockquote>
-    ${dialogue(ch)}<p class="muted">新舊口供都保留喺口供室同筆記。</p>${btn('close','繼續調查','primary wide')}`);
+    ${dialogue(ch)}<p class="muted">新舊口供都保留喺口供室同記事簿。</p>${btn('close','繼續調查','primary wide')}`);
+  if(ch.audio)speak([ch.audio]);
 }
 function toggle(arr,k,b,submit){
   const chosen=arr.includes(k);
@@ -224,95 +176,97 @@ function toggle(arr,k,b,submit){
   }
   save();
 }
-const proofPrompts={
-  school:'邊兩件證物對得上播出一刻嘅操作，同埋房內嘅人？',
-  cinema:'邊兩件證物可以由頂包嗰張紙，一路追到經手人？',
-  ferry:'配合口供，邊兩件證物可以確認響鐘嘅位置，同埋有幾多人掂到手柄？'
-};
+function eventOrder(){
+ if(!s.shuffle||s.shuffle.length!==game.events.length){
+  const a=game.events.map((_,i)=>i);
+  for(let i=a.length-1;i>0;i--){
+   const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];
+  }
+  if(a.every((v,i)=>v===i))a.reverse();
+  s.shuffle=a;save();
+ }
+ return s.shuffle;
+}
 function report(){
   const left=Object.keys(game.items).length-s.found.length;
-  const pending=game.required.some(k=>!s.done.includes(k));
+  const unfinished=game.required.some(k=>!s.done.includes(k));
   const title=`<section class="chapter"><div class="kicker">${game.title}</div><h1>結案推理</h1></section>`;
-  if(left||pending){
+  if(left||unfinished){
     return title+`<section class="panel lock"><h2>${game.question}</h2>
       <p>交答案之前，仲有以下資料要補返。</p>
       ${left?`<p>現場仲有 ${left} 件證物未睇。</p>${btn('tab search','繼續搜證'+icon('next'),'sub')}`:''}
-      ${pending?`<p>${game.need}</p>${btn('tab room','返'+game.room+icon('next'),'sub')}`:''}</section>`;
+      ${unfinished?`<p>${game.need}</p>${btn('tab room','返'+game.room+icon('next'),'sub')}`:''}</section>`;
   }
-  return title+`<section class="panel step"><h2><b>01</b>還原經過</h2><p>依時間順序撳四件事。再撳一次可以取消。</p>
-    <div class="order">${join([[2,0,3,1],[1,3,2,0],[3,0,2,1]][ids.indexOf(id)],i=>btn('order '+i,`<span>${s.order.includes(i)?s.order.indexOf(i)+1:''}</span>${game.events[i]}`,'',`aria-pressed="${s.order.includes(i)}"`))}</div>
+  return title+`<section class="panel step"><h2><b>01</b>還原經過</h2><p>依時間順序撳晒 ${game.events.length} 件事。再撳一次可以取消。</p>
+    <div class="order">${join(eventOrder(),i=>btn('order '+i,`<span>${s.order.includes(i)?s.order.indexOf(i)+1:''}</span>${game.events[i]}`,'',`aria-pressed="${s.order.includes(i)}"`))}</div>
     ${btn('clear',icon('reset')+'重新排序','clear')}</section>
+    ${game.choice?'<section class="panel step"><h2>'+game.choice.title+'</h2><div class="choices">'+join(game.choice.options,n=>btn('choice '+n,n+' 號櫃','sub','aria-pressed="'+(s.choice===n)+'"'))+'</div></section>':''}
     <section class="panel step"><h2><b>02</b>${game.question}</h2>${choosePeople('suspect',s.suspect)}</section>
-    <section class="panel step"><h2><b>03</b>支持指控嘅證物</h2><p>${proofPrompts[id]}再撳已揀嘅證物可以取消。</p>${picker(s.proof,'proof')}</section>
+    <section class="panel step"><h2><b>03</b>支持指控嘅證物</h2><p>${game.proofPrompt||proofPrompts[id]}再撳已揀嘅證物可以取消。</p>${picker(s.proof,'proof')}</section>
     <div class="submit">${feedback()}${btn('submit','提交推理'+icon('next'),'primary')}</div>`;
 }
 function judge(){
-  const fail=msg=>{
+  const incomplete=msg=>{
     const area=$('.feedback',main);
     area.textContent=msg;
     area.scrollIntoView({block:'center'});
   };
-  if(s.order.length<4)return fail('請先按次序揀晒四件事。');
-  if(s.suspect===null)return fail('仲未指認犯案嘅人。');
-  if(s.proof.length!==2)return fail('揀兩件證物支持你嘅指控。');
+  if(s.order.length<game.events.length)return incomplete('請先按次序揀晒啲事件。');
+  if(game.choice&&s.choice===null)return incomplete('仲未揀櫃號。');
+  if(s.suspect===null)return incomplete('仲未指認犯案嘅人。');
+  if(s.proof.length!==2)return incomplete('揀兩件證物支持你嘅指控。');
+  const fail=msg=>{s.reason=msg;s.failed++;jump('fail')};
+  if(game.choice&&s.choice!==game.choice.answer)return fail(game.choice.hint);
   if(s.order.some((n,i)=>n!==i))return fail('先後次序有出入。'+game.orderHint);
   if(s.suspect!==game.culprit)return fail(game.wrong[s.suspect]);
   if(!samePair(game.proof,s.proof)){
     const missing=game.proof.filter(k=>!s.proof.includes(k));
     return fail('人揀啱咗，但證據未夠。'+join(missing,k=>game.gaps[k]));
   }
-  jump('end');
-}
-function reveal(){
-  return `<article class="ending">${heading('CASE CLOSED','真相大白')}
-    <div class="panel"><h3>${person(game.culprit)}</h3>
-    ${join(game.reveal,([t,p],i)=>`<section><h2><b>${marker(i+1)}</b>${t}</h2><p>${p}</p></section>`)}
-    <aside id="after"><h2>後記</h2><p>${game.epilogue}</p>${game.choices?s.ending===null?join(game.choices,([t],i)=>btn('ending '+i,t,'sub')):`<p>${game.choices[s.ending][1]}</p>`:''}</aside></div>
-    <div class="actions">${btn('reset',icon('reset')+'重玩','sub')}${btn('home','選擇案件'+icon('next'),'primary')}</div></article>`;
-}
-let audio,playing=false;
-function soundButton(){
-  const label=playing?'關閉環境聲':'開啟環境聲';
-  return btn('sound',icon(playing?'volume':'mute'),'sound',`title="${label}" aria-label="${label}" aria-pressed="${playing}"`);
-}
-// Soft rain and distant sustained notes. Audio only starts on an explicit tap.
-async function sound(){
-  try{
-    if(!audio){
-      audio=new AudioContext();
-      const noise=audio.createBuffer(1,8*audio.sampleRate,audio.sampleRate);
-      const data=noise.getChannelData(0);
-      for(let i=0,v=0;i<data.length;i++){
-        v=v*.91+(Math.random()-.5)*.024;
-        data[i]=v;
-      }
-      const rain=audio.createBufferSource();
-      rain.buffer=noise; rain.loop=true; rain.connect(audio.destination);rain.start();
-      [110,164.81,220.4,261.63,329.63,493.88].forEach((f,i)=>{
-        const pad=audio.createOscillator(), gain=audio.createGain();
-        const wave=audio.createOscillator(), depth=audio.createGain();
-        gain.gain.value=depth.gain.value=.013/(1+i*.58);
-        wave.frequency.value=.03+i*.011; wave.connect(depth).connect(gain.gain);
-        pad.frequency.value=f; pad.connect(gain).connect(audio.destination);
-        pad.start();wave.start();
-      });
-    }
-    if(playing)await audio.suspend();
-    else await audio.resume();
-    playing=!playing;
-    $('.sound').outerHTML=soundButton();
-  }catch{show('環境聲','呢個瀏覽器未能播放環境聲，唔影響查案。')}
+  const grade=s.failed?(s.hints?'C':'B'):(s.hints?'A':'S');
+  const last=(s.failed?'重試 '+s.failed+' 次成功':'首次成功')+(s.hints?' · 用過提示':' · 無提示');
+  const best=s.record&&'SABC'.includes(s.record.grade)&&'SABC'.indexOf(grade)>'SABC'.indexOf(s.record.grade)?s.record.grade:grade;
+  s.record={last,grade:best,score:grade,wins:(s.record?.wins||0)+1,role:prefs.role};
+  s.step=0;jump('end');if(id==='tape')speak([prefs.role+'Win']);
 }
 document.addEventListener('click',e=>{
   const b=e.target.closest('button[data-do]');
   if(!b)return;
   const [act,k]=b.dataset.do.split(' ');
+  if(['sound','files','help','ask','reset'].includes(act))stopVoice();
+  if(!['mute','sound','stop','close'].includes(act))mix(true);
   switch(act){
-    case 'home': location.hash=''; break;
+    case 'role':prefs.role=k;store.write('hc-office',prefs);render(false);break;
+    case 'files':files();break;
+    case 'select':selectCase(k);break;
+    case 'file':modal.close();selectCase(k);$('.dossier').scrollIntoView({block:'nearest'});break;
+    case 'open':
+      if(!unlocked(k))break;
+      history.pushState(null,'','#'+k);route();
+      if(k==='tape'&&s.tab==='start')speak(openingAudio);break;
+    case 'hint':stopVoice();hint();break;
+    case 'compare':{
+      const art=b.previousElementSibling;
+      const flipped=art.classList.toggle('flipped');
+      b.setAttribute('aria-pressed',flipped);
+      b.textContent=flipped?'還原閉路電視原圖':'左右翻轉畫面';break;
+    }
+    case 'sample':speak(['drum']);break;
+    case 'listen':speak(k==='intro'?openingAudio:voices[k]?[k]:[k+'1',k+'2']);break;
+    case 'stop':stopVoice();break;
+    case 'mute':setMute();break;
+    case 'journal':notes(k);break;
+    case 'link':linkEvidence(k,b);break;
+    case 'choice':s.choice=+k;render(false);break;
+    case 'retry':jump('report');break;
+    case 'frame':advance();break;
+    case 'skip':advance(true);break;
+    case 'rerun':s.step=0;render();mix();if(id==='tape')speak([s.record.role+'Win']);break;
+    case 'home': if(s.tab==='end')selected=null;location.hash=''; break;
     case 'help': help();break;
     case 'sound': sound();break;
-    case 'close': modal.close();break;
-    case 'notes': notes();break;
+    case 'close': stopVoice();modal.close();break;
+    case 'notes': stopVoice();notes();break;
     case 'tab': modal.close();jump(k);break;
     case 'place':s.place=Number(k);render(false);break;
     case 'inspect':inspect(k);break;
@@ -336,8 +290,8 @@ document.addEventListener('click',e=>{
     case 'proof':toggle(s.proof,k,b);break;
     case 'submit': judge();break;
     case 'ending': s.ending=+k;render(false);$('#after').scrollIntoView();break;
-    case 'reset':show('由頭再玩？',`<p>會清除《${game.title}》嘅進度，其他案件唔受影響。</p><div class="actions">${btn('close','取消','sub')}${btn('restart','確認重玩','primary')}</div>`);break;
-    case 'restart':modal.close();s=fresh();render();break;
+    case 'reset':show('由頭再玩？',`<p>會清除《${game.title}》嘅進度，通關紀錄同其他案件唔受影響。</p><div class="actions">${btn('close','取消','sub')}${btn('restart','確認重玩','primary')}</div>`);break;
+    case 'restart':modal.close();s=fresh(s.record);jump("start");if(id==="tape")speak(openingAudio);break;
   }
 });
 window.addEventListener('hashchange',route);
