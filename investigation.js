@@ -32,9 +32,9 @@ const pending=()=>game.required.filter(k=>!s.done.includes(k));
 function route(){
  modal.close(); stopVoice();
  id=location.hash.slice(1);
- game=ids.includes(id)&&unlocked(id)?cases[id]:null;
+ game=!introStep&&ids.includes(id)&&unlocked(id)?cases[id]:null;
  if(game){s=read(id);selected=id;warmArt()}
- else if(id){history.replaceState(null,'',location.pathname+location.search)}
+ else if(id&&!introStep){history.replaceState(null,'',location.pathname+location.search)}
  render();mix();
 }
 function jump(tab){
@@ -42,12 +42,12 @@ function jump(tab){
 }
 function render(top=true){
  save();
- document.title=`${game?game.title:'事務所'}｜香城私家偵探`;
- document.body.className=game?'playing':'home';
+ document.title=`${game?game.title:introStep?'序章':'事務所'}｜香城私家偵探`;
+ document.body.className=game?'playing':introStep?'home onboarding':'home';
  const head=game?btn('home',icon('back')+`<span>${game.title}</span>`,'back','aria-label="返回事務所"'):`<div class="brand"><img src="art/mark.svg" alt="">香城私家偵探</div>`;
- bar.innerHTML=head+`<div class="tools">${game?btn('notes',icon('folder')+'記事簿')+(!['fail','end'].includes(s.tab)?btn('hint',icon('bulb')+'<span>提示</span>','help','aria-label="搭檔提示"'):''):btn('files',icon('folder')+'<span>案件檔案</span>','help','aria-label="案件檔案"')}
+ bar.innerHTML=head+`<div class="tools">${game?btn('notes',icon('folder')+'記事簿')+(!['fail','end'].includes(s.tab)?btn('hint',icon('bulb')+'<span>提示</span>','help','aria-label="搭檔提示"'):'') :introStep?'':btn('files',icon('folder')+'<span>案件檔案</span>','help','aria-label="案件檔案"')}
  ${btn('help',icon('book')+'<span>玩法指南</span>','help','aria-label="玩法指南"')}<i></i>${soundButton()}</div>`;
- if(!game)main.innerHTML=office();
+ if(!game)main.innerHTML=introStep==='choose'?chooseIntro():introStep==='commission'?commission():office();
  else{
    const tabs=[['room','room','口供室'],['search','search','現場搜證'],['report','pen','結案']];
    const nav=['start','end','fail'].includes(s.tab)?'':`<nav>${join(tabs,([key,ic,label])=>btn('tab '+key,icon(ic)+label,key===s.tab?'active':''))}</nav>`;
@@ -236,7 +236,17 @@ document.addEventListener('click',e=>{
   if(['sound','files','help','ask','reset'].includes(act))stopVoice();
   if(!['mute','sound','stop','close'].includes(act))mix(true);
   switch(act){
-    case 'role':prefs.role=k;store.write('hc-office',prefs);render(false);break;
+    case 'choose-intro':
+      if(!['m','f'].includes(k))break;
+      prefs.role=k;if(!replayIntro){prefs.introRoleChosen=true;store.write('hc-office',prefs)}introStep='commission';render();break;
+    case 'back-intro':introStep='choose';if(!replayIntro){prefs.introRoleChosen=false;store.write('hc-office',prefs)}render();break;
+    case 'accept-intro':
+      prefs.introDone=true;prefs.introRoleChosen=false;store.write('hc-office',prefs);
+      introStep=null;replayIntro=false;replayRole=null;history.pushState(null,'','#quick');route();break;
+    case 'replay-intro':replayRole=prefs.role;replayIntro=true;introStep='choose';render();break;
+    case 'cancel-intro':if(replayRole)prefs.role=replayRole;introStep=null;replayIntro=false;replayRole=null;route();break;
+    case 'change-role':changeRole();break;
+    case 'role':prefs.role=k;store.write('hc-office',prefs);modal.close();render(false);break;
     case 'files':files();break;
     case 'select':selectCase(k);break;
     case 'file':modal.close();selectCase(k);$('.dossier').scrollIntoView({block:'nearest'});break;

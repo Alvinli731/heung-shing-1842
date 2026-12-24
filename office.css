@@ -10,7 +10,7 @@ header{background:#0b1019}
 .brand img{width:37px}
 .hero{position:relative;isolation:isolate;border-bottom:1px solid var(--trim);background:#0a0d13;overflow:hidden}
 .hero:before,.hero:after{content:"";position:absolute;inset:0;z-index:-2}
-.hero:before{background:url(art/office.webp) center 18%/cover no-repeat;max-width:1740px;margin:auto}
+.hero:before{background:url(art/office-v9.webp) center 18%/cover no-repeat;max-width:1740px;margin:auto}
 .hero:after{background:linear-gradient(90deg,#070b12f5,#070b12ad 30%,#070b122b 54%,transparent 65%),linear-gradient(0deg,#080e18ae,transparent 28%);z-index:-1}
 .inner{position:relative;padding:clamp(36px,3.6vw,62px) 0 clamp(29px,3.1vw,48px)}
 .office-name,.role-caption,.roles,.rating,.role,.sectionhead,.sectionhead h2,.legend,.legend span,.caseNo{display:flex;align-items:center}
@@ -28,7 +28,7 @@ header{background:#0b1019}
 .role svg{margin-left:auto;opacity:0;color:var(--gold);width:19px}
 .role[aria-pressed=true]{border-color:var(--gold);background:linear-gradient(120deg,#372920f5,#31281fe0);color:var(--gold)}
 .role[aria-pressed=true] svg{opacity:1}
-.portrait{display:block;flex:none;width:47px;height:47px;border-radius:4px;background:url(art/office.webp) 69.8% 13%/420% auto}
+.portrait{display:block;flex:none;width:47px;height:47px;border-radius:4px;background:url(art/office-v9.webp) 69.8% 13%/420% auto}
 .portrait.f{background-position:98% 16%}
 .sectionhead{margin:23px 0 16px;gap:22px}
 .sectionhead h2{gap:10px;font-size:25px;letter-spacing:.09em}
@@ -127,3 +127,50 @@ footer a{color:#c5c5c2;text-decoration:none}
 .quickStart p{margin:0;font-size:13px;color:#c8c1b4}
 .quickStart .primary{flex:0 0 auto;min-width:90px}
 @media(max-width:440px){.quickStart{padding:13px 12px;gap:9px}.quickStart h2{font-size:19px}.quickStart p{font-size:12px}.quickStart .primary{min-width:72px;padding-inline:10px}}
+
+
+/* First-run character selection and first commission. */
+.onboarding main{padding:0 0 28px}
+.onboarding .tools{gap:12px}
+.prologue-entry,.commission{width:min(92%,800px);margin:0 auto}
+.entry-head{text-align:center;padding:clamp(24px,5vh,50px) 0 20px}
+.entry-head .office-name{justify-content:center;font-size:12px;letter-spacing:.16em}
+.entry-head .office-name:before{width:20px}
+.entry-head h1{font-size:clamp(28px,5.5vw,48px);letter-spacing:.08em;margin:8px 0}
+.entry-head p{color:#c4cbd3;font-size:14px}
+.entry-roles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(10px,2vw,24px)}
+.entry-role{display:flex;flex-direction:column;align-items:stretch;justify-content:start;text-align:left;gap:0;border:1px solid #82765d;border-radius:8px;overflow:hidden;background:#151e29;min-width:0;transition:border-color .15s,transform .15s}
+.entry-role:hover,.entry-role:focus-visible{border-color:#f4c47d;transform:translateY(-2px)}
+.entry-art{aspect-ratio:1.06;display:block;background:url(art/office-v9.webp) no-repeat 68% 0/auto 135%;border-bottom:1px solid #b99b6647}
+.entry-art.f{background-position:100% 0;background-size:auto 150%}
+.entry-copy{display:flex;flex-direction:column;gap:5px;padding:clamp(10px,2vw,23px);flex:1}
+.entry-copy small{font-size:clamp(10px,2vw,12px);color:var(--gold);letter-spacing:.03em}
+.entry-copy strong{font-family:var(--serif);font-size:clamp(25px,5.3vw,40px);color:var(--cream);line-height:1.3}
+.entry-copy>span:not(.entry-select){font-size:clamp(12px,2.8vw,15px);color:#e1ded8;line-height:1.65;flex:1}
+.entry-select{display:flex;align-items:center;justify-content:space-between;margin-top:8px;border-top:1px solid #c9b18050;padding-top:9px;color:var(--gold);font-size:14px}
+.entry-note{font-size:12px;text-align:center;color:#b4beca;padding:14px 0}
+.prologue-entry>.sub{display:flex;margin:0 auto}
+.commission{max-width:760px;border:1px solid var(--trim);border-radius:10px;overflow:hidden;margin-top:24px;background:#101922}
+.commission-hero{height:clamp(150px,40vw,275px);display:flex;flex-direction:column;justify-content:end;align-items:start;padding:18px 24px;background:linear-gradient(0deg,#101922 0%,#101922b0 24%,transparent 75%),url(art/office-v9.webp) center/cover no-repeat}
+.commission-hero span{font-size:12px;color:var(--gold);letter-spacing:.2em}
+.commission-hero h1{font-size:clamp(30px,6vw,48px)}
+.commission-body{padding:0 clamp(16px,3vw,28px) 24px;display:grid;gap:15px}
+.commission-body>p{color:#e3e1dc;font-size:15px}
+.scene-caption{font-size:12px;color:#a4b2be;letter-spacing:.08em}
+.commission-line{display:flex;gap:12px;align-items:center;padding:13px;background:#202c38;border-radius:6px}
+.commission-line small{color:var(--gold);font-size:12px}
+.commission-line p{font-size:15px;line-height:1.55}
+.commission-client{display:grid;place-items:center;width:47px;height:47px;flex:none;background:#5c4430;color:#efc484;border-radius:4px;font:700 22px var(--serif)}
+.commission-file{border:1px solid #a78d5966;background:#201d1a;padding:14px 16px;border-radius:6px}
+.commission-file small{font-size:12px;color:var(--gold)}
+.commission-file h2{font-size:25px;margin:2px 0}
+.commission-file p{font-size:14px;color:#d3c9b8}
+.commission-actions{display:grid;grid-template-columns:1fr 1.35fr;gap:10px}
+.commission-actions button{font-size:14px;padding:10px;white-space:nowrap}
+.identity-row{display:flex;align-items:center;gap:12px;margin-top:24px;flex-wrap:wrap;color:#efe4cf}
+.identity-row div{display:flex;flex-direction:column;line-height:1.3}
+.identity-row small{font-size:11px}
+.identity-row strong{font-family:var(--serif);font-size:19px}
+.identity-btn{color:var(--gold);font-size:13px;padding:4px 10px;border:1px solid #a88a5a88;border-radius:4px;background:#131a23bb;min-height:40px}
+.role-switch{gap:10px;flex-wrap:wrap;margin-bottom:12px}
+@media(max-width:460px){.entry-role{border-radius:6px}.entry-head{padding-top:24px}.entry-art{aspect-ratio:.91}.entry-note{font-size:11px}.commission{margin-top:14px}.commission-line{padding:10px;gap:9px}.commission-body{gap:10px}.commission-hero{padding:15px 16px}.identity-row{gap:7px;margin-top:13px}.identity-row .portrait{width:38px;height:38px}.identity-btn{font-size:12px;padding:3px 8px}}

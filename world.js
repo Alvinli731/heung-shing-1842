@@ -35,12 +35,12 @@ const world={
   frames:['sail','panel','gate','note']}
 };
 const ranks=['','入門','初級','進階','高手','燒腦'],minutes=['','3–5','5–8','10–15','20–25','約 30'];
-const staff={m:['程朗','私家偵探','搵出說話入面嘅矛盾'],f:['沈澄','警官','查證細節，重組時間線']};
+const staff={m:['程朗','私家偵探','搵出說話入面嘅矛盾'],f:['沈澄','私家偵探','細察情緒，拆穿矛盾口供']};
 const tapeCast=['uncle','fan','kid'];
 const openingAudio=['mIntro','fIntro',...tapeCast.flatMap(p=>[p+'1',p+'2'])];
 const assets={
- office:'art/office.webp',music:'audio/theme.mp3',
- line:key=>`audio/${key}.mp3`,accuse:role=>`art/accuse-${role}.webp`,
+ office:'art/office-v9.webp',music:'audio/theme.mp3',
+ line:key=>`audio/${key}.mp3`,accuse:role=>role==='f'?'art/accuse-f-v9.webp':'art/accuse-m.webp',
  scene:(k,i)=>`art/${world[k].sceneKey||k}${(world[k].sceneSlot??i)>1?Math.floor((world[k].sceneSlot??i)/2)+1:''}-rooms.webp`
 };
 const proofPrompts={

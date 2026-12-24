@@ -40,6 +40,27 @@ const completed=()=>ids.filter(k=>read(k).record).length;
 const completedMain=()=>ids.filter(k=>!world[k].tutorial&&read(k).record).length;
 const unlocked=k=>read(k).started||!!read(k).record||completedMain()>=world[k].unlock;
 const partner=()=>prefs.role==='f'?'m':'f';
+// Existing investigations keep their selected detective and all progress.
+let introStep=prefs.introDone||ids.some(k=>read(k).started||read(k).record)?null:prefs.introRoleChosen?'commission':'choose';
+let replayIntro=false,replayRole=null;
+function chooseIntro(){
+ return `<section class="prologue-entry"><div class="entry-head"><div class="office-name">香城私家偵探事務所</div><h1>由你揭開真相</h1><p>選擇主角，另一位將成為你嘅拍檔。</p></div>
+ <div class="entry-roles">${join(['m','f'],r=>btn('choose-intro '+r,`<span class="entry-art ${r}" aria-hidden="true"></span><span class="entry-copy"><small>${r==='m'?'DETECTIVE 01 · 男偵探':'DETECTIVE 02 · 女偵探'}</small><strong>${staff[r][0]}</strong><span>${staff[r][2]}</span><span class="entry-select">選擇 ${icon('next')}</span></span>`,'entry-role',`aria-label="選擇${staff[r][0]}，${r==='m'?'男偵探':'女偵探'}"`))}</div>
+ <p class="entry-note">兩位角色都可以調查所有案件，玩法及難度相同。</p>${replayIntro?btn('cancel-intro','返回事務所','sub'):''}</section>`;
+}
+function commission(){
+ const r=partner(),name=staff[prefs.role][0];
+ return `<section class="commission"><div class="commission-hero"><span>序章 · 第一宗委託</span><h1>有人上門</h1></div>
+ <div class="commission-body"><div class="scene-caption">石硤尾 · 香城私家偵探事務所</div>
+ <p>你叫${name}，同拍檔經營一間小小嘅私家偵探事務所。開張第一日，門鐘忽然響起。</p>
+ <div class="commission-line">${portrait(r)}<div><small>${staff[r][0]} · 拍檔</small><p>「有客人嚟喇，交畀你。」</p></div></div>
+ <div class="commission-line"><span class="commission-client" aria-hidden="true">森</span><div><small>森叔 · 夜曲唱片老闆</small><p>「唔該，幫我搵返張客人訂咗嘅唱片。啱啱舖頭得三個人。」</p></div></div>
+ <section class="commission-file"><small>第一宗委託 · ★ 入門 · 2–3 分鐘</small><h2>${cases.quick.title}</h2><p>三件證物，一個真相。</p></section>
+ <div class="commission-actions">${btn('back-intro',icon('back')+'重新揀角色','sub')}${btn('accept-intro','接下委託'+icon('next'),'primary')}</div></div></section>`;
+}
+function changeRole(){
+ show('更換偵探',`<div class="roles role-switch">${join(['m','f'],r=>btn('role '+r,portrait(r)+`<span>${staff[r][0]}<small>${r==='m'?'男偵探':'女偵探'}</small></span>`+icon('check'),'role',`aria-pressed="${prefs.role===r}"`))}</div><p class="muted">唔會清除任何案件進度。</p>`);
+}
 const recommend=()=>ids.find(k=>unlocked(k)&&read(k).started&&read(k).tab!=='end')||ids.find(k=>unlocked(k)&&!read(k).record)||'quick';
 let selected;
 function portrait(r){return `<span aria-hidden="true" class="portrait ${r}"></span>`}
@@ -90,8 +111,7 @@ function office(){
  return `<section class="hero"><div class="inner"><div class="office-name">香城私家偵探事務所</div>
  <h1>香城<span>私家偵探</span></h1>
  <p>${staff[other][0]}<i>「${lines[n===ids.length?2:n?1:0]}」</i></p>
- <div class="role-caption">選擇你嘅身份<span></span></div>
- <div class="roles">${join(['m','f'],r=>btn('role '+r,portrait(r)+`<span>${staff[r][0]}<small>${staff[r][1]}</small></span>`+icon('check'),'role',`aria-pressed="${prefs.role===r}" title="${staff[r][2]}"`))}</div></div></section>
+ <div class="identity-row">${portrait(prefs.role)}<div><small>目前偵探</small><strong>${staff[prefs.role][0]}</strong></div>${btn('change-role','更換角色','identity-btn')}${btn('replay-intro','重溫開場','identity-btn')}</div></div></section>
  <div class="work"><section class="quickStart"><div><small>新手練習　·　★　2–3 分鐘</small><h2>${cases.quick.title}</h2><p>一個場景，三件證物，直接拆穿口供。</p></div>${btn('open quick',read('quick').tab==='end'?'重溫':read('quick').started?'繼續':'開始'+icon('next'),'primary')}</section><div class="sectionhead"><h2>${icon('map')}案件地圖</h2><small>已破案　<b>${marker(n)}</b> / ${marker(ids.length)}</small>${btn('files','全部檔案'+icon('right'))}</div>
  <div class="spread"><section class="chart">${atlas()}<div class="legend"><span>可調查</span><span>待解鎖</span><small>西貢、大埔待解鎖</small></div></section>${dossier(selected)}</div>
  <footer>人物、案件及案發場所純屬虛構　·　地圖依據 Natural Earth<br>進度儲存喺目前瀏覽器　·　<a href="three/">三案舊版</a>　·　<a href="classic/">香城中學原版</a></footer></div>`;
