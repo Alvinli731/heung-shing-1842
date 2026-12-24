@@ -74,7 +74,7 @@ function setMute(){
 document.addEventListener('visibilitychange',()=>{if(document.hidden)stopVoice();mix()});
 document.querySelector('dialog').addEventListener('cancel',stopVoice);
 function failure(){
- return `<article class="ending fail"><div class="crime">${cover(id)}<small>CASE FAILED　/　評級 D</small><h1>破案失敗</h1><h2>真兇逍遙法外</h2></div>
+ return `<article class="ending fail"><div class="crime">${cover(id)}<small>CASE FAILED　/　評級 D</small><h1>破案失敗</h1><h2>${world[id].tutorial?'仲未搵返張唱片':'真兇逍遙法外'}</h2></div>
  <div class="panel"><h3>未能成立嘅指控</h3><p>${s.reason}</p><p class="muted">第 ${s.failed} 次失敗。所有證物、口供同推理選擇已保留。</p>
  <div class="actions">${btn('notes',icon('book')+'翻查記事簿','sub')}${btn('retry','重新推理'+icon('next'),'primary')}</div></div></article>`;
 }
@@ -85,7 +85,7 @@ function advance(skip=false){
 }
 function reveal(){
  const r=s.record.role||prefs.role,frame=s.step-1;
- const caption=id==='tape'?voices[r+'Win']:r==='m'?'每一句口供都對得上。落手嗰個，就係你！':'時間同證據都吻合。你仲想點解釋？';
+ const caption=id==='tape'?voices[r+'Win']:world[id].tutorial?'原來你拎錯咗張唱片！':r==='m'?'每一句口供都對得上。落手嗰個，就係你！':'時間同證據都吻合。你仲想點解釋？';
  const skip=btn('skip','直接睇結局','clear');
  if(s.step===0)return `<section class="cutin"><div class="comic"><img width="1672" height="941" alt="${staff[r][0]}指證" src="${assets.accuse(r)}"><div class="rays"></div><strong>${caption}</strong></div><div class="actions">${skip}${btn('frame','重現真相'+icon('next'),'primary')}</div></section>`;
  if(frame<game.reveal.length){

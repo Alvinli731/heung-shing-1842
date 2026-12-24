@@ -68,9 +68,9 @@ function help(){
     ['聽口供','程朗擅長搵矛盾，沈澄負責查證。揀一個做主角，另一個會成為搭檔。先聽齊三個人喺同一間房講嘅口供。'],
     ['去現場搜證','揀地點，直接撳畫面上嘅實物。三星或以下有微光，高難度可以用提示幫手。證物同口供都會記入筆記，隨時可以翻查。'],
     ['返房質問','揀人，再揀一句原話。用兩件證物一齊質問，留意辯解同插話。可以再問新口供，問錯幾多次都得。'],
-    ['還原真相','查齊證物、問清楚關鍵口供，再按先後次序點選事件，指認犯案人同兩件證物。講過大話，未必就係犯案嗰個。']
+    ['還原真相','查齊證物、問清楚關鍵口供，指認犯案人同兩件證物。正式案件仲要重組時間線；新手練習可直接指認。']
   ],([title,line],i)=>`<section><b>${marker(i+1)}</b><div><h3>${title}</h3><p>${line}</p></div></section>`)}</div>
-  <p class="muted">${persistent?'七案獨立存檔。開局可揀兩宗九龍案，頭五宗各自破案後會開放下一區。提示同失敗次數會影響評級，唔會扣體力。':'瀏覽器未開放儲存。進度只會保留到關閉或重新載入網頁。'}</p>
+  <p class="muted">${persistent?'八案獨立存檔。新手練習可直接開始，其他案件逐區解鎖。提示同失敗次數會影響評級，唔會扣體力。':'瀏覽器未開放儲存。進度只會保留到關閉或重新載入網頁。'}</p>
   ${game?btn('reset',icon('reset')+'由頭再玩呢一案','sub'):btn('close','知道喇','primary wide')}`);
 }
 function person(i){
@@ -82,7 +82,7 @@ function opening(){
  return `<section class="banner">${cover(id)}<div class="map">${icon('pin')}${game.location} · ${game.room}</div><h1>${game.title}</h1><p>${game.intro}</p></section>
  <div class="partner">${portrait(r)}<div><small>${staff[r][0]}　·　${staff[r][1]}</small><p>${v?voices[r+'Intro']:world[id].pair[r==='m'?0:1]}</p></div>${v?btn('listen intro',icon('volume')+'聽口供','listen'):''}</div>
  <div class="witnesses">${join(game.people,(p,i)=>`<section class="panel"><h3>${person(i)}${v?btn('listen '+tapeCast[i],icon('volume'),'hear',`aria-label="重聽${p.name}口供"`):''}</h3>${join(p.lines,line=>`<p>「${line}」</p>`)}</section>`)}</div>
- ${v?'<div class="lesson">入門教學　·　先撳三道櫃門，再去收銀枱。返試音室揀一句原話，配兩件證物質問。只有便條受真假規則限制。</div>':''}
+ ${world[id].tutorial?'<div class="lesson">新手練習　·　睇三件證物，搵一句有矛盾嘅口供，再揀兩件證物質問。</div>':v?'<div class="lesson">案件提示　·　先撳三道櫃門，再去收銀枱。返試音室揀一句原話，配兩件證物質問。只有便條受真假規則限制。</div>':''}
  <div class="actions">${btn('tab search','出發搜證'+icon('next'),'primary')}</div>`;
 }
 function choosePeople(action,who){
@@ -156,7 +156,7 @@ function answer(){
   render(false);
 
   show(old?'重溫對話':'同場回應',`<blockquote>${p.name}：「${quote(question)}」</blockquote>
-    ${dialogue(ch)}<p class="muted">新舊口供都保留喺口供室同記事簿。</p>${btn('close','繼續調查','primary wide')}`);
+    ${dialogue(ch)}<p class="muted">新舊口供都保留喺口供室同記事簿。</p>${world[id].tutorial&&!pending().length?btn('tab report','直接結案'+icon('next'),'primary wide'):btn('close','繼續調查','primary wide')}`);
   if(ch.audio)speak([ch.audio]);
 }
 function toggle(arr,k,b,submit){
@@ -197,12 +197,12 @@ function report(){
       ${left?`<p>現場仲有 ${left} 件證物未睇。</p>${btn('tab search','繼續搜證'+icon('next'),'sub')}`:''}
       ${unfinished?`<p>${game.need}</p>${btn('tab room','返'+game.room+icon('next'),'sub')}`:''}</section>`;
   }
-  return title+`<section class="panel step"><h2><b>01</b>還原經過</h2><p>依時間順序撳晒 ${game.events.length} 件事。再撳一次可以取消。</p>
+  return title+(game.events.length?`<section class="panel step"><h2><b>01</b>還原經過</h2><p>依時間順序撳晒 ${game.events.length} 件事。再撳一次可以取消。</p>
     <div class="order">${join(eventOrder(),i=>btn('order '+i,`<span>${s.order.includes(i)?s.order.indexOf(i)+1:''}</span>${game.events[i]}`,'',`aria-pressed="${s.order.includes(i)}"`))}</div>
-    ${btn('clear',icon('reset')+'重新排序','clear')}</section>
+    ${btn('clear',icon('reset')+'重新排序','clear')}</section>`:'')+`
     ${game.choice?'<section class="panel step"><h2>'+game.choice.title+'</h2><div class="choices">'+join(game.choice.options,n=>btn('choice '+n,n+' 號櫃','sub','aria-pressed="'+(s.choice===n)+'"'))+'</div></section>':''}
-    <section class="panel step"><h2><b>02</b>${game.question}</h2>${choosePeople('suspect',s.suspect)}</section>
-    <section class="panel step"><h2><b>03</b>支持指控嘅證物</h2><p>${game.proofPrompt||proofPrompts[id]}再撳已揀嘅證物可以取消。</p>${picker(s.proof,'proof')}</section>
+    <section class="panel step"><h2><b>${game.events.length?'02':'01'}</b>${game.question}</h2>${choosePeople('suspect',s.suspect)}</section>
+    <section class="panel step"><h2><b>${game.events.length?'03':'02'}</b>支持指控嘅證物</h2><p>${game.proofPrompt||proofPrompts[id]}再撳已揀嘅證物可以取消。</p>${picker(s.proof,'proof')}</section>
     <div class="submit">${feedback()}${btn('submit','提交推理'+icon('next'),'primary')}</div>`;
 }
 function judge(){

@@ -6,11 +6,11 @@ function search(){
  const next=game.places.findIndex(p=>p.items.some(x=>!collected(x)));
  return `<section class="chapter searchtitle"><div class="kicker">${icon('pin')}${game.location}</div><h1>現場搜證</h1><p>直接撳場景入面嘅物件${showLight?'，留意微光。':'。呢度冇微光，可以請搭檔提示。'} 已收集 ${s.found.length} / ${Object.keys(game.items).length} 件證物。</p></section>
  <div class="places">${join(game.places,({name,items},i)=>btn('place '+i,`${name}<small>${items.filter(collected).length} / ${items.length}</small>`,'panel',`aria-pressed="${s.place===i}"`))}</div>
- <div class="sceneart" style="background-image:url(${assets.scene(id,s.place)});background-position:center ${s.place%2*100}%">
+ <div class="sceneart" style="background-image:url(${assets.scene(id,s.place)});background-position:center ${(w.sceneSlot??s.place)%2*100}%">
  ${join(place.items,(k,i)=>{
     const [x,y,width,height]=w.rooms[s.place][i],found=collected(k);
     const label=slips[k]?k.slice(1)+' 號櫃':game.items[k].title;
-    return btn('inspect '+k,found?icon('check'):'<i></i>','hit '+(found?'taken':showLight?'light':''),`style="left:${x}%;top:${y}%;width:${width}%;height:${height}%" aria-label="查看${label}${found?'，已收錄':''}"`);
+    return btn('inspect '+k,found?icon('check'):w.tutorial?`<i></i><span class="hitName">${label}</span>`:'<i></i>','hit '+(found?'taken':showLight?'light':''),`style="left:${x}%;top:${y}%;width:${width}%;height:${height}%" aria-label="查看${label}${found?'，已收錄':''}"`);
  })}</div>
  <div class="sceneinfo">${icon('eye')}<p>${place.scene}</p></div>
  <div class="actions">${btn('tab room','返'+game.room+icon('next'),left?'sub':'primary')}${next!==-1&&s.place!==next&&!place.items.some(x=>!collected(x))?btn('place '+next,'去'+game.places[next].name+icon('next'),'primary'):''}</div>`;
@@ -22,7 +22,7 @@ function crop(k){
  if(i<0)return '';
  const [x,y,width,height]=world[id].rooms[i][game.places[i].items.indexOf(k)];
  const z=Math.max(25,Math.min(60,Math.max(width,height*.63)*1.22));
- const left=Math.max(0,Math.min(100-z,x-z/2)),top=i%2*50+Math.max(0,Math.min(50-z/2,y*.5-z/4));
+ const left=Math.max(0,Math.min(100-z,x-z/2)),top=(world[id].sceneSlot??i)%2*50+Math.max(0,Math.min(50-z/2,y*.5-z/4));
  return `<span class="crop" style="background-image:url(${assets.scene(id,i)});background-size:${10000/z}% auto;background-position:${100*left/(100-z)}% ${100*top/(100-z/2)}%"></span>`;
 }
 function detail(k,expand=false){

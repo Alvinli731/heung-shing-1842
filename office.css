@@ -119,3 +119,11 @@ footer a{color:#c5c5c2;text-decoration:none}
  .brand{font-size:16px;gap:6px}.role{padding:6px;gap:6px}.role .portrait{width:36px;height:36px}
  .legend{gap:7px}.tag{font-size:12px}
 }
+
+/* The tutorial is directly accessible without having to read the map first. */
+.quickStart{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:16px 18px;margin:0 0 18px;border:1px solid #c2a27480;border-radius:8px;background:linear-gradient(110deg,#25211b,#111a23)}
+.quickStart small{color:#e2c494;font-size:12px;letter-spacing:.08em}
+.quickStart h2{margin:4px 0 3px;font-size:22px;line-height:1.35;color:#f5e8d3}
+.quickStart p{margin:0;font-size:13px;color:#c8c1b4}
+.quickStart .primary{flex:0 0 auto;min-width:90px}
+@media(max-width:440px){.quickStart{padding:13px 12px;gap:9px}.quickStart h2{font-size:19px}.quickStart p{font-size:12px}.quickStart .primary{min-width:72px;padding-inline:10px}}

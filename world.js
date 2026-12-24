@@ -2,7 +2,11 @@
 // Each place uses the corresponding half of an illustration sheet.
 // Targets are [centre X, centre Y, width, height], as percentages in the visible frame.
 const world={
- tape:{district:'石硤尾',region:'九龍',stars:1,unlock:0,geo:[114.168,22.333],label:[40,48],sheet:0,
+ quick:{district:'石硤尾',region:'九龍',stars:1,unlock:0,geo:[114.168,22.333],label:[40,48],sheet:0,
+  tutorial:true,duration:'2–3',sceneKey:'tape',sceneSlot:1,
+  rooms:[[[19,51,35,86],[47,66,17,34],[81,18,36,33]]],
+  pair:['先搵實物，唔使記低成段口供。','讀出編號，再睇邊個講錯。'],frames:['receipt','albums']},
+ tape:{district:'石硤尾',region:'九龍',stars:2,unlock:0,geo:[114.168,22.333],label:[40,48],sheet:0,
   rooms:[[[27,48,23,85],[53,48,23,85],[79,48,23,85]],[[19,51,35,86],[47,66,17,34],[77,66,40,58]]],
   frames:['d17','d36','ticket','keys']},
  school:{district:'何文田',region:'九龍',stars:3,unlock:0,geo:[114.182,22.317],label:[76,62],old:0,
@@ -37,7 +41,7 @@ const openingAudio=['mIntro','fIntro',...tapeCast.flatMap(p=>[p+'1',p+'2'])];
 const assets={
  office:'art/office.webp',music:'audio/theme.mp3',
  line:key=>`audio/${key}.mp3`,accuse:role=>`art/accuse-${role}.webp`,
- scene:(k,i)=>`art/${k}${i>1?Math.floor(i/2)+1:''}-rooms.webp`
+ scene:(k,i)=>`art/${world[k].sceneKey||k}${(world[k].sceneSlot??i)>1?Math.floor((world[k].sceneSlot??i)/2)+1:''}-rooms.webp`
 };
 const proofPrompts={
  school:'邊兩件證物對得上播出一刻嘅操作，同埋房內嘅人？',

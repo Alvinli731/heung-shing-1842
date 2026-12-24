@@ -10,6 +10,10 @@ function exhibit(id,k) {
     return block('slip',`<div><span>№ ${k.slice(1)}</span><strong>${slips[k]}</strong></div>`);
   }
   switch(id+'/'+k){
+    case 'quick/receipt':
+      return block('stub',`<div><span>夜曲唱片　／　取貨聯</span><strong>028</strong><time>阿欣　已簽收</time></div>`);
+    case 'quick/albums':
+      return block('register fac-quick-albums',`<div>唱片<span>《夜航》</span><span>《回家》</span></div><div>編號<span>017</span><span>028</span></div>`);
     case 'tape/notes':
       return block('slips',Object.entries(slips).map(([key,text])=>
         `<div><span>${key.slice(1)}</span>${text}</div>`).join(''));
