@@ -2,7 +2,7 @@
 // Each place uses the corresponding half of an illustration sheet.
 // Targets are [centre X, centre Y, width, height], as percentages in the visible frame.
 const world={
- quick:{district:'石硤尾',region:'九龍',stars:1,unlock:0,geo:[114.168,22.333],label:[40,48],sheet:0,
+ quick:{district:'石硤尾',mapLabel:'新手委託',region:'九龍',stars:1,unlock:0,geo:[114.168,22.333],label:[42,65],sheet:0,
   tutorial:true,duration:'2–3',sceneKey:'tape',sceneSlot:1,
   rooms:[[[19,51,35,86],[47,66,17,34],[81,18,36,33]]],
   pair:['先搵實物，唔使記低成段口供。','讀出編號，再睇邊個講錯。'],frames:['receipt','albums']},

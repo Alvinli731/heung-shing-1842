@@ -75,12 +75,11 @@ function cover(k){
 function atlas(){
  let lines='',controls='';
  for(const k of ids){
-  if(world[k].tutorial)continue;
-  const {geo:[lon,lat],label:[u,v],district}=world[k];
+  const {geo:[lon,lat],label:[u,v],district,mapLabel}=world[k];
   const x=(lon-113.8)/.66*100,y=(22.60-lat)/.48*100;
   const lock=!unlocked(k),state=k===selected?'chosen':lock?'sealed':'';
   lines+=`<g class="${state}"><path d="M${x} ${y} L${u} ${v}"/><ellipse cx="${x}" cy="${y}" rx="1" ry="1.7"/></g>`;
-  controls+=btn('select '+k,`${lock?icon('lock'):read(k).record?icon('check'):icon('pin')}${district}`,`tag ${state} ${lock?'dim':''}`,`style="left:${u}%;top:${v}%" aria-pressed="${selected===k}" aria-label="${district}・${cases[k].title}${lock?' 待解鎖':''}"`);
+  controls+=btn('select '+k,`${lock?icon('lock'):read(k).record?icon('check'):icon('pin')}${mapLabel||district}`,`tag ${state} ${lock?'dim':''}`,`style="left:${u}%;top:${v}%" aria-pressed="${selected===k}" aria-label="${district}・${cases[k].title}${lock?' 待解鎖':''}"`);
  }
  return `<div class="atlas" aria-label="香港案件地圖"><span class="north">N<i></i></span><span class="area nt">新 界</span><span class="area kl">九龍</span><span class="area hk">港島</span><span class="area la">大嶼山</span>
   <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">${lines}</svg>${controls}</div>`;
@@ -113,7 +112,7 @@ function office(){
  <p>${staff[other][0]}<i>「${lines[n===ids.length?2:n?1:0]}」</i></p>
  <div class="identity-row">${portrait(prefs.role)}<div><small>目前偵探</small><strong>${staff[prefs.role][0]}</strong></div>${btn('change-role','更換角色','identity-btn')}${btn('replay-intro','重溫開場','identity-btn')}</div></div></section>
  <div class="work"><section class="quickStart"><div><small>新手練習　·　★　2–3 分鐘</small><h2>${cases.quick.title}</h2><p>一個場景，三件證物，直接拆穿口供。</p></div>${btn('open quick',read('quick').tab==='end'?'重溫':read('quick').started?'繼續':'開始'+icon('next'),'primary')}</section><div class="sectionhead"><h2>${icon('map')}案件地圖</h2><small>已破案　<b>${marker(n)}</b> / ${marker(ids.length)}</small>${btn('files','全部檔案'+icon('right'))}</div>
- <div class="spread"><section class="chart">${atlas()}<div class="legend"><span>可調查</span><span>待解鎖</span><small>西貢、大埔待解鎖</small></div></section>${dossier(selected)}</div>
+ <div class="spread"><section class="chart">${atlas()}<div class="legend"><span>可調查</span><span>待解鎖</span><small>${ids.length} 宗案件</small></div></section>${dossier(selected)}</div>
  <footer>人物、案件及案發場所純屬虛構　·　地圖依據 Natural Earth<br>進度儲存喺目前瀏覽器　·　<a href="three/">三案舊版</a>　·　<a href="classic/">香城中學原版</a></footer></div>`;
 }
 function selectCase(k,focus=true){
