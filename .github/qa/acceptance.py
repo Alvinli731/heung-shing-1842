@@ -128,8 +128,14 @@ def fixtureSetup(width):
  return ctx
 def aligned():
  ok=ev("""()=>{
- const tags=Array.from(document.querySelectorAll('.atlas button'));
- const map=document.querySelector('.atlas').getBoundingClientRect()
+ const tags=Array.from(document.querySelectorAll('.area-browser .region-card'));
+ const map=document.querySelector('.area-browser').getBoundingClientRect()
+ const names=Array.from(document.querySelectorAll('.atlas .map-name text'))
+ if(names.length!==4||document.querySelector('.land[data-region="rookie"]'))return false
+ if(!names.every(t=>{const a=t.getBoundingClientRect();return names.every(u=>{
+  const b=u.getBoundingClientRect()
+  return t===u||a.right<b.left||b.right<a.left||a.bottom<b.top||b.bottom<a.top
+ })}))return false
  return tags.length===5&&tags.every((b,i)=>{
   let a=b.getBoundingClientRect();
   return a.left>=map.left&&a.right<=map.right&&a.height>=44&&tags.every((c,j)=>{
@@ -144,7 +150,11 @@ def consistent():
  assert ev("""()=>regions.every(r=>{
  const tag=document.querySelector('[data-do="zone '+r.id+'"]')
  const keys=r.files.filter(k=>JSON.parse(localStorage.getItem(key(k)))?.record)
- return tag.querySelector('b').innerText===keys.length+'/10'&&tag.classList.contains('dim')===!opened.has(r.id)
+ const land=document.querySelector('.land[data-region="'+r.id+'"]')
+ if(r.id!=='rookie' && (!land || land.dataset.state!==tag.dataset.state ||
+     land.getAttribute('aria-pressed')!==String(selected===r.id) ||
+     !land.getAttribute('aria-label').includes(keys.length+' / 10')))return false
+ return tag.getAttribute('aria-pressed')===String(selected===r.id)&&tag.querySelector('b').innerText===keys.length+'/10'&&tag.classList.contains('dim')===!opened.has(r.id)
  })&&document.querySelector('.zonehead small').innerText===progress(regionById[selected])+' / 10'
  && [...document.querySelectorAll('.district .list button')].every((b,i)=>{
  const k=regionById[selected].files[i];return b.dataset.do==='select '+k&&b.innerText.includes('待解鎖')===!unlocked(k)&&b.innerText.includes('已破案')===isDone(k)

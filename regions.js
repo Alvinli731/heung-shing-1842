@@ -1,12 +1,11 @@
 'use strict';
-// Only the itinerary owns thresholds and map placement. Markers represent chapters,
-// never individual files. Use {count:5} for a fixed threshold or {share:.5}.
+// Chapter order and gates remain independent of the four geographic areas.
 const regions=[
- {id:'rookie',name:'新手篇',heading:'新手偵探篇',area:'九龍',geo:[114.168,22.333],anchor:[29,44],gate:{share:.5}},
- {id:'kowloon',name:'九龍',heading:'九龍正式委託',area:'九龍',geo:[114.182,22.317],anchor:[80,58],gate:{share:.5}},
- {id:'island',name:'港島',heading:'港島委託',area:'港島',geo:[114.142,22.286],anchor:[59,83],gate:{share:.5}},
- {id:'north',name:'新界',heading:'新界委託',area:'新界',geo:[114.06,22.428],anchor:[55,19],gate:{share:.5}},
- {id:'isles',name:'離島',heading:'離島委託',area:'離島',geo:[114.003,22.268],anchor:[20,79],gate:{share:.5}}
+ {id:'rookie',name:'新手篇',heading:'新手偵探篇',area:'九龍',gate:{share:.5}},
+ {id:'kowloon',name:'九龍',heading:'九龍正式委託',area:'九龍',gate:{share:.5}},
+ {id:'island',name:'港島',heading:'港島委託',area:'港島',gate:{share:.5}},
+ {id:'north',name:'新界',heading:'新界委託',area:'新界',gate:{share:.5}},
+ {id:'isles',name:'離島',heading:'離島委託',area:'離島',gate:{share:.5}}
 ];
 const regionById=Object.fromEntries(regions.map(r=>[r.id,r]));
 const ids=Object.keys(world);
@@ -49,7 +48,10 @@ function recommend(){
 }
 function goal(r){
  const i=regions.indexOf(r),prev=regions[i-1],next=regions[i+1];
- if(!opened.has(r.id))return `待解鎖　·　${opened.has(prev.id)?'':'先解鎖'}${prev.name}${opened.has(prev.id)?'':'，再'}破 ${prev.target} 宗可開放（${progress(prev)}/${prev.target}）`;
+ if(!opened.has(r.id)){
+  const remaining=prev.target-progress(prev);
+  return opened.has(prev.id)?`待解鎖 · ${prev.name}再破 ${remaining} 宗即可開放`:`待解鎖 · 先開放${prev.name}，再破 ${remaining} 宗`;
+ }
  if(next&&!opened.has(next.id))return `再破 ${Math.max(0,r.target-progress(r))} 宗不同案件，開放${next.heading}`;
  if(r.id==='rookie')return progress(r)===r.files.length?'已獲成就　·　新手偵探畢業':'正式委託已開放，完成全篇可獲畢業章';
  return next?`${next.heading}已開放`:'自由接案，重玩保留最佳評級';

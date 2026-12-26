@@ -231,7 +231,7 @@ function judge(){
   syncRegions();s.step=0;jump('end');if(id==='tape')speak([prefs.role+'Win']);
 }
 document.addEventListener('click',e=>{
-  const b=e.target.closest('button[data-do]');
+  const b=e.target.closest('button[data-do],.land[data-do]');
   if(!b)return;
   const [act,k]=b.dataset.do.split(' ');
   if(['sound','files','help','ask','reset'].includes(act))stopVoice();
@@ -251,7 +251,14 @@ document.addEventListener('click',e=>{
     case 'role':prefs.role=k;store.write('hc-office',prefs);modal.close();render(false);break;
     case 'files':files();break;
     case 'back-files':files(true);break;
-    case 'zone':selectZone(k);break;
+    case 'land':
+    case 'prerequisite':
+    case 'zone':selectZone(k,b);break;
+    case 'to-map':{
+      const choice=$('.region-card[aria-pressed=true]');
+      choice.focus({preventScroll:true});
+      $('.area-browser').scrollIntoView({block:'start'});break;
+    }
     case 'zoom':{
       const large=b.closest('.item').classList.toggle('large');
       b.setAttribute('aria-pressed',large);

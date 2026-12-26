@@ -1,10 +1,10 @@
-# 香城私家偵探 · 十五案試玩分支
+# 香城私家偵探 · 十五案地圖改版
 
-本分支保留原八案及原有選角序章，加入七宗九龍短案。現有十五宗全部免費，沒有付費、精力消耗或強制等待。所有人物、案件及案發場所純屬虛構。[正式站](https://alvinli731.github.io/heung-shing-1842/) 仍沿用原來部署。可從本分支的根目錄執行 `python3 -m http.server 3000 --bind 127.0.0.1`，然後開啟 http://127.0.0.1:3000/ 試玩。
+保留十五宗案件、選角序章、地區規則及存檔格式。現有十五宗全部免費，沒有付費、精力消耗或強制等待。所有人物、案件及案發場所純屬虛構。[正式站](https://alvinli731.github.io/heung-shing-1842/) 仍沿用原來部署。可從本分支的根目錄執行 `python3 -m http.server 3000 --bind 127.0.0.1`，然後開啟 http://127.0.0.1:3000/ 試玩。
 
 ## 玩法
 
-揀程朗或沈澄做主角，另一位做搭檔。序章可接下首宗委託，亦可揀「先睇其他委託」。地圖顯示每區通關進度，區內自由接案。案件檔案支援案名、地點、篇章、地區、難度、時間及進度篩選。重玩同一案只計一次。
+揀程朗或沈澄做主角，另一位做搭檔。序章可接下首宗委託，亦可揀「先睇其他委託」。八宗新手委託放喺地圖上方。撳香港地圖上嘅陸地、區名，或者下面嘅地區卡，就可以睇該區進度同自由揀案。鎖區有斜紋同鎖頭，選取後可以預覽委託，撳提示就會去到可以接案嘅前置地區。案件檔案支援案名、地點、篇章、地區、難度、時間及進度篩選。重玩同一案只計一次。
 
 | 篇章 | 案數 | 開放下一區 |
 | --- | ---: | --- |
@@ -29,12 +29,17 @@
 
 - 新劇本在 `index.html` 依序載入，放在 `world.js` 之前。以唯一的小寫案號註冊 `cases[案號]`。可參考 `beginners.js` 的資料欄位，案號同時用作存檔及網址識別，既有案號不應重用。
 - 劇本的 `visual` 負責 `zone`、`region`、`district`、`geo`、`stars`、`duration`、`pair`、`frames`、`rooms`、`cast` 及 `art`。`commissions.js` 為新手篇裝配素材，`world.js` 保留舊案的畫面資料。每半張場景圖比例為 2:1，熱點跟隨場所物件的陣列順序，以中心 X、中心 Y、寬、高的百分比表示。可用 `focus` 微調裁圖。`cast` 依次為頭像圖檔名、由零起計的行號及總行數。
-- `regions.js` 由案號索引分組並產生地圖與清單。每區 `gate.share` 乘案數後向上取整，亦支援固定 `gate.count`。已開放篇章另存，不會因新增案件而重新鎖上。
+- `regions.js` 按案號索引分組，供 `atlas.js` 產生地圖與清單。每區 `gate.share` 乘案數後向上取整，亦支援固定 `gate.count`。已開放篇章另存，不會因新增案件而重新鎖上。
 - `facts` 供劇本文字、證物簿與場景標示共用。通用證物使用 `kind`、`body` 及可選 `extra`。特殊圖解在 `exhibits.js`，場景覆字在 `overlays.js`。實地場景、縮圖及分鏡都使用同一幅畫面和標示。
-- `challenges` 定義原話、證物配對、查證狀態及補充口供。`events` 以真實時間排序，遊戲會打亂。`investigation.js` 管理流程及判分，`journal.js` 管理搜證與記事簿，`office.js` 管理地圖、選角及存檔，`performance.js` 負責演出及音訊。
+- `challenges` 定義原話、證物配對、查證狀態及補充口供。`events` 以真實時間排序，遊戲會打亂。`investigation.js` 管理流程及判分，`journal.js` 管理搜證與記事簿，`office.js` 管理事務所、選角及存檔，`performance.js` 負責演出及音訊。
 - 靜態資產皆使用相對路徑，無遠端遊戲 API。可另行以 WKWebView 封裝，替換存檔及音訊橋接。此版本為網頁。
 - 影像與聲音素材為本作製作。地圖使用 [Natural Earth](https://www.naturalearthdata.com/) 公有領域地理資料。Noto Serif CJK HK 字型子集的授權見 `art/OFL.txt`。
 
 ## 回歸與回退
 
 `.github/qa/` 載有測試程式及重跑指引。試玩版不載入測試資料。標記 `rollback-eight-cases-48101e9` 指向升級前的八案版。較早版本保留 `rollback-three-cases-000bd84` 及 `rollback-single-case-b8149c5`。三案版和單案版仍在 `three/` 及 `classic/`。
+
+
+## 地圖資料
+
+四區輪廓取自 [Natural Earth 1:10m 行政區資料](https://github.com/nvkelso/natural-earth-vector/blob/master/geojson/ne_10m_admin_1_states_provinces.geojson)（公有領域）。按香港十八區幾何合併為遊戲選區，整個大嶼山均歸入離島。海岸線經簡化，海面平行線是裝飾，並非航海圖。網頁只讀取本機的 `coast.js`。需要更新輪廓時，用已安裝 GDAL 的 Python 在專案根目錄執行 `python3 .github/qa/coast.py 路徑/ne_10m_admin_1_states_provinces.geojson`。互動與狀態呈現在 `atlas.js` 及 `districts.css`，解鎖條件及舊存檔處理保留在 `regions.js`。

@@ -88,7 +88,7 @@ def journey(p, url, clean, out, desktop):
         assert p.evaluate("completed()")==n,n
         assert set(p.evaluate("ids.filter(unlocked)"))=={k for k,z in ZONE.items() if z in opened},(n,opened,p.evaluate("ids.filter(unlocked)"))
         if not p.evaluate("!!game || !!introStep"):
-            visible=p.evaluate("""() => Object.fromEntries([...document.querySelectorAll('.atlas [data-do^="zone "]')].map(el=>[el.dataset.do.split(" ")[1], [el.querySelector('b').textContent,el.getAttribute('aria-label').includes('待解鎖')]]))""")
+            visible=p.evaluate("""() => Object.fromEntries([...document.querySelectorAll('.area-browser [data-do^="zone "]')].map(el=>[el.dataset.do.split(" ")[1], [el.querySelector('b').textContent,el.getAttribute('aria-label').includes('待解鎖')]]))""")
             assert visible=={z:[str(len(done.intersection(ks)))+"/"+str(len(ks)),z not in opened] for z,ks in ZONES.items()},(n,visible)
         return list(z for z in ZONES if z in opened)
     def retry(label,what):

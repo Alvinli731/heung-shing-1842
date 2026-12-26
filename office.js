@@ -84,17 +84,6 @@ function cover(k){
  const image=w.art?scenePicture(k,0):n===undefined?`<img loading="lazy" src="art/${w.poster||k}.webp" alt="">`:`<span style="background-position:${n%2*100}% ${Math.floor(n/2)*100}%"></span>`;
  return `<span class="cover" aria-hidden="true">${image}</span>`;
 }
-function atlas(){
- let lines='',controls='';
- for(const r of regions){
-  const {geo:[lon,lat],anchor:[u,v]}=r;
-  const x=(lon-113.8)/.66*100,y=(22.60-lat)/.48*100;
-  const lock=!opened.has(r.id),active=r.id===selected,state=active?'chosen':lock?'sealed':'';
-  lines+=`<g class="${state}"><path d="M${x} ${y} L${u} ${v}"/><ellipse cx="${x}" cy="${y}" rx="1" ry="1.7"/></g>`;
-  controls+=btn('zone '+r.id,`${lock?icon('lock'):progress(r)===r.files.length?icon('check'):icon('pin')}${r.name}<b>${progress(r)}/${r.files.length}</b>`,`tag ${state} ${lock?'dim':''}`,`style="left:${u}%;top:${v}%" aria-pressed="${active}" aria-label="${r.heading}　已破 ${progress(r)} / ${r.files.length}${lock?' 待解鎖':''}"`);
- }
- return `<div class="atlas" aria-label="香港案件地圖"><span class="north">N<i></i></span><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">${lines}</svg>${controls}</div>`;
-}
 const duration=k=>world[k].duration||minutes[world[k].stars];
 function difficulty(k){
  const n=world[k].stars;
@@ -152,18 +141,6 @@ function files(back=false){
  }
  results();modal.scrollTop=indexScroll;
 }
-function zonePanel(r){
- return `<section class="district" id="current-zone" tabindex="-1"><div class="zonehead">
- <h2>${r.heading}<small>${progress(r)} / ${r.files.length}</small></h2>
- <p>${goal(r)}</p><progress value="${progress(r)}" max="${r.files.length}"></progress></div>
- <div class="list">${join(r.files,k=>fileRow(k,'select'))}</div></section>`;
-}
-function selectZone(k){
- selected=k;render(false);
- const list=$('#current-zone');
- list.focus({preventScroll:true});
- if(matchMedia('(max-width:760px)').matches)list.scrollIntoView({block:'start'});
-}
 function office(){
  const pick=recommend(),n=completed(),other=partner();
  if(!selected)selected=world[pick].zone;
@@ -172,8 +149,9 @@ function office(){
  <h1>香城<span>私家偵探</span></h1>
  <p>${staff[other][0]}<i>「${lines[n===ids.length?2:n?1:0]}」</i></p>
  <div class="identity-row">${portrait(prefs.role)}<div><small>目前偵探</small><strong>${staff[prefs.role][0]}</strong></div>${btn('change-role','更換角色','identity-btn')}${btn('replay-intro','重溫開場','identity-btn')}</div></div></section>
- <div class="work"><section class="quickStart"><div><small>${isActive(pick)?'繼續上次調查':isDone(pick)?'重溫委託':'搭檔推薦'}　·　${world[pick].district}　·　${duration(pick)} 分鐘</small><h2>${cases[pick].title}</h2><p>${cases[pick].hook}</p></div>${btn('open '+pick,(isActive(pick)?'繼續':isDone(pick)?'重溫':'接案')+icon('next'),'primary')}</section>
- <div class="sectionhead"><h2>${icon('map')}案件地圖</h2><small>已破案　<b>${marker(n)}</b> / ${marker(ids.length)}</small>${btn('files','全部檔案'+icon('right'))}</div>
- <div class="spread"><section class="chart">${atlas()}<div class="legend"><span>可調查</span><span>待解鎖</span><small>揀區後可自由接案</small></div></section>${zonePanel(regionById[selected])}</div>
- <footer>人物、案件及案發場所純屬虛構　·　地圖依據 Natural Earth<br>進度儲存喺目前瀏覽器　·　<a href="three/">三案舊版</a>　·　<a href="classic/">香城中學原版</a></footer></div>`;
+ <div class="work">
+ ${isActive(pick)?`<section class="quickStart"><div><small>上次調查　·　${world[pick].district}</small><h2>${cases[pick].title}</h2></div>${btn('open '+pick,'繼續'+icon('next'),'primary')}</section>`:''}
+ <div class="sectionhead"><h2>${icon('map')}案件地圖</h2><small>已破 <b>${n}</b> / ${ids.length}</small>${btn('files','全部檔案'+icon('right'))}</div>
+ <div class="spread">${areaBrowser()}${zonePanel(regionById[selected])}</div>
+ <footer>人物、案件及案發場所純屬虛構<br>地圖依據 Natural Earth · 地區按遊戲進度劃分<br>進度儲存喺目前瀏覽器　·　<a href="three/">三案舊版</a>　·　<a href="classic/">香城中學原版</a></footer></div>`;
 }

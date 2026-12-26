@@ -9,6 +9,7 @@ python acceptance.py
 python gallery.py
 python fifteen.py --url "$GAME_URL" --both --out phone > phone.log
 python fifteen.py --url "$GAME_URL" --desktop --width 1366 --height 900 --both --out desktop > desktop.log
+python map.py phone/clean/completed-state.json > map.log
 python sweep.py phone/clean/completed-state.json --url "$GAME_URL" > layout.log
 python replay.py phone/clean/completed-state.json --url "$GAME_URL" > replay.log
 python report.py > QA.md
@@ -19,3 +20,4 @@ python report.py > QA.md
 - `gallery.py` 逐案產生頭像、場景、證物圖及分鏡核對頁，方便人手查閱。輸出包含劇透。
 - `logic.cjs` 讀取實際判分函式，枚舉每案的完整提交。只證明接受一組解答。故事的可推論性須另行審稿。
 - `fifteen.py` 以實際操作進行兩輪。其後 `sweep.py` 用通關測試存檔再次檢查小手機、平板及橫向畫面。
+- `map.py` 用同源通關測試檔重建 2/15 進度，檢查四區陸地、區名、地區卡、新手篇、鎖區入口、鍵盤及續玩。另測 150%、200% 根字級與橫屏模擬安全邊距，最後用完整存檔檢查已完成狀態。

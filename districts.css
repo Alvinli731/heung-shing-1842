@@ -1,12 +1,6 @@
 /* A single illustrated spread, independent of the number of commissions. */
 .allCases,.filtercount button,.zoom{color:var(--gold);font-size:15px;min-height:44px}
 .allCases{margin:10px auto 0;width:100%}
-.chart{align-self:start;position:sticky;top:24px}
-.chart .atlas{width:100%;flex:none;min-height:290px}
-.atlas .tag{padding:5px 11px;min-height:46px;letter-spacing:0;border-radius:7px;font-size:16px;gap:6px}
-.atlas .tag b{font:500 13px/1.5 sans-serif;border-left:1px solid currentColor;padding-left:6px;opacity:.88}
-.atlas .tag.chosen.dim{background:#d6e4ed;color:#162433}
-.atlas .tag:after{inset:0}
 .district{align-self:start;min-width:0;overflow:hidden;background:var(--panel);border:1px solid var(--trim);border-radius:9px}
 .district:focus{outline:none}
 .zonehead{padding:18px 21px 13px;background:linear-gradient(110deg,#203041,#162333)}
@@ -54,8 +48,6 @@ dialog:has(.item.large){width:min(790px,96vw)}
 .item .zoom{border:1px solid #dfbb7a70;border-radius:6px;padding:0 12px;display:flex;margin-left:auto}
 .sticky{z-index:2}
 @media(max-width:1000px){
- .atlas .tag{padding:5px 7px;font-size:14px;gap:4px}
- .atlas .tag b{font-size:12px;padding-left:4px}
  .district .list{padding:0 13px}
  .list button{gap:12px}
  .district .list button>svg{display:none}
@@ -65,8 +57,6 @@ dialog:has(.item.large){width:min(790px,96vw)}
  .zonehead{padding:14px}
 }
 @media(max-width:760px){
- .chart{position:relative;top:0}
- .chart .atlas{min-height:255px}
  .district .list{max-height:none}
  .list .cover{height:85px}
  .list .filecopy strong{font-size:18px}
@@ -82,7 +72,6 @@ dialog:has(.item.large){width:min(790px,96vw)}
  .quickStart .primary{min-width:auto;padding:9px 12px}
 }
 @media(max-width:370px){
- .atlas .tag{padding:4px 6px;font-size:13px}
  .list .cover{width:23%;height:76px}
  .list button{gap:9px}
  .filterbar>*{padding:0 4px}
@@ -98,4 +87,135 @@ dialog:has(.item.large){width:min(790px,96vw)}
  .chart,.district{scroll-margin-top:8px}
  .home .sectionhead button,.tools button,.notetabs button,.people button,.places button{min-height:44px}
  .entry small,.picker small{font-size:13px}
+}
+
+/* The chart and chapter are distinct destinations. Retain the coastline's ratio. */
+.home header{padding-top:env(safe-area-inset-top,0px)}
+.home #bar,.home .inner,.home .work{padding-inline:max(0px,env(safe-area-inset-left,0px) - 3vw) max(0px,env(safe-area-inset-right,0px) - 3vw)}
+.home main{padding-bottom:calc(48px + env(safe-area-inset-bottom,0px))}
+.home .work{padding-top:0}
+.home .sectionhead{flex-wrap:wrap;margin:1rem 0 .75rem;gap:.6rem .9rem}
+.home .sectionhead h2{font-size:clamp(1.15rem,3vw,1.6rem)}
+.home .sectionhead small{padding-left:.9rem;letter-spacing:0;font-size:.875rem}
+.home .sectionhead button{font-size:.88rem}
+.quickStart{margin:1rem 0 0}
+.area-browser{min-width:0;display:grid;align-content:start;gap:12px;scroll-margin-top:10px}
+.chart{background:radial-gradient(ellipse at 43% 47%,#143d51,#0c2639 68%,#091b2c);border-color:#344e5c}
+.atlas{position:relative;isolation:isolate}
+.harbour{display:block;width:100%;height:auto;aspect-ratio:4/3;user-select:none}
+.depth,.boundaries,.annotations,.coating{pointer-events:none}
+.depth{stroke:#51859a;fill:none;stroke-width:1.3}
+.boundaries{stroke:#071c2d;fill:none;opacity:.38;stroke-width:1.5}
+.land{cursor:pointer;outline:none;-webkit-tap-highlight-color:transparent}
+.land .shore{fill:#418785;stroke:#92d9ce;stroke-width:3;stroke-linejoin:round}
+.land[data-state=complete] .shore{fill:#285f50;stroke:#88d9ae}
+.land[data-state=locked] .shore{fill:#2b4556;stroke:#668696;stroke-width:2.5}
+.land .coating{fill:none}
+.land[data-state=locked] .coating{fill:url(#hatching)}
+.land[data-state=complete] .coating{fill:url(#solved)}
+.land[aria-pressed=true]:not([data-state=locked]) .shore{stroke:#ffda91;stroke-width:5;fill:#a57036}
+.land[aria-pressed=true][data-state=locked] .shore{stroke:#a0b7c6;stroke-dasharray:10 7;stroke-width:3.4}
+.map-name,.annotations{font-family:var(--serif);text-anchor:middle}
+.map-name{font-size:41px;fill:#fff9e8;color:#fff9e8}
+.map-name text{stroke:#0c2639;stroke-width:6px;paint-order:stroke;stroke-linejoin:round;letter-spacing:2px}
+.land[data-state=locked] .map-name{fill:#c2d2dd;color:#b3c8d6}
+.map-sign{fill:#102534;stroke:currentColor;stroke-width:4;stroke-linejoin:round;stroke-linecap:round}
+.land:focus-visible .shore{stroke:white;stroke-width:6}
+.annotations{font-size:29px;letter-spacing:4px;fill:#95bbcc}
+.channel{fill:#a0cddb;font-size:31px;letter-spacing:6px}
+.compass{stroke:#d0b47a;fill:none;stroke-width:1.8}
+.compass text,.scale{fill:#d1bf98;stroke:none;font:30px Georgia;letter-spacing:1px}
+.scale{fill:#98b9c8;font-family:system-ui}
+.map-key{display:flex;justify-content:space-evenly;align-items:center;flex-wrap:wrap;gap:6px;padding:10px 6px;background:#0d1d2b;border-top:1px solid #385363}
+.map-key span{display:flex;align-items:center;gap:.35em;font-size:.815rem;color:#addfd9}
+.map-key span:nth-child(2){color:#a9bccb}
+.map-key span:nth-child(3){color:#9bdbb8}
+.localities{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.region-card{display:grid;align-items:center;min-width:0;border:1px solid #41545f;background:#142532;border-radius:8px;font-size:1rem;position:relative;gap:4px .6rem;color:#a7dcd4;padding:.75rem 1rem}
+.region-card strong{color:#fff3dc;font:700 1.18rem/1.35 var(--serif);letter-spacing:.045em}
+.region-card small{font-size:.85rem;line-height:1.48;color:inherit}
+.region-card b{font:500 .9rem system-ui;font-variant-numeric:tabular-nums;letter-spacing:.03em}
+.region-card[data-state=complete]{color:#96dcb3;background:#112820}
+.region-card[data-state=locked]{color:#aec0cc;background:#111c28;border-color:#303e4c}
+.region-card[data-state=locked] strong{color:#c1ced9}
+.region-card[aria-pressed=true]:not([data-state=locked]){color:#ffd48b;border-color:#eaba74;background:linear-gradient(120deg,#392f20,#1c2127)}
+.region-card[aria-pressed=true]{box-shadow:inset 4px 0 currentColor}
+.region-card[aria-pressed=true][data-state=locked]{border:1px dashed #8da3b3;background:#14212e;box-shadow:inset 3px 0 #91a5b5}
+.region-card svg{width:1.15em;height:1.15em;vertical-align:middle}
+.locality{grid-template-columns:auto 1fr auto;grid-template-rows:auto auto}
+.locality small{grid-column:1/3}
+.cursor{justify-self:end;visibility:hidden}
+[aria-pressed=true]>.cursor{visibility:visible}
+.practice{width:100%;grid-template-columns:auto 1fr minmax(15%,26%) auto;column-gap:1rem;border-color:#746041;background:linear-gradient(110deg,#2a261f,#161f29);color:#e8bf81}
+.practice-text{display:flex;align-items:center;flex-wrap:wrap;gap:.15rem .6rem}
+.practice-text small{flex-basis:100%}
+.chapter-symbol{font-size:1.6rem}
+.practice-meter{display:flex;gap:3px}
+.practice-meter i{background:#5b5245;height:6px;flex:1;border-radius:1px}
+.practice-meter .filled{background:currentColor}
+.browse{font-size:.9rem;display:flex;align-items:center}
+.district{position:sticky;top:14px}
+.district .list{max-height:min(76dvh,690px)}
+.zonehead h2{font-size:1.25rem;gap:.5rem;justify-content:flex-start;flex-wrap:wrap}
+.zonehead h2 svg{color:var(--gold);width:1em}
+.zonehead small{margin-left:auto}
+.zonehead p{font-size:.9rem}
+.zonehead .to-unlock,.return-map{font-size:.92rem;min-height:44px;color:#ffda93}
+.zonehead .to-unlock{margin:0 0 10px}
+.district[data-state=locked] .zonehead h2,.district[data-state=locked] .zonehead h2 svg,.district[data-state=locked] .zonehead h2 small{color:#bdcddd}
+.district[data-state=locked] .list strong{color:#cfdae2}
+.return-map{display:none}
+@media(hover:hover){
+ .land:not([data-state=locked]):hover .shore{stroke-width:5;stroke:#ffeabc}
+ .region-card:hover{border-color:currentColor}
+}
+@media(max-width:1000px){
+ .region-card{padding:.65rem .75rem;column-gap:.45rem}
+ .practice{grid-template-columns:auto 1fr auto}
+ .practice-meter{grid-row:2;grid-column:2}
+ .chapter-symbol,.browse{grid-row:1/3}
+ .browse{grid-column:3}
+ .practice-text small{font-size:.82rem}
+}
+@media(max-width:760px){
+ .area-browser,.localities{gap:8px}
+ .home .sectionhead{gap:.5rem;margin:.55rem 0}
+ .home .sectionhead small{font-size:.8rem;padding-left:.5rem}
+ .home .sectionhead button{font-size:.83rem}
+ .region-card strong{font-size:1.07rem}
+ .locality{row-gap:.1rem}
+ .region-card small{font-size:.805rem}
+ .map-key{padding:8px 3px}
+ .map-key span{font-size:.78rem}
+ .district{position:static}
+ .district .list{max-height:none}
+ .return-map{display:flex;width:100%;border-top:1px solid var(--line);min-height:52px}
+ .hero p{max-width:100%}
+}
+@media(max-width:370px){
+ .home .sectionhead h2{font-size:1rem;gap:5px}
+ .home .sectionhead svg{width:1em}
+ .home .sectionhead small,.home .sectionhead button{font-size:.78rem}
+ .locality{padding:.6rem .55rem}
+ .region-card small{font-size:.76rem}
+ .chapter-symbol{font-size:1.25rem}
+}
+@media(max-height:600px){.district{position:static}}
+
+@media(min-width:1001px){
+ .map-name{font-size:36px}
+ .annotations,.channel{font-size:26px}
+ .compass text,.scale{font-size:25px}
+}
+.region-card[data-state=locked]:not(:disabled):hover{color:#aec0cc;border-color:#738b9c}
+.harbour .map-name,.harbour .annotations{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+.region-card{overflow-wrap:anywhere}
+.home .sectionhead small{white-space:nowrap}
+.area-browser{container-type:inline-size}
+@container (width < 16.5rem){
+ .localities{grid-template-columns:1fr}
+ .practice{grid-template-columns:1fr auto}
+ .practice .chapter-symbol{display:none}
+ .practice-meter{grid-column:1}
+ .browse{grid-column:2}
 }
