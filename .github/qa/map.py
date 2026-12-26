@@ -40,6 +40,11 @@ def capture(w,h,scale=100,simulate=False):
  if scale!=100:p.add_style_tag(content='html {font-size:'+str(scale)+'%}')
  assert p.evaluate('completed()===2 && ids.length===15 && progress(regionById.rookie)===1 && progress(regionById.kowloon)===1')
  assert p.locator('.atlas .land').count()==4 and p.locator('.atlas [data-region=rookie]').count()==0
+ assert '入門委託' in p.locator('.practice').inner_text() and '新手' not in p.content()
+ assert p.evaluate("""()=>['north','kowloon'].every(k=>{
+   const [x,y]=mapLabels[k],path=document.querySelector('.land[data-region="'+k+'"] .shore')
+   return path.isPointInFill(new DOMPoint(x,y))
+ }) && mapLabels.north[1]<mapLabels.kowloon[1] && mapLabels.kowloon[1]<mapLabels.island[1]""")
  def hit(loc):
   if w<1000: loc.tap()
   else:loc.click()
@@ -93,6 +98,8 @@ with sync_playwright() as pw:
  c=b.new_context(storage_state=src,viewport={'width':390,'height':844},is_mobile=True,has_touch=True)
  p=c.new_page();p.goto(url)
  assert p.locator('.region-card[data-state=complete]').count()==5 and p.locator('.land[data-state=complete]').count()==4
+ p.locator('[data-do="zone rookie"]').tap()
+ assert '入門章' in p.locator('.practice').inner_text() and '入門章' in p.locator('.zonehead').inner_text()
  p.locator('[data-do="zone island"]').tap()
  p.locator('.work').screenshot(path=out/'complete.jpg',quality=92)
  print('PASS completed areas',flush=True)

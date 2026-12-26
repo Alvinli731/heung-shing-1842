@@ -1,7 +1,7 @@
 'use strict';
 // Chapter order and gates remain independent of the four geographic areas.
 const regions=[
- {id:'rookie',name:'新手篇',heading:'新手偵探篇',area:'九龍',gate:{share:.5}},
+ {id:'rookie',name:'入門委託',heading:'入門委託',area:'九龍',gate:{share:.5}},
  {id:'kowloon',name:'九龍',heading:'九龍正式委託',area:'九龍',gate:{share:.5}},
  {id:'island',name:'港島',heading:'港島委託',area:'港島',gate:{share:.5}},
  {id:'north',name:'新界',heading:'新界委託',area:'新界',gate:{share:.5}},
@@ -50,10 +50,11 @@ function goal(r){
  const i=regions.indexOf(r),prev=regions[i-1],next=regions[i+1];
  if(!opened.has(r.id)){
   const remaining=prev.target-progress(prev);
+  if(prev.id==='rookie')return `待解鎖 · 再破 ${remaining} 宗入門委託即可開放`;
   return opened.has(prev.id)?`待解鎖 · ${prev.name}再破 ${remaining} 宗即可開放`:`待解鎖 · 先開放${prev.name}，再破 ${remaining} 宗`;
  }
  if(next&&!opened.has(next.id))return `再破 ${Math.max(0,r.target-progress(r))} 宗不同案件，開放${next.heading}`;
- if(r.id==='rookie')return progress(r)===r.files.length?'已獲成就　·　新手偵探畢業':'正式委託已開放，完成全篇可獲畢業章';
+ if(r.id==='rookie')return progress(r)===r.files.length?'已獲成就「入門章」':'九龍已開放，完成所有入門委託可獲「入門章」';
  return next?`${next.heading}已開放`:'自由接案，重玩保留最佳評級';
 }
 function phase(k){

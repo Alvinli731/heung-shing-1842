@@ -22,14 +22,14 @@ function zoneButton(r,chapter=false){
  const badge=`<span class="state-mark">${icon(zoneIcon[state])}</span>`;
  if(chapter){
   const n=regionById.kowloon;
-  const caption=state==='complete'?'已完成 · 新手偵探畢業':opened.has(n.id)?'九龍已開放 · 可繼續練習':`再破 ${r.target-count} 宗開放九龍`;
+  const caption=state==='complete'?'已完成 · 已獲「入門章」':opened.has(n.id)?'九龍已開放 · 可繼續練習':`再破 ${r.target-count} 宗開放九龍`;
   return btn('zone '+r.id,`<span class="chapter-symbol">${icon('book')}</span>
     <span class="practice-text"><strong>${r.heading}</strong>${tally}<small>${caption}</small></span>
     <span class="practice-meter" aria-hidden="true">${join(r.files,(_,i)=>`<i class="${i<count?'filled':''}"></i>`)}</span>
     <span class="browse">${selected===r.id?'已選':'揀案'}${icon('right')}</span>`,'region-card practice',zoneAttrs(r));
  }
  const {prior,missing}=requirement(r);
- const desc=state==='locked'?`${prior.name}尚欠 ${missing} 宗`:statusText[state];
+ const desc=state!=='locked'?statusText[state]:prior.id==='rookie'?`入門尚欠 ${missing} 宗`:`${prior.name}尚欠 ${missing} 宗`;
  return btn('zone '+r.id,`${badge}<strong>${r.name}</strong>${tally}<small>${desc}</small>
  <span class="cursor">${icon('right')}</span>`, `region-card locality${state==='locked'?' dim':''}`,zoneAttrs(r));
 }
@@ -91,12 +91,12 @@ function zonePanel(r){
  if(state==='locked'){
   let target=prior;
   while(!opened.has(target.id))target=requirement(target).prior;
-  cta=btn('prerequisite '+target.id,`去${target.name}揀案`+icon('right'),'to-unlock');
+  cta=btn('prerequisite '+target.id,(target.id==='rookie'?'揀入門委託':`去${target.name}揀案`)+icon('right'),'to-unlock');
  }
  return `<section class="district" id="current-zone" aria-labelledby="zone-title" data-state="${state}">
  <div class="zonehead" aria-live="polite">
- <h2 id="zone-title">${icon(zoneIcon[state])}${r.heading}<small>${progress(r)} / ${r.files.length}</small></h2>
- <p>${state==='complete'?'全部委託已完成 · 可重溫結局':goal(r)}</p>${cta}
+ <h2 id="zone-title">${icon(r.id==='rookie'&&state==='available'?'book':zoneIcon[state])}${r.heading}<small>${progress(r)} / ${r.files.length}</small></h2>
+ <p>${state==='complete'&&r.id!=='rookie'?'全部委託已完成 · 可重溫結局':goal(r)}</p>${cta}
  <progress aria-label="已破案" value="${progress(r)}" max="${r.files.length}"></progress></div>
  <div class="list">${join(r.files,k=>fileRow(k,'select'))}</div>
  ${btn('to-map',icon('map')+'返回案件地圖','return-map')}</section>`;
