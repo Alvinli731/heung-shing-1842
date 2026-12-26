@@ -1,0 +1,101 @@
+/* A single illustrated spread, independent of the number of commissions. */
+.allCases,.filtercount button,.zoom{color:var(--gold);font-size:15px;min-height:44px}
+.allCases{margin:10px auto 0;width:100%}
+.chart{align-self:start;position:sticky;top:24px}
+.chart .atlas{width:100%;flex:none;min-height:290px}
+.atlas .tag{padding:5px 11px;min-height:46px;letter-spacing:0;border-radius:7px;font-size:16px;gap:6px}
+.atlas .tag b{font:500 13px/1.5 sans-serif;border-left:1px solid currentColor;padding-left:6px;opacity:.88}
+.atlas .tag.chosen.dim{background:#d6e4ed;color:#162433}
+.atlas .tag:after{inset:0}
+.district{align-self:start;min-width:0;overflow:hidden;background:var(--panel);border:1px solid var(--trim);border-radius:9px}
+.district:focus{outline:none}
+.zonehead{padding:18px 21px 13px;background:linear-gradient(110deg,#203041,#162333)}
+.zonehead h2{display:flex;justify-content:space-between;align-items:center;font-size:22px}
+.zonehead h2 small{font:500 15px sans-serif;color:var(--gold)}
+.zonehead p{margin:4px 0 10px;color:#d7dce1;font-size:14px}
+.zonehead progress{appearance:none;display:block;width:100%;height:4px;border:0;border-radius:4px;background-color:#43505a;overflow:hidden}
+.zonehead progress::-webkit-progress-bar{background-color:#43505a}
+.zonehead progress::-webkit-progress-value{background-color:var(--gold)}
+.zonehead progress::-moz-progress-bar{background-color:var(--gold)}
+.district .list{max-height:clamp(405px,56vh,620px);overflow:auto;padding:0 20px;scrollbar-width:thin;scrollbar-color:#536071 transparent}
+.list .filecopy{min-width:0;flex:1;overflow-wrap:anywhere;line-height:1.38}
+.filecopy strong{display:block;color:var(--cream);font:700 19px/1.4 var(--serif)}
+.filecopy small{display:block;color:#bac6d2;font-size:13px}
+.list button.active small:last-child{color:var(--gold)}
+.list button.done small:last-child,.list button.done>svg{color:#97d5c1}
+.list button:last-of-type{border-bottom:0}
+.list button:hover strong{color:var(--gold)}
+.list button>svg{flex:none;width:18px}
+.list button:focus-visible{outline-offset:-2px}
+.list .cover{width:29%;height:92px;max-width:158px}
+.casefile .sheet{padding:0}
+.casefile .dossier{border:0;border-radius:0}
+.casefile .allCases{margin:0 0 10px}
+.casefile .poster{flex:auto;aspect-ratio:2}
+.catalog{width:min(690px,96vw)}
+.filterbar{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.filterbar>*{min-width:0;margin:0;appearance:auto;background:#0d151f;border:1px solid #4b5661;min-height:46px;border-radius:6px;padding:0 9px;color:var(--cream);font-size:16px}
+.filterbar input{grid-column:span 3}
+.filterbar *:focus-visible{outline:2px solid var(--gold)}
+.filtercount{font-size:14px;display:flex;align-items:center;justify-content:space-between;margin-top:6px;border-bottom:1px solid var(--trim)}
+/* Keep the entire scene, including any live captions, in the same coordinate space. */
+.picture,.cover>.picture,.list .cover>.picture{display:block;position:absolute;aspect-ratio:2;width:100%;background-size:100% 200%;background-repeat:no-repeat;pointer-events:none}
+.sceneart>.picture{inset:0;height:100%}
+.cover{container-type:size}
+.cover>.picture,.list .cover>.picture{top:50%;left:50%;transform:translate(-50%,-50%);width:max(100%,200cqh)}
+.cover>span:not(.picture){width:max(100%,100cqh)}
+.pick button>div{text-align:left;overflow-wrap:anywhere}
+.pick button small{display:block;line-height:1.4;font-size:12px;color:#b8c9d5}
+.pick>div{min-width:0}
+.pick:has(>.look[aria-expanded=true]){grid-column:1/-1}
+.item.large{--fac-scale:1.22}
+.item.large details p{font-size:19px}
+dialog:has(.item.large){width:min(790px,96vw)}
+.item .zoom{border:1px solid #dfbb7a70;border-radius:6px;padding:0 12px;display:flex;margin-left:auto}
+.sticky{z-index:2}
+@media(max-width:1000px){
+ .atlas .tag{padding:5px 7px;font-size:14px;gap:4px}
+ .atlas .tag b{font-size:12px;padding-left:4px}
+ .district .list{padding:0 13px}
+ .list button{gap:12px}
+ .district .list button>svg{display:none}
+ .district .rating{gap:3px;font-size:12px}
+ .district .rating span{font-size:12px;letter-spacing:0}
+ .district .rating em{margin:0 3px}
+ .zonehead{padding:14px}
+}
+@media(max-width:760px){
+ .chart{position:relative;top:0}
+ .chart .atlas{min-height:255px}
+ .district .list{max-height:none}
+ .list .cover{height:85px}
+ .list .filecopy strong{font-size:18px}
+ .filterbar{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .filterbar input{grid-column:span 2}
+ .filterbar select:last-child{grid-column:span 2}
+ .zonehead h2{font-size:21px}
+ .catalog .sheet{padding:14px}
+ .dialogbar{z-index:4}
+ .quickStart{gap:12px}
+ .quickStart p{display:none}
+ .quickStart h2{font-size:18px}
+ .quickStart .primary{min-width:auto;padding:9px 12px}
+}
+@media(max-width:370px){
+ .atlas .tag{padding:4px 6px;font-size:13px}
+ .list .cover{width:23%;height:76px}
+ .list button{gap:9px}
+ .filterbar>*{padding:0 4px}
+ .pick>div{padding-inline:0}
+ .chapter h1{font-size:26px}
+}
+.evidence .item .zoom{color:#573716;border-color:#866335;background:#f9dfac}
+.evidence .item .zoom[aria-pressed=true]{background:#5c421e;color:#fff4dc}
+.work{padding-top:clamp(14px,2vw,24px)}
+.filecopy .rating,.record{font-variant-numeric:tabular-nums}
+.casefile .record{text-wrap:pretty;letter-spacing:0}
+@media(max-width:760px){
+ .chart,.district{scroll-margin-top:8px}
+ .home .sectionhead button,.tools button,.notetabs button,.people button,.places button{min-height:44px}
+ .entry small,.picker small{font-size:13px}
+}

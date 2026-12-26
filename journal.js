@@ -6,11 +6,11 @@ function search(){
  const next=game.places.findIndex(p=>p.items.some(x=>!collected(x)));
  return `<section class="chapter searchtitle"><div class="kicker">${icon('pin')}${game.location}</div><h1>現場搜證</h1><p>直接撳場景入面嘅物件${showLight?'，留意微光。':'。呢度冇微光，可以請搭檔提示。'} 已收集 ${s.found.length} / ${Object.keys(game.items).length} 件證物。</p></section>
  <div class="places">${join(game.places,({name,items},i)=>btn('place '+i,`${name}<small>${items.filter(collected).length} / ${items.length}</small>`,'panel',`aria-pressed="${s.place===i}"`))}</div>
- <div class="sceneart" style="background-image:url(${assets.scene(id,s.place)});background-position:center ${(w.sceneSlot??s.place)%2*100}%">
+ <div class="sceneart">${scenePicture(id,s.place)}
  ${join(place.items,(k,i)=>{
     const [x,y,width,height]=w.rooms[s.place][i],found=collected(k);
     const label=slips[k]?k.slice(1)+' 號櫃':game.items[k].title;
-    return btn('inspect '+k,found?icon('check'):w.tutorial?`<i></i><span class="hitName">${label}</span>`:'<i></i>','hit '+(found?'taken':showLight?'light':''),`style="left:${x}%;top:${y}%;width:${width}%;height:${height}%" aria-label="查看${label}${found?'，已收錄':''}"`);
+    return btn('inspect '+k,found?icon('check'):'<i></i>','hit '+(found?'taken':showLight?'light':''),`style="left:clamp(22px,${x}%,100% - 22px);top:clamp(22px,${y}%,100% - 22px);width:${width}%;height:${height}%" aria-label="查看${label}${found?'，已收錄':''}"`);
  })}</div>
  <div class="sceneinfo">${icon('eye')}<p>${place.scene}</p></div>
  <div class="actions">${btn('tab room','返'+game.room+icon('next'),left?'sub':'primary')}${next!==-1&&s.place!==next&&!place.items.some(x=>!collected(x))?btn('place '+next,'去'+game.places[next].name+icon('next'),'primary'):''}</div>`;
@@ -21,9 +21,13 @@ function crop(k){
  const i=game.places.findIndex(p=>p.items.includes(k));
  if(i<0)return '';
  const [x,y,width,height]=world[id].rooms[i][game.places[i].items.indexOf(k)];
- const z=Math.max(25,Math.min(60,Math.max(width,height*.63)*1.22));
- const left=Math.max(0,Math.min(100-z,x-z/2)),top=(world[id].sceneSlot??i)%2*50+Math.max(0,Math.min(50-z/2,y*.5-z/4));
- return `<span class="crop" style="background-image:url(${assets.scene(id,i)});background-size:${10000/z}% auto;background-position:${100*left/(100-z)}% ${100*top/(100-z/2)}%"></span>`;
+ const [cx,cy,span]=world[id].focus?.[k]||[];
+ const z=span??Math.max(25,Math.min(60,Math.max(width,height*.63)*1.22));
+ const left=cx??Math.max(0,Math.min(100-z,x-z/2)),top=cy??Math.max(0,Math.min(100-z,y-z/2));
+ return `<span class="crop">${scenePicture(id,i,`width:${10000/z}%;left:${-100*left/z}%;top:${-100*top/z}%`)}</span>`;
+}
+function zoomControl(){
+ return btn('zoom','放大證物','zoom','aria-pressed="false"');
 }
 function detail(k,expand=false){
  const a=game.items[k];
@@ -31,7 +35,7 @@ function detail(k,expand=false){
  const controls=id==='tea'&&k==='cam'?btn('compare','左右翻轉畫面','compare','aria-pressed="false"'):
   id==='light'&&k==='spot'?btn('sample',icon('volume')+'重播綵排鼓聲','compare'):'';
 
- return `<div class="item">${diagram||crop(k)}${controls}<small>${a.kind}</small><p${diagram&&['notes','sale','note','laptop'].includes(k)?' class="reader"':''}>${a.body}</p>${a.extra?`<details ${expand?'open':''}><summary>仔細查閱</summary><p>${a.extra}</p></details>`:''}</div>`;
+ return `<div class="item">${zoomControl()}${diagram}${controls}${a.extra?`<details ${expand?'open':''}><summary>仔細查閱</summary><p>${a.extra}</p></details>`:''}</div>`;
 }
 function inspect(k){
  stopVoice();
@@ -39,7 +43,7 @@ function inspect(k){
   if(!s.doors.includes(k))s.doors.push(k);
   if(s.doors.length===3&&!s.found.includes('notes'))s.found.push('notes');
   render(false);
-  show(k.slice(1)+' 號櫃',`<div class="item">${exhibit(id,k)}<p class="reader">${slips[k]}</p></div>
+  show(k.slice(1)+' 號櫃',`<div class="item">${zoomControl()}${exhibit(id,k)}</div>
     <div class="stamp">${icon('check')}已抄低 ${s.doors.length} / 3　${s.doors.length===3?'三張便條已合併收錄':'抄齊就可以一齊比對'}</div>${btn('close','收好','primary wide')}`,'evidence');return;
  }
  if(!s.found.includes(k))s.found.push(k);
@@ -67,7 +71,7 @@ function hint(){
 function evidenceState(k){
  const log=s.log.filter(q=>q.pair.includes(k)),names=[...new Set(log.map(q=>game.people[speaker(q.ref)].name))];
  const used=log.filter(q=>q.success).map(q=>challenge(q.success));
- const doubt=used.some(ch=>ch.doubt?.includes(k)),verified=used.some(ch=>!ch.doubt?.includes(k));
+ const doubt=used.some(ch=>ch.doubt?.includes(k)),verified=used.some(ch=>(ch.verify||ch.pair).includes(k));
  const pinned=game.people.filter((p,i)=>s.pins[i]?.includes(k)).map(p=>p.name);
  return [names.length?'曾質問 '+names.join('、'):'未使用',doubt?'存在疑點':verified?'已證實':'',pinned.length?'已連結 '+pinned.join('、'):''].filter(Boolean).join(' · ');
 }

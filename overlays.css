@@ -1,0 +1,10 @@
+/* Keep the printed details registered to the same full 2:1 picture in rooms,
+   evidence thumbnails and the reconstruction. They never receive pointer input. */
+svg.scene-ink{
+  display:block;position:absolute;inset:0;width:100%;height:100%;
+  overflow:hidden;pointer-events:none;user-select:none;
+  font-family:"PingFang HK","Noto Sans CJK TC","Microsoft JhengHei",sans-serif;
+  font-weight:600;line-height:normal;letter-spacing:normal;text-shadow:none;
+}
+.scene-ink text{font-variant-numeric:tabular-nums}
+.scene-ink .smoothed{paint-order:stroke;stroke:#ffdfa3;stroke-width:.35}
