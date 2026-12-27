@@ -219,3 +219,14 @@ dialog:has(.item.large){width:min(790px,96vw)}
  .practice-meter{grid-column:1}
  .browse{grid-column:2}
 }
+
+/* Keep adjacent controls separate, even on a 320px handset. */
+@media(max-width:760px){
+ #bar .tools{gap:1px;flex:none}
+ #bar .tools .help,#bar .tools .sound{width:44px;min-width:44px;margin:0}
+ #bar .back{min-width:0}
+ #bar .back span{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+ #bar .back svg{flex:none}
+ #bar .brand{letter-spacing:.04em;gap:4px}
+}
+.evidence :focus-visible{outline:3px solid #723812;outline-offset:1px}

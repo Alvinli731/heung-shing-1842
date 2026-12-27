@@ -26,7 +26,7 @@ cases.quick={
  required:['wrong-record'],need:'有人講過自己簽收咗邊個編號。對一對本人嘅取貨紀錄。',
  events:[],orderHint:'先睇編號，再對收據。',culprit:1,
  wrong:['森叔留起咗唱片。睇吓實際邊個簽收。','','樂仔冇取貨紀錄。再對收據。'],
- proof:['receipt','albums'],proofPrompt:'邊兩件證物可以證明你嘅指控？',
+ proof:['receipt','albums'],proofPrompt:'一件證明邊個簽收，另一件證明佢拎走邊張唱片。',
  gaps:{receipt:'要知道邊個簽收、拎走邊個編號。',albums:'要知道編號對應邊張唱片。'},
  bonds:['熟客','一齊執舖','認識多年'],timeline:[`留起《${f.albums[1][0]}》`,'簽收唱片','執枱'],
  suspectHints:[`邊個講過自己簽收嗰張係幾多號？點樣查到佢有冇記錯？`],

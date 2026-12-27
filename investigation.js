@@ -40,7 +40,18 @@ function route(){
 function jump(tab){
  stopVoice();s.tab=tab;render();mix();
 }
+// Rebuilding a view detaches its focused button, including the opener of a modal.
+let dialogOrigin;
+function restoreAction(action){
+ if(action)document.querySelector('button[data-do="'+CSS.escape(action)+'"]')?.focus({preventScroll:true});
+}
+modal.addEventListener('close',()=>{
+ if(modal.open)return;
+ if(document.activeElement===document.body)restoreAction(dialogOrigin);
+ dialogOrigin=null;
+});
 function render(top=true){
+ const focusAction=document.activeElement?.dataset.do;
  save();
  if(game&&s.tab==='report')warmArt();
  document.title=`${game?game.title:introStep?'序章':'事務所'}｜香城私家偵探`;
@@ -51,11 +62,12 @@ function render(top=true){
  if(!game)main.innerHTML=introStep==='choose'?chooseIntro():introStep==='commission'?commission():office();
  else{
    const tabs=[['room','room','口供室'],['search','search','現場搜證'],['report','pen','結案']];
-   const nav=['start','end','fail'].includes(s.tab)?'':`<nav>${join(tabs,([key,ic,label])=>btn('tab '+key,icon(ic)+label,key===s.tab?'active':''))}</nav>`;
+   const nav=['start','end','fail'].includes(s.tab)?'':`<nav>${join(tabs,([key,ic,label])=>btn('tab '+key,icon(ic)+label,key===s.tab?'active':'',key===s.tab?'aria-current=page':''))}</nav>`;
    main.innerHTML=nav+({start:opening,room,search,report,end:reveal,fail:failure})[s.tab]();
  }
  if(!game&&!introStep)observeCovers(main);
  if(!persistent)main.insertAdjacentHTML('afterbegin','<p role="alert">瀏覽器未開放儲存，重新載入會失去進度。</p>');
+ if(!top&&!modal.open)restoreAction(focusAction);
  if(top){window.scrollTo(0,0);main.focus({preventScroll:true})}
 }
 function show(title,body,cls=''){
@@ -84,7 +96,7 @@ function opening(){
  return `<section class="banner">${cover(id)}<div class="map">${icon('pin')}${game.location} · ${game.room}</div><h1>${game.title}</h1><p>${game.intro}</p></section>
  <div class="partner">${portrait(r)}<div><small>${staff[r][0]}　·　${staff[r][1]}</small><p>${v?voices[r+'Intro']:world[id].pair[r==='m'?0:1]}</p></div>${v?btn('listen intro',icon('volume')+'聽口供','listen'):''}</div>
  <div class="witnesses">${join(game.people,(p,i)=>`<section class="panel"><h3>${person(i)}${v?btn('listen '+tapeCast[i],icon('volume'),'hear',`aria-label="重聽${p.name}口供"`):''}</h3>${join(p.lines,line=>`<p>「${line}」</p>`)}</section>`)}</div>
- ${world[id].skill?'<div class="lesson">入門練習　·　'+world[id].skill+'　｜　先搜證，再揀口供。質問用一件，結案用兩件。</div>':v?'<div class="lesson">案件提示　·　先撳三道櫃門，再去收銀枱。返試音室揀一句原話，睇清楚要一件定兩件。只有便條受真假規則限制。</div>':''}
+ ${world[id].skill?'<div class="lesson">入門練習　·　'+world[id].skill+'　｜　揀一句口供，用一件證物指出矛盾。結案要兩件，證明邊個做過。</div>':v?'<div class="lesson">案件提示　·　先撳三道櫃門，再去收銀枱。返試音室揀一句原話，睇清楚要一件定兩件。只有便條受真假規則限制。</div>':''}
  <div class="actions">${btn('tab search','出發搜證'+icon('next'),'primary')}</div>`;
 }
 function choosePeople(action,who){
@@ -173,7 +185,10 @@ function answer(){
     for(const label of modal.querySelectorAll('[data-usage]')){
       label.textContent=evidenceState(label.dataset.usage,question);
     }
-    syncQuestion($('[data-do="challenge"]',modal));
+    const submit=$('[data-do="challenge"]',modal);
+    const keyboard=submit.matches(':focus-visible');
+    syncQuestion(submit);
+    if(keyboard)modal.querySelector('.pick button[aria-pressed="true"]')?.focus();
     return;
   }
   s.log.push(entry);
@@ -261,6 +276,7 @@ document.addEventListener('click',e=>{
   const b=e.target.closest('button[data-do],.land[data-do]');
   if(!b)return;
   const [act,k]=b.dataset.do.split(' ');
+  if(!modal.open)dialogOrigin=b.dataset.do;
   if(['sound','files','help','ask','reset'].includes(act))stopVoice();
   if(!['mute','sound','stop','close'].includes(act))mix(true);
   switch(act){
