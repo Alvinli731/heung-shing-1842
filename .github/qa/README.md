@@ -1,7 +1,9 @@
 # 私有回歸測試 · 23 案
 
+本輪見 [23 案逐件圖證與推理](visual-audit.md) 及 [手機桌面結果](visual-results.md)。原有報告反映當時版本。
+
 手機載入、鍵盤及封面延遲載入驗收見 [體驗測試](experience/README.md)。
-最新補圖及驗收見 [media-status.md](media-status.md)。
+上一輪補圖及驗收見 [media-status.md](media-status.md)。
 本目錄含完整劇透。請參閱[入門八案](rookie-audit.md)、[原七案](original-audit.md)、[新八案](new-audit.md)。`matrix.cjs` 由三份文件同劇本建立逐案圖文、質疑、舉證同餘項對照表。執行環境為 Python 3、Playwright、Linux 的 /usr/bin/chromium 及 Node。用獨立瀏覽器 context，不會讀寫玩家瀏覽器。從專案根目錄啟動 `python3 -m http.server 3123 --bind 127.0.0.1`，然後在另一個終端機進入本目錄。勿部署試作版。
 
 ```sh
