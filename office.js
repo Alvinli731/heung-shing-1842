@@ -106,9 +106,24 @@ function selectCase(k,fromIndex=false){
  ${btn('open '+k,open?((a.tab==='end'?'重溫結局':a.started?'繼續調查':'開始調查')+icon('next')):icon('lock')+'待解鎖','primary wide',open?'':'disabled')}</div></article>
  ${fromIndex?btn('back-files',icon('back')+'返回篩選結果','allCases'):''}`,'casefile');
 }
+// CSS backgrounds would otherwise load every sheet, even below the catalogue fold.
+function observeCovers(root){
+ root.coverObserver?.disconnect();
+ const reveal=node=>node.outerHTML=cover(node.dataset.cover);
+ const nodes=root.querySelectorAll('[data-cover]');
+ if(!('IntersectionObserver' in window)){nodes.forEach(reveal);return}
+ const observer=new IntersectionObserver(entries=>{
+  for(const {target,isIntersecting} of entries)if(isIntersecting&&target.isConnected){
+   observer.unobserve(target);
+   reveal(target);
+  }
+ },{rootMargin:'180px 0px'});
+ root.coverObserver=observer;
+ nodes.forEach(node=>observer.observe(node));
+}
 function fileRow(k,action){
  const w=world[k],a=read(k);
- return btn(action+' '+k,cover(k)+`<span class="filecopy"><small>${w.district} · ${cases[k].location}</small>
+ return btn(action+' '+k,`<span class="cover" data-cover="${k}" aria-hidden="true"></span><span class="filecopy"><small>${w.district} · ${cases[k].location}</small>
  <strong>${cases[k].title}</strong>${difficulty(k)}
  <small>${isActive(k)?status(k):a.record?`已破案　·　最佳 ${a.record.grade}`:!unlocked(k)?'待解鎖':w.skill||'未調查'}</small></span>
  ${icon(!unlocked(k)?'lock':a.record&&!isActive(k)?'check':'right')}`,phase(k));
@@ -136,6 +151,7 @@ function files(back=false){
    filterDefs.every(([key,,,field])=>!filters[key]||field(k)===filters[key]||key==='status'&&filters[key]==='done'&&isDone(k)));
   $('#resultcount').textContent=`符合條件　${found.length} / ${ids.length} 宗`;
   $('#allfiles').innerHTML=join(found,k=>fileRow(k,'file'))||'<p>搵唔到符合條件嘅委託，試吓放寬篩選。</p>';
+  observeCovers(modal);
  }
  for(const field of modal.querySelectorAll('.filterbar > *')){
   const key=field.id.replace('by-','');

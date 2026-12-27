@@ -112,6 +112,7 @@ function selectZone(k,from){
  browse.innerHTML=(k==='rookie'?'已選':'揀案')+icon('right');
  $('#current-zone').outerHTML=zonePanel(regionById[k]);
  const panel=$('#current-zone');
+ observeCovers(main);
  if(active && !from.isConnected)$('.region-card[aria-pressed=true]').focus({preventScroll:true});
  const head=panel.querySelector('.zonehead').getBoundingClientRect();
  const target=Math.min(148,innerHeight*.22);

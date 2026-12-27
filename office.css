@@ -110,6 +110,8 @@ footer a{color:#c5c5c2;text-decoration:none}
 
 
 /* First-run character selection and first commission. */
+@font-face{font-family:Entry;src:url(art/entry.woff) format('woff');font-weight:700;font-display:swap}
+.onboarding{--serif:Entry,"Songti TC","Noto Serif CJK HK",serif}
 .onboarding main{padding:0 0 28px}
 .onboarding .tools{gap:12px}
 .prologue-entry,.commission{width:min(92%,800px);margin:0 auto}

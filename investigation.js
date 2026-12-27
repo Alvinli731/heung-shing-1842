@@ -33,7 +33,7 @@ function route(){
  modal.close(); stopVoice();
  id=location.hash.slice(1);
  game=!introStep&&ids.includes(id)&&unlocked(id)?cases[id]:null;
- if(game){s=read(id);store.write('hc-last-v1',id);selected=world[id].zone;warmArt()}
+ if(game){s=read(id);store.write('hc-last-v1',id);selected=world[id].zone}
  else if(id&&!introStep){history.replaceState(null,'',location.pathname+location.search)}
  render();mix();
 }
@@ -42,6 +42,7 @@ function jump(tab){
 }
 function render(top=true){
  save();
+ if(game&&s.tab==='report')warmArt();
  document.title=`${game?game.title:introStep?'序章':'事務所'}｜香城私家偵探`;
  document.body.className=game?'playing':introStep?'home onboarding':'home';
  const head=game?btn('home',icon('back')+`<span>${game.title}</span>`,'back','aria-label="返回事務所"'):`<div class="brand"><img src="art/mark.svg" alt="">香城私家偵探</div>`;
@@ -53,6 +54,7 @@ function render(top=true){
    const nav=['start','end','fail'].includes(s.tab)?'':`<nav>${join(tabs,([key,ic,label])=>btn('tab '+key,icon(ic)+label,key===s.tab?'active':''))}</nav>`;
    main.innerHTML=nav+({start:opening,room,search,report,end:reveal,fail:failure})[s.tab]();
  }
+ if(!game&&!introStep)observeCovers(main);
  if(!persistent)main.insertAdjacentHTML('afterbegin','<p role="alert">瀏覽器未開放儲存，重新載入會失去進度。</p>');
  if(top){window.scrollTo(0,0);main.focus({preventScroll:true})}
 }
