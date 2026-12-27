@@ -212,8 +212,73 @@ function verify(id,c,log=true){
  assert.deepEqual(Array.from(c.proof).sort(),ids,id+' evidence');
  if(log)console.log('PASS',id,c.title,reason,input.people.map((n,i)=>n+'='+traces[i]+(traces[i]===target?'✓':'×')).join(' / '),ids.join('+'),events.join(' → '));
 }
+// Sufficient *direct documentation* for the exact words being challenged.
+// Each row is [a phrase from the witness, one detector per independent fact].
+// The detectors operate on the evidence captions and text, not IDs or q.pair.
+// A detector can match multiple exhibits (e.g. two ways to date the ribbon).
+const interviewFacts = {
+ press:[
+  ['紅章梗係最後', /黑框遮住同一個紅圈/]
+ ],
+ tram:[
+  ['過咗雲吞舖', /鏡頭正對髮廊。「月底結業」仍喺/]
+ ],
+ pitch:[
+  ['後面個靶着正中間', /唯一命中位置\s+右邊一列，中間嗰格/]
+ ],
+ kiln:[
+  ['行字梗係喺釉面', /透明釉完整蓋過每一筆，最面嗰層冇墨/]
+ ],
+ stage:[
+  ['塊絨明明同色', /將真釵放喺正面外露嘅紅絨托/, /首次開盒[\s\S]*正面露出白絨空托/],
+  ['雕龍嗰個柄都係我揸', /三條長尾羽嘅係鳳/, /明皓雙手握住有三條長尾羽嗰邊/]
+ ],
+ market:[
+  ['一斤係連罐', /瑤柱\s+◆ 1 斤/, /◆ 已扣罐重/],
+  ['剪開條帶之後', /10:04[\s\S]*合重\s+16 兩/, /10:20[\s\S]*剪開禮袋絲帶|10:04 覆磅[\s\S]*覆磅後先綁好禮袋/]
+ ],
+ reef:[
+  ['夠四十公斤', /西堤\s+18 公斤[\s\S]*東灘\s+30 公斤/, /途中冇卸過[\s\S]*磅全艙垃圾淨重/],
+  ['白聯同贊助商收到嘅黃聯', /贊助商黃聯[\s\S]*申報總數\s+48 公斤/, /白聯\s+總數留空/]
+ ],
+ broth:[
+  ['同今日簽嗰張一樣', /試位用[\s\S]*雙耳\s+月記/, /三店聯署正本[\s\S]*雙耳\s+榕記/],
+  ['金帶煲掛住嘅都係同一間舖', /揭牌一刻[\s\S]*金帶扣實雙耳煲，牌寫榕記/, /轉枱後[\s\S]*金帶仍扣雙耳煲，牌寫月記/],
+  ['袖口同個袋都同麥生一樣', /格仔袖隻手.*方底袋/, /麥生\s+格仔袖、圓底袋/]
+ ]
+};
+function checkInterviews(id,c){
+ const docs=Object.entries(c.items).map(([key,item])=>({
+  key,text:[item.title,item.kind,item.body,item.extra].join('\n')
+ }));
+ const hypotheses = interviewFacts[id];
+ assert.equal(hypotheses.length,c.challenges.length);
+ const signature=keys=>[...keys].sort().join('+');
+ for(const [i,[phrase,...tests]] of hypotheses.entries()){
+  const q=c.challenges[i], [person,index]=q.line.split(':');
+  const prior=c.challenges.slice(0,i).find(x=>x.id===person);
+  const testimony=prior?prior.responses[index][1]:c.people[person].lines[index];
+  const label=id+' '+q.id;
+  assert(testimony.includes(phrase),label+' witness line changed');
+  const establishes=selection=>tests.every(test=>selection.some(d=>test.test(d.text)));
+  const minimal=[];
+  for(let mask=1;mask<2**docs.length;mask++){
+   const selected=docs.filter((_,n)=>mask & (1<<n));
+   if(!establishes(selected))continue;
+   if(selected.some(d=>establishes(selected.filter(x=>x!==d))))continue;
+   minimal.push(signature(selected.map(x=>x.key)));
+   // Erase each contributor in the minimum set; the rest must lack a fact.
+   for(const d of selected){
+    const without=selected.map(x=>x===d?{text:''}:x);
+    assert(!establishes(without),label+' redundant exhibit '+d.key);
+   }
+  }
+  assert.deepEqual(minimal.sort(),[q.pair,...(q.alternatives||[])].map(signature).sort(),label+' missing or excessive demands');
+ }
+}
+for(const id of Object.keys(models)) checkInterviews(id,cases[id]);
 for(const id of Object.keys(models)) verify(id,cases[id]);
-console.log('PASS',Object.keys(models).length,'hand-modelled cases. Premises and evidence roles require human review after edits.');
+console.log('PASS',Object.keys(models).length,'hand-modelled cases, 13 interview claims and all minimal direct evidence sets. Premises and evidence roles require human review after edits.');
 
 // Optional sensitivity checks: node .github/qa/deductions.cjs --negative
 // Mutate one displayed fact per case in a throwaway clone. Either a missing

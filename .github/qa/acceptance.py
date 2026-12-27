@@ -93,7 +93,7 @@ def mutate():
    assert '791' in ev("game.items['"+k+"'].body")
    click('zoom');snap("791-"+k);click('zoom')
   click('close')
- click('tab room');click('who 1');click('ask 1:0');click('pair albums');click('pair receipt');click('challenge')
+ click('tab room');click('who 1');click('ask 1:0');click('pair receipt');click('challenge')
  assert '791' in p.locator('dialog').inner_text()
  snap('791-question')
  click('tab report');click('suspect 1');click('proof albums');click('proof receipt');click('submit');click('frame')

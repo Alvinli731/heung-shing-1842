@@ -17,7 +17,7 @@ const section = (a,b) => {
  assert(i>=0 && j>i,'Could not isolate '+a+' to '+b);
  return engine.slice(i,j);
 };
-const scoring = section('function successGrade(', 'function answer(')+'\n'+section('function judge(', "document.addEventListener('click'");
+const scoring = section('function needed(', 'function ask(')+'\n'+section('function successGrade(', 'function answer(')+'\n'+section('function judge(', "document.addEventListener('click'");
 const test = `
 const prefs={role:'f'};
 const syncRegions=()=>{},speak=()=>{},join=(a,f)=>a.map(f).join('');
@@ -28,8 +28,11 @@ function run(key, order, suspect, proof, choice, failed=0, hints=0, record=null)
  judge();
  return s;
 }
-({cases,world,run,slips})`;
-const {cases,world,run,slips}=vm.runInNewContext([author,scoring,test].join('\n;\n'),{});
+({cases,world,run,slips,probe(key,ref,selected){
+ id=key;game=cases[key];
+ return [needed(ref),matchInterview(ref,selected)?.id];
+}})`;
+const {cases,world,run,slips,probe}=vm.runInNewContext([author,scoring,test].join('\n;\n'),{});
 function* permutations(seq) {
  if(seq.length===0){yield [];return}
  for(const x of seq)for(const tail of permutations(seq.filter(y=>y!==x)))yield [x,...tail];
@@ -66,12 +69,17 @@ for(const [key,c] of Object.entries(cases)){
  assert(items.every(k=>c.items[k].title&&c.items[k].body&&c.items[k].kind),key+' exhibits populated');
  const lines=new Set(c.people.flatMap(({lines},i)=>lines.map((v,j)=>i+':'+j)));
  const done=new Set(), accepts=new Set();
- const validate=pair=>assert(pair.length===2&&new Set(pair).size===2&&pair.every(k=>keys.includes(k)),key+' invalid pair '+pair);
+ const validate=(pair,n=2)=>assert(pair.length===n&&new Set(pair).size===n&&pair.every(k=>keys.includes(k)),key+' invalid pair '+pair);
  for(const q of c.challenges){
   assert(!done.has(q.id),key+' duplicate challenge');
   assert(lines.has(q.line),key+' unreachable challenge '+q.id);
   for(const pair of [q.pair,...(q.alternatives||[])]){
-   validate(pair);
+   assert(q.guide&&q.gap,key+' missing prompt or diagnosis '+q.id);
+   assert([1,2].includes(q.pair.length));
+   if(w.stars===1)assert.equal(q.pair.length,1);
+   if(w.stars===2&&q.pair.length===2)assert.equal(key+'/'+q.id,'tape/deposit');
+   if(w.stars===2.5)assert.equal(q.pair.length,2);
+   validate(pair,q.pair.length);
    const route=[q.line,...[...pair].sort()].join('|');
    assert(!accepts.has(route),key+' conflicting interview '+route);
    accepts.add(route);
@@ -86,6 +94,17 @@ for(const [key,c] of Object.entries(cases)){
  validate(c.proof);
  assert(c.proof.every(k=>c.gaps[k]),key+' missing diagnostic');
  const proofs=items.flatMap((a,i)=>items.slice(i+1).map(b=>[a,b]));
+ // Test the actual matcher against every line, including responses and decoys.
+ const options=[[],...items.map(k=>[k]),...items.flatMap(a=>items.map(b=>[a,b]))];
+ let interviewTests=0;
+ for(const ref of lines)for(const selected of options){
+  const [count,match]=probe(key,ref,selected);
+  const expected=accepts.has([ref,...[...selected].sort()].join('|'));
+  assert.equal(!!match,expected,key+' '+ref+' '+selected);
+  if(match)assert.equal(count,selected.length);
+  interviewTests++;
+ }
+ const single=c.challenges.filter(q=>q.pair.length===1).length;
  const correct=c.events.map((_,i)=>i);
  const choices=c.choice?.options||[null];
  let solutions=0,attempts=0;
@@ -115,6 +134,6 @@ for(const [key,c] of Object.entries(cases)){
  assert.equal(best.wins,4);
  combos+=attempts;questionCount+=done.size;pairCount+=accepts.size;
  allItems+=items.length;targets+=spots.length;totalFrames+=w.frames.length;
- console.log(key,JSON.stringify({items:items.length,hotspots:spots.length,questions:done.size,validInterviewPairs:accepts.size,attempts,solutions,grades:'SABC'}));
+ console.log(key,JSON.stringify({items:items.length,hotspots:spots.length,questions:done.size,single,interviewTests,validInterviewPairs:accepts.size,attempts,solutions,grades:'SABC'}));
 }
 console.log('PASS',JSON.stringify({combos,questionCount,pairCount,allItems,targets,totalFrames}));

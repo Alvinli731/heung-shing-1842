@@ -19,6 +19,7 @@ const locations23={
 function insertArt(id,i){
  const c=cases[id];
  return (inserts[id]?.[i]||[]).map(([key,x,y,w,h,angle=0])=>{
+  if(id==='kiln'&&key==='bowl')return `<span class="inscription" style="left:${x}%;top:${y}%;width:${w}%;height:${h}%"><svg viewBox="0 0 100 18"><text x="50" y="14" fill="#19436e" text-anchor="middle" font-size="17" font-weight="700">${c.facts.word}</text></svg></span>`;
   const graphic=fieldPlate(id,key,c).replace('<svg ','<svg preserveAspectRatio="none" ');
   return `<span class="insert" style="left:${x}%;top:${y}%;width:${w}%;height:${h}%;transform:rotate(${angle}deg)">${graphic}</span>`;
  }).join('');
@@ -26,10 +27,10 @@ function insertArt(id,i){
 const inserts={
  market:[[["sale",6,48,15,34,-4],["legend",77,33,16,30]],[["take",8,35,22,31],["gross",43,64,14,7],["cut",81,30,9,37]]],
  pitch:[[["target",78.5,11,16,31]],[["rail",7,56,21,29],["seats",73,53,17,30]]],
- reef:[[],[["claim",7,48,19,28],["copies",36,47,24,32],["handover",70,44,22,30]]],
- kiln:[[],[["shift",71,47,20,34]]],
+ reef:[[["weights",10,55,25,33]],[["claim",7,48,19,28],["copies",36,47,24,32],["handover",70,44,22,30]]],
+ kiln:[[["bowl",16,46,21,10]],[["shift",71,47,20,34]]],
  broth:[[["mock",9,64,17,17],["uniform",69,58,23,23]],[["award",8,52,13,18]]],
- press:[[['ticket',77.5,61,20,15,-5]],[]],
- stage:[[['record',13,52,9,11,7],['record',25,67,10,12,-6],['sample',69,49,27,36]], [['catch',8,55,32,28],['carry',49,55,47,25]]],
- tram:[[['noodle',3,17,15,26,-6],['salon',84,17,14,26,5]],[['glass',3,11,15,24,-10],['log',78,14,20,20,4]]]
+ press:[[['ticket',77.5,61,20,15,-5]],[['route',6,7,16,24],['seats',81,60,17,24,-3]]],
+ stage:[[['record',13,52,9,11,7],['record',25,67,10,12,-6],['empty',45,53,16,26],['sample',69,49,27,36]], [['catch',8,55,32,28],['carry',49,55,47,25]]],
+ tram:[[['noodle',3,17,15,26,-6],['salon',84,17,14,26,5]],[['glass',4,9,13,22,-10],['log',78,14,20,20,4]]]
 };

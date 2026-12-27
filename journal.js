@@ -60,7 +60,7 @@ function hint(){
  if(!more&&!required)hint=game.orderHint+' '+(game.proofPrompt||proofPrompts[id]);
  if(!more&&required&&no>=3){
    const person=game.people[speaker(required.line)];
-   hint=`再聽${person.name}呢句。「${quote(required.line)}」試吓對照「${game.items[required.pair[0]].title}」同另一件實物。`;
+   hint=`再聽${person.name}呢句。「${quote(required.line)}」${required.guide} ${required.pair.length===1?"一件就夠。":"搵兩件各自補到一部分嘅證物。"}`;
  }
  const v=id==='tape'?(!s.done.includes('contrary')?'mHint':'fHint'):'';
  save();if(s.tab==='search')render(false);
@@ -68,12 +68,14 @@ function hint(){
  <p class="muted">已記錄使用提示。今次答啱可得 ${successGrade()} 級，問錯唔扣分。</p>${btn('close','繼續調查','primary wide')}`);
  if(v)speak([v]);
 }
-function evidenceState(k){
+function evidenceState(k,ref=null){
  const log=s.log.filter(q=>q.pair.includes(k)),names=[...new Set(log.map(q=>game.people[speaker(q.ref)].name))];
  const used=log.filter(q=>q.success).map(q=>challenge(q.success));
  const doubt=used.some(ch=>ch.doubt?.includes(k)),verified=used.some(ch=>(ch.verify||ch.pair).includes(k));
  const pinned=game.people.filter((p,i)=>s.pins[i]?.includes(k)).map(p=>p.name);
- return [names.length?'曾質問 '+names.join('、'):'未使用',doubt?'存在疑點':verified?'已證實':'',pinned.length?'已連結 '+pinned.join('、'):''].filter(Boolean).join(' · ');
+ const current=log.filter(q=>q.ref===ref);
+ const usage=current.some(q=>q.success)?'呢句已核對':current.length?'呢句用過':names.length?'曾質問 '+names.join('、'):'未使用';
+ return [usage,doubt?'存在疑點':verified?(current.length&&!current.some(q=>q.success)?'另有口供已核對':'已證實'):'',pinned.length?'已連結 '+pinned.join('、'):''].filter(Boolean).join(' · ');
 }
 function linkEvidence(k,b){
  const [i,x]=k.split(':');
@@ -82,7 +84,7 @@ function linkEvidence(k,b){
  b.setAttribute('aria-pressed',s.pins[i].includes(x));save();
 }
 function dossierLog(entries){
- return join(entries,({ref,pair,success},i)=>`<details><summary>${marker(i+1)}　${game.people[speaker(ref)].name} · ${success?'有回應':'未能證實'}</summary><blockquote>${quote(ref)}</blockquote><small>${join(pair,x=>`〔${game.items[x].title}〕`)}</small>${success?dialogue(challenge(success)):''}</details>`);
+ return join(entries,({ref,pair,success,reason},i)=>`<details><summary>${marker(i+1)}　${game.people[speaker(ref)].name} · ${success?'有回應':'未能證實'}</summary><blockquote>${quote(ref)}</blockquote><small>${join(pair,x=>`〔${game.items[x].title}〕`)}</small>${success?dialogue(challenge(success)):(reason||'').replaceAll('&','&amp;').replaceAll('<','&lt;')}</details>`);
 }
 function notes(mode='items'){
  const i=+mode,personView=Number.isInteger(i);

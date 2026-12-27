@@ -42,7 +42,10 @@ def run(p,url):
             assert len(shot)==1
             frames+=shot
             if p.evaluate('!!game.visual?.props'):
-                assert p.locator('.strip .panel-art > svg').count()==1
+                art=p.locator('.strip .panel-art > svg')
+                assert art.count()==1
+                box=art.bounding_box()
+                assert box['width']>230 and abs(box['height']/box['width']-138/280)<0.01,(k,i,box)
                 assert p.evaluate('document.documentElement.scrollWidth<=innerWidth+1')
             if k in ('school','cinema','estate','light','ferry','press','market','tram','stage','kiln','reef','pitch','broth'):
                 p.screenshot(path=f"replay/{k}-{i}.jpg",quality=75,type='jpeg')

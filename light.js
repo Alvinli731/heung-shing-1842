@@ -7,7 +7,7 @@ f.total=f.net+f.extra;
 cases.light={
   facts:f,
   title:'月光落地之前',location:'星禾燈會',room:'評判席後房',
-  hook:'全場熄燈十秒。月光一照，兔仔燈突然多咗四十票。台上個鼓手，由頭到尾冇停過手。',
+  hook:'全場熄燈十秒。月光一照，兔仔燈突然多咗四十票。台上個鼓手，熄燈前一刻仲打緊鼓。',
   intro:'天水圍星禾燈會，街坊將「月珠」投入心愛嘅花燈，每粒五克算一票。兔仔燈封咗票口，竟然喺九點正反超前。得獎工場包辦下年燈會。評判叫停比賽，三個有權入校磅間嘅人都喺後房。',
   question:'邊個親手觸發兔仔燈加重？',
   people:[
@@ -17,35 +17,35 @@ cases.light={
   ],
   places:[
     {name:'花燈台',scene:'兔仔燈又著返。台口面鼓冚住透明硬殼，右邊射燈下面夾咗張紙。',items:['rabbit','drum','spot']},
-    {name:'控制帳篷',scene:'控台旁邊放住入場用嘅電腦。帳篷柱掛住一張工作證樣辦。',items:['panel','laptop','badge']},
+    {name:'控制帳篷',scene:'控台旁邊放住查門禁嘅電腦。旁邊掛住一張工作證樣辦。',items:['panel','laptop','badge']},
     {name:'紮作工場',scene:'花燈設計稿背面畫咗施工圖，兩邊放住評判帶返嚟嘅嘢。',items:['box','cord','plan','phone']}
   ],
   items:{
-    rabbit:{title:'兔燈點票紙',kind:`評判聯署・${f.stop} 停賽`,body:`${f.close} 封口。${f.stop} 榜上 ${f.total} 克，開箱數到 ${f.bulbs} 粒月珠，箱內冇其他嘢。`,extra:`票箱連底封條完整。空箱已扣重，每粒珠實測 ${f.weight} 克。開箱前卸走磅盤底下嘅吊袋，即時讀數就回落到 ${f.net} 克。`},
+    rabbit:{title:'兔燈點票紙',kind:`評判聯署・${f.stop} 停賽`,body:`${f.close} 封口。${f.stop} 榜上 ${f.total} 克，開箱數到 ${f.bulbs} 粒月珠，箱內冇其他嘢。`,extra:`開箱前，票箱連底封條完整。空箱已扣重，每粒珠實測 ${f.weight} 克。`},
     drum:{title:'鼓面封膜',kind:'舞台道具・全場唯一一面鼓',body:`${f.sealed} 封鼓，收場時封膜完好。透明硬殼將鼓面同兩支鼓棍一齊封實，隔住打唔到。`,extra:'封膜邊貼住場務提醒「今晚唔使拆，照上晝綵排嗰段。」'},
     spot:{title:'投影機播放紀錄',kind:'射燈旁・光影匯演',body:`20:57:00 至 ${f.blackout}，向台前紗幕播放《何師傅打鼓・早場綵排》，連聲帶。播完熄燈十秒。`,extra:'試播原片，尾段連續兩吓打錯拍。前排錄影同原片嘅手勢、錯拍完全一致。'},
     panel:{title:'大榜控制台',kind:'只讀紀錄・已對時',body:`兔燈通道全晚鎖定 ${f.mode} 模式。${f.blackout} 熄燈，${f.update} 復光，大榜由 ${f.net} 跳至 ${f.total} 克。`,extra:'封票之後，大榜只跳過呢一次重量。熄燈期間，磅、門禁同大榜照常運作。所有紀錄用同一個時鐘。'},
     laptop:{title:'校磅間門禁',kind:`單人閘・${f.close} 清場至停賽，只有三次進出`,body:f.visits.map(([code,start,end])=>`${code}　${start} – ${end}`).join('\n'),extra:'校磅間只得呢一道閘。逐人過閘，出入都要掃手腕上嘅證。感應器確認每次得一個人，三段時間以外房內無人。'},
     badge:{title:'工作證名冊',kind:'樣辦背頁・原定分配',body:`${f.issued[0]} 小桃　${f.issued[1]} 何生　${f.issued[2]} 家朗。\n備註「請按名冊戴好各自嘅工作證」。`,extra:'名冊朝早印好，冇簽收欄。入場嗰刻，職員會用即棄封帶將每張證鎖喺手腕。'},
     box:{title:'工具箱領還表',kind:'校磅袋・本人填寫',body:`${f.mounted} 家朗簽領唯一一個 ${f.bag}。交還一欄有剔，箱內 ${f.bag} 個位空咗。`,extra:'還入箱就會自動落鎖，收場先開得返。評判確認，今日嗰個格嘅鎖一直冇扣上。'},
-    cord:{title:'紅繩同吊袋',kind:`由兔燈磅盤底卸下・封號 ${f.bag}`,body:`連繩實重 ${f.extra} 克。停賽嗰刻紅繩繃緊，成個袋吊喺磅盤下面，旁邊塊托板縮咗入去。`,extra:'封號係出廠時壓上去，袋口封死，冇換過內容。紅繩另一端一直扣住磅盤底嘅掛鈎。'},
+    cord:{title:'紅繩同吊袋',kind:`由兔燈磅盤底卸下・封號 ${f.bag}`,body:`連繩實重 ${f.extra} 克。停賽嗰刻紅繩繃緊，袋吊喺磅盤下面，托板已縮入。開箱前卸袋，即時讀數回落到 ${f.net} 克。`,extra:'封號係出廠時壓上去，袋口封死，冇換過內容。拆袋前，紅繩另一端扣住磅盤底嘅掛鈎。'},
     plan:{title:'磅台施工圖',kind:'竣工圖・附顯示設定',body:`${f.mode} 模式只延遲大榜顯示，固定慢 ${f.delay} 秒。磅即時讀重。校磅間內拉開滑閂，獨立托板即刻縮入，吊袋全重轉到磅盤。`,extra:'托板托實袋嗰陣，紅繩鬆，磅唔會計到袋重。滑閂只可喺房內用手拉到底，冇遙控、定時或自動掣。事後實測正常，閂位冇損毀。'},
     phone:{title:'封帶核對相',kind:'評判手機・原相與收帶紀錄',body:`${f.wrist} 三人舉起手腕望鏡頭。小桃扣住 ${f.worn[0]}，家朗扣住 ${f.worn[2]}，何生扣住 ${f.worn[1]}。`,extra:`相中睇到面、證號同封帶編號。${f.stop} 逐人核對，全部同相中一樣。封帶貼手，唔剪斷就除唔到，三條都完整。`}
   },
   challenges:[
-    {id:'shadow',line:'0:1',pair:['drum','spot'],verify:['drum','spot'],
+    {id:'shadow',guide:'錯拍聲同台上人影，真係現場演出？',gap:'聽到打鼓，未證明嗰陣真係有人敲鼓。要查現場可唔可以打，同埋聲畫由邊度嚟。',line:'0:1',pair:['drum','spot'],verify:['drum','spot'],
       why:'連鼓棍都封住咗。投影機播緊早場條片，仲聽到你話打錯嗰兩吓。',
       responses:[[0,'怪唔得同朝早錯得一模一樣。我以為師傅想畀大家睇場好戲，仲周圍同人講佢一直喺台上。']]},
-    {id:'weight',line:'1:0',pair:['rabbit','cord'],verify:['rabbit','cord'],
+    {id:'weight',guide:'如果真係多咗珠，點樣解釋額外重量？',gap:'要先計箱內實物應有幾重，再搵出差額係乜嘢、點樣壓住個磅。',line:'1:0',pair:['rabbit','cord'],verify:['rabbit','cord'],
       why:`九十粒珠得四百五十克。拆低 ${f.bag} 就啱數，多出嚟嗰二百克，唔係珠。`,
       responses:[[1,'個袋平時擺喺托板上面，拉開條閂先會吊住。識裝嗰套嘢嘅，搵我哋個技工啦。'],[2,'我識裝，師傅你都識拉㗎。']]},
-    {id:'delay',line:'1:1',pair:['panel','plan'],verify:['panel','plan'],
+    {id:'delay',guide:'大榜跳字同磅讀到重量係咪同一刻？',gap:'要對到嗰晚實際用緊邊個設定，同嗰個設定點樣影響時間。',line:'1:1',pair:['panel','plan'],verify:['panel','plan'],
       why:`大榜鎖住 ${f.mode} 模式，慢足九十秒。九點跳字，條閂係幾時拉嘅？`,
       responses:[[1,'八點五十八分半。咁你就查嗰陣邊張證入過去囉。']]},
-    {id:'bag',line:'2:0',pair:['box','cord'],verify:['cord'],doubt:['box'],
+    {id:'bag',guide:'剔咗格就等於還咗？追返佢簽領嗰件工具。',gap:'要對到同一件工具嘅編號，同埋收場嗰刻喺邊。淨係睇個剔唔夠。',line:'2:0',pair:['box','cord'],verify:['cord'],doubt:['box'],
       why:`交還咗就會鎖死喺箱。但你領走嗰個 ${f.bag}，評判啱啱先喺兔燈下面拆落嚟。`,
       responses:[[2,'係我裝上去，仲剔咗格扮還咗。工場下年冇單，我哋成棚人食西北風呀。'],[2,'邊個拉就睇門禁啦。大家都係戴自己名下嗰張證。']]},
-    {id:'swap',line:'bag:1',pair:['badge','phone'],verify:['phone'],doubt:['badge'],
+    {id:'swap',guide:'佢話人人照名戴證。核對原定分配同當晚實況。',gap:'過閘紀錄淨係認證號。要對照原定邊個用、最後扣咗喺邊個身上。',line:'bag:1',pair:['badge','phone'],verify:['phone'],doubt:['badge'],
       why:'名冊話 B 係何生，但封帶嗰張相，扣住 B 嘅人係你。',
       responses:[[2,'扣帶之前，我同師傅調轉咗兩張證。佢話照住張紙查，查極都唔會查到佢。'],[0,'所以要睇實邊個戴住張證，唔可以淨係睇個名。']]}
   ],

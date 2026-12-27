@@ -246,22 +246,31 @@ def journey(p, url, clean, out, desktop):
             who=p.evaluate("ref=>speaker(ref)",ch["line"])
             tap(f"who {who}")
             tap("ask "+ch["line"])
-            if not clean and j==0:
+            count=len(ch["pair"])
+            assert count==p.evaluate("needed(question)")
+            assert '0 / '+str(count) in action("challenge").inner_text()
+            assert ch['guide'] in dialog.inner_text()
+            if not clean:
                 forbidden = [set(pair) for o in data["challenges"] if o["line"]==ch["line"]
                              for pair in [o["pair"],*o.get("alternatives",[])]]
-                wrong=next(pair for pair in combinations(state()["found"],2) if set(pair) not in forbidden)
+                wrong=next(pair for pair in combinations(state()["found"],count) if set(pair) not in forbidden)
                 tap("look "+wrong[0])
                 check(k+"-peek",k=="court")
                 tap("look "+wrong[0])
                 for key in wrong: tap("pair "+key)
                 tap("challenge")
-                expect(dialog.locator(".feedback")).not_to_be_empty()
+                assert dialog.locator(".feedback").inner_text()==ch['gap']
+                assert action("challenge").is_disabled()
+                for key in wrong: assert '呢句用過' in action('pair '+key).inner_text()
+                assert state()['log'][-1]['reason']==ch['gap']
                 assert ch["id"] not in state()["done"] and state()["log"][-1]["success"] is None
                 check(k+"-wrong-interview",k in ("court","light"))
                 wrong_tries.append([ch["line"],*wrong])
                 for key in wrong: tap("pair "+key)
             correct=ch["alternatives"][0] if clean and ch.get("alternatives") else ch["pair"]
-            for key in reversed(correct): tap("pair "+key)
+            for index,key in enumerate(reversed(correct)):
+                tap("pair "+key)
+                assert action('challenge').is_disabled()==(index+1<count)
             tap("challenge")
             p.wait_for_function("c=>s.done.includes(c)",arg=ch["id"])
             assert state()["log"][-1]["success"]==ch["id"]

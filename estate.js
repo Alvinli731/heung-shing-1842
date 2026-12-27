@@ -14,24 +14,24 @@ cases.estate={
   ],
   places:[
     {name:'信箱大堂',scene:'望入去見到工程用嘅捲閘。右邊牆上面有張三色通道圖。',items:['mail','shutter','plan']},
-    {name:'管理處',scene:'枱面份巡查表畀風吹到翻起咗一頁，紙邊仲簇新。',items:['cam','list','radio']}
+    {name:'管理處',scene:'夾板上面份巡查表紙邊仲簇新。螢幕可以翻查入口全景片。',items:['cam','list','radio']}
   ],
   items:{
     mail:{title:`${f.box} 信箱`,kind:'法團專用・鋼製箱體',body:`透明前窗望到底，空嘅。防回抽投信口只入不出，前板封條完整。背門冇鎖，喺${f.paths[1][2]}先開到。`,extra:'信箱嵌喺牆入面，底板密封，信跌到底之後只可以由背門拎走。'},
     shutter:{title:'捲閘封條',kind:`${f.gate}・${f.sealed}`,body:`${f.gate}底同地下之間嘅一次性跨縫封條，${f.sealed} 落閘時由工頭簽封。${f.check} 檢查，編號相同，冇斷過。`,extra:'鐵閘由天花落到地，封條要撕斷先開到，冇側門。'},
-    plan:{title:'三色通道圖',kind:'大堂・本期工程圖',body:`入咗${f.paths[0][0]}先見到${f.paths[0][1]}，${f.paths[0][0]}淨去${f.paths[0][2]}。${f.paths[1][1]}位係${f.paths[1][0]}，直達${f.paths[1][2]}。${f.paths[2][1]}喺${f.paths[2][0]}，要過 ${f.gate}先入到${f.paths[1][2]}。`,extra:`三條梯入口分開，夾層冇其他出入口。要由${f.paths[1][0]}過去${f.paths[2][0]}，一樣要過 ${f.gate}。`},
-    cam:{title:'入口全景片',kind:`三個入口同框・${f.empty} 至 ${f.leave}`,body:`${f.enter} 明仔踏到${f.paths[0][1]}前，蘭姨踏上${f.paths[1][1]}，靜雯行到${f.paths[2][1]}旁。三人要到 ${f.leave} 先各自原路出返嚟，全程冇其他人入去。`,extra:'畫面認到人，亦影到三個入口入面頭幾步。轉角後嘅走廊睇唔到。'},
+    plan:{title:'三色通道圖',kind:'大堂・本期工程圖',body:`${f.paths[0][1]}喺${f.paths[0][0]}入口入面，${f.paths[0][0]}淨去${f.paths[0][2]}。${f.paths[1][1]}位係${f.paths[1][0]}，直達${f.paths[1][2]}。${f.paths[2][1]}喺${f.paths[2][0]}，要過 ${f.gate}先入到${f.paths[1][2]}。`,extra:`三條梯入口分開，夾層冇其他出入口。要由${f.paths[1][0]}過去${f.paths[2][0]}，一樣要過 ${f.gate}。`},
+    cam:{title:'入口全景片',kind:`三個入口同框・${f.empty} 至 ${f.leave}`,body:`${f.enter} 明仔踏到${f.paths[0][1]}前，蘭姨踏上${f.paths[1][1]}，靜雯行到${f.paths[2][1]}旁。三人要到 ${f.leave} 先各自原路出返嚟。由清場到三人離開，冇其他人入去。`,extra:'畫面認到人，亦影到三個入口入面頭幾步。轉角後嘅走廊睇唔到。'},
     list:{title:'巡查表散頁',kind:'文件夾・今日',body:`「${f.fake} 起，${f.gate}已升起，${f.paths[2][0]}可通${f.paths[1][2]}。」頁底冇巡查員簽名。`,extra:'呢張紙蓋喺原本頁面上，上面有兩個新釘窿。'},
-    radio:{title:'保安通話',kind:'對講機錄音・跟閉路電視對時',body:`${f.empty}「三條梯同後廊清晒場。」${f.sent}「聯署嗰封跌到 ${f.box} 箱底喇。」${f.missing}「等陣，點解個箱空咗嘅？」`,extra:'值班保安由投信開始一直守住信箱正面，收信嘅幹事仲未到。'}
+    radio:{title:'保安通話',kind:'對講機錄音・跟閉路電視對時',body:`${f.empty}「三條梯、平台同後廊清晒場。」${f.sent}「聯署嗰封跌到 ${f.box} 箱底喇。」${f.missing}「等陣，點解個箱空咗嘅？」`,extra:'值班保安由投信開始一直守住信箱正面，收信嘅幹事仲未到。'}
   },
   challenges:[
-    {id:'slot',line:'2:1',pair:['mail','radio'],verify:['mail','radio'],
+    {id:'slot',guide:'封信去到邊個位？由嗰度可唔可以跌返出去？',gap:'要先證明封信有冇落到底，再查個箱容唔容許原路退出。',line:'2:1',pair:['mail','radio'],verify:['mail','radio'],
       why:'保安隔住透明窗見到封信跌到箱底，投信口又係單向。點會跌得返出嚟？',
-      responses:[[2,`咁即係有人喺${f.paths[1][2]}打開過背門。個鎖壞咗兩日，我朝早先叫人嚟整。`]]},
-    {id:'closure',line:'1:1',pair:['shutter','list'],verify:['shutter'],doubt:['list'],
+      responses:[[2,`咁即係有人喺${f.paths[1][2]}打開過背門。個鎖壞咗兩日，我朝早報咗修，仲未有人嚟整。`]]},
+    {id:'closure',guide:'核對佢引述嘅開閘時間同現場狀況。',gap:'張表冇人簽名，只係可疑。要對埋佢寫嗰段時間，道閘實際有冇開過。',line:'1:1',pair:['shutter','list'],verify:['shutter'],doubt:['list'],
       why:'張表寫住五點五十五分開閘。咁點解五點四十五分貼上去嗰張封條，依家仲連住地下？',
       responses:[[1,'我……我都係睇張紙咋。我又冇親眼見到道閘升起。'],[2,'呢頁連簽名都冇，唔係我哋巡樓嗰本正本。']]},
-    {id:'skate',line:'0:1',pair:['cam','plan'],verify:['cam','plan'],
+    {id:'skate',guide:'認返佢企嗰個位，再查嗰度喺入口邊一邊。',gap:'要知道明仔實際行到邊，同埋企喺嗰度算唔算入咗樓梯。',line:'0:1',pair:['cam','plan'],verify:['cam','plan'],
       why:`片入面你企到埋幅兒童畫嗰度。照通道圖睇，過咗${f.paths[0][0]}入口先會見到幅畫。`,
       responses:[[0,`我認，我入咗去。${f.paths[0][2]}度練滑板，上次已經畀人投訴過。今次再捉到，阿媽實收埋我塊板。`]]}
   ],

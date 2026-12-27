@@ -40,10 +40,18 @@ function sceneOverlay(id, placeIndex) {
     case 'buns/0':
       return plate(`
         ${mark(107,129,'$ '+f.price*f.quantity,70,15,-2,'#44382b','#ffc270')}
-        ${mark(262,182,f.ticket+' 號',38,25,12,'#f6e2c6')}
+        <g transform="matrix(.98 .03 .55 1 160 246)">
+          ${txt(0,-16,f.ticket+' 號',8)}${txt(0,-5,f.quantity+' 個',8)}${txt(0,6,'$'+f.quantity*f.price,8)}
+        </g>
+        <g transform="translate(264 200) rotate(9)">
+          <rect x="-24" y="-24" width="48" height="48" rx="1" fill="#f6e2c6" stroke="#9e704d"/>
+          ${txt(0,-10,f.ticket+' 號',10)}
+          ${txt(0,3,'應裝 '+(f.quantity-f.reserved)+' 個',9)}${txt(0,16,'點算 '+(f.quantity-f.reserved)+' 個',9)}
+        </g>
         <g transform="matrix(1 -.1 -.2 .95 431 234)">
           ${txt(0,-13,c.items.book.title,9)}
-          ${txt(0,3,`${f.ticket} 號`,8)}${txt(0,15,f.times[1],9)}
+          ${txt(0,1,`${f.ticket} 號　${f.times[1]}`,8)}
+          ${txt(0,15,`寄存 ${f.reserved} 個`,9)}${txt(0,28,f.customer,10,'#782f28')}
         </g>`);
     case 'bus/0':
       return plate(`
@@ -53,31 +61,48 @@ function sceneOverlay(id, placeIndex) {
           ${txt(0,-15,'交更記錄',10)}
           ${f.visits.map(([who,from,to],i)=>txt(0,i*13,`${who}　${from} – ${to}`,9)).join('')}
         </g>
-        ${inset('cam','.38 .009 .005 .535 347 165')}`);
+        ${inset('cam','.38 .009 .005 .535 347 165')}
+        <g transform="matrix(1 0 .93 1 518 277)">
+          ${txt(0,-6,'相片 A',7,'#cddef5')}${txt(0,4,f.phone,9,'#fffdf8')}
+        </g>`);
     case 'bloom/0':
       return plate(`
         ${mark(149,159,c.items.bouquet.title,63,21,-24)}
         ${mark(316,215,f.teacher+' 收',82,17,0,'#f0c2a8')}
-        ${txt(315,262,f.elder+'、'+f.younger+' 敬上',11,'#933e28')}`);
+        ${txt(315,261,`家姐${f.elder}、細佬${f.younger} 敬上`,10,'#833228')}
+        <g transform="matrix(1 0 .5 1 503 236)">
+          ${txt(0,-10,'通話紀錄',9,'#f6f4de')}${txt(0,6,f.hold,10,'white')}${txt(0,20,f.send,10,'white')}
+        </g>`);
     case 'photo/0':
       return plate(`
         <g transform="matrix(.97 -.04 -.2 .97 313 213)">
           ${txt(0,0,'作品登記',12)}
           ${f.entries.map((e,i)=>txt(0,13+i*12,e.name,8)).join('')}
         </g>
+        <g transform="matrix(.31 .026 -.123 .26 172 215)">
+          <rect x="-10" y="-10" width="300" height="176" fill="#faf1dd" stroke="#715b49" stroke-width="3"/>
+          ${inset('photo','1 0 0 1 0 0')}
+        </g>
         ${inset('photo','-.36 .014 -.04 .497 592 130')}
         ${mark(543,133,'反向預覽',74,11,-1,'#182e4b','#f0ecd9')}`);
     case 'laundry/0':
       return plate(`
+        ${mark(275,170,c.items.box.title,66,16,0,'#f4dbbb')}
         <g transform="matrix(1 -.08 -.04 .97 419 196)">
-          ${txt(0,0,'改衣紀錄',10)}
-          ${f.orders.map((o,i)=>txt(0,12+i*13,o.name,9)).join('')}
+          ${txt(0,0,c.items.book.title,11)}
+          ${f.orders.map((o,i)=>txt(0,15+i*14,o.name,9)).join('')}
         </g>`);
     case 'court/0':
       return plate(`
         <g transform="matrix(.98 0 -.06 1 246 175)">
           ${txt(0,0,'第'+f.number+'號枱',11)}
-          ${txt(0,23,'簽到  '+f.times[0],10)}
+          ${txt(0,23,'全組簽到  '+f.times[0],10)}
+        </g>
+        <g transform="matrix(.97 0 .27 .97 398 206)">
+          ${txt(0,-15,f.times[2],10,'#f8ead5')}
+          ${txt(0,0,f.cancelled+'會籍',10,'white')}
+          ${txt(0,15,'本人認證',9,'#a9e2de')}
+          ${txt(0,29,'手動退枱',10,'white')}
         </g>`);
     case 'kite/0':
       return plate(`
@@ -85,7 +110,10 @@ function sceneOverlay(id, placeIndex) {
           <rect width="280" height="138" rx="4" fill="#3a4246"/>
           ${inset('map','1 0 0 1 0 0')}
         </g>
-        ${mark(499,162,'風向記錄',99,21,0,'#132135','#b1c8e0')}`);
+        ${mark(499,148,'風向紀錄',99,18,0,'#132135','#b1c8e0')}
+        ${txt(500,171,`${f.times[1]}　箭咀指${f.wind}`,10,'#d8edea')}
+        ${txt(500,187,`${f.times[2]}　通過圓心`,10,'#d8edea')}
+        ${txt(500,203,`${f.times[3]}　白鳥落地`,10,'#d8edea')}`);
     case 'tea/0':
       return plate(`
         ${mark(132,199,f.label,84,28,-1,'#f4e2bf','#393c3b')}
@@ -120,14 +148,22 @@ function sceneOverlay(id, placeIndex) {
           ${txt(0,4,f.transaction,10)}${txt(0,17,'$ '+f.sum,11)}
         </g>
         ${mark(277,220,'補畫簿  '+f.repair,86,16,-7)}
-        ${mark(525,57,'大堂錄影',94,22,-2,'#162831','#dbe6db')}`);
+        <path d="M463 32Q520 25 596 32Q602 32 602 44V130Q602 140 593 140H466Q452 139 452 128V43Q453 33 463 32Z" fill="#162831"/>
+        ${txt(527,55,'翻查存檔',11,'#a9bfc7')}
+        <rect x="459" y="65" width="136" height="30" rx="3" fill="#36525a"/>
+        ${txt(527,85,c.items.film.title,14,'#fff2d0')}
+        <path d="M480 107v12l10-6Z" fill="#e9b273"/>
+        ${txt(537,117,'唯一簾口',12,'#dbe6db')}`);
     case 'estate/0':
       return plate(`
         <g transform="matrix(.99 -.02 0 1 66 179)">
           <path d="M-14 -20H15V16H-15Z" fill="#1d302a" stroke="#905b32" stroke-width=".7"/>
           <path d="M-13 -8H14M-8 -15H10" stroke="#140d08" stroke-width="2"/>
-          <rect x="-13" y="-5" width="25" height="16" fill="#645949" stroke="#0d0e09"/>
-          ${txt(0,6,f.box,9,'#ffebb2')}
+          <rect x="-13" y="-5" width="25" height="11" fill="#645949" stroke="#0d0e09"/>
+          ${txt(0,4,f.box,9,'#ffebb2')}
+          <rect x="-13" y="7" width="25" height="8" fill="#75989f" stroke="#0d0e09"/>
+          <path d="M-12 13H11M-7 12L-3 8M-4 12L0 8" fill="none" stroke="#d3e8e3" stroke-width=".8"/>
+          <path d="M-19 -4h8v5h-8Z" fill="#f5d395" stroke="#b75e38" stroke-width=".8"/>
         </g>
         ${mark(337,108,f.gate,53,26,0,'#dac99b')}
         ${mark(324,241,f.sealed,47,13,-88,'#fcd7a8','#962521')}
@@ -215,8 +251,17 @@ function sceneOverlay(id, placeIndex) {
              ${txt(0,3,f.stamps[i],i===2?8:11)}
            </g>`).join('')}
         ${mark(489,280,'對照樣本',57,14,4)}`);
-    case 'school/0':
+    case 'school/0': {
+      const seconds=time=>time.split(':').reduce((n,x)=>60*n+Number(x),0);
+      const start=seconds(f.start);
+      const position=105*(seconds(f.played)-start)/(seconds(f.end)-start);
       return plate(`
+        <g transform="translate(72 251) rotate(-8)">
+          <rect x="-1" y="-4" width="108" height="8" fill="#212130"/>
+          <path d="M0 0H105" stroke="#777888" stroke-width="1.2"/>
+          <path d="M0 0H${position}" stroke="#fff" stroke-width="1.2"/>
+          <circle cx="${position}" r="2.3" fill="#fff"/>
+        </g>
         <g transform="translate(47 165) rotate(-5)">
           <rect x="-3" y="-7" width="78" height="12" rx="2" fill="#0e1625" opacity=".8"/>
           ${txt(1,1,`${f.camera}  ${f.played}`,8,'#f6f0dc','start')}
@@ -242,6 +287,7 @@ function sceneOverlay(id, placeIndex) {
           ${txt(25,72,'草稿',11)}${txt(120,73,f.draft+' 分',14,'#a33223')}
           ${txt(87,96,`${f.decision}　照常頒獎`,11)}
         </g>`);
+    }
     case 'school/1':
       return plate(`
         ${mark(73,151,'交匙記錄',65,15,-8)}

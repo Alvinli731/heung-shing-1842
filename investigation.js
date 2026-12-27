@@ -67,7 +67,7 @@ function help(){
   show('玩法指南',`<div class="instructions">${join([
     ['聽口供','程朗擅長搵矛盾，沈澄負責查證。揀一個做主角，另一個會成為搭檔。先聽齊三個人喺同一間房講嘅口供。'],
     ['去現場搜證','揀地點，直接撳畫面上嘅實物。三星或以下有微光，高難度可以用提示幫手。證物同口供都會記入筆記，隨時可以翻查。'],
-    ['返房質問','揀人，再揀一句原話。用兩件證物一齊質問，留意辯解同插話。可以再問新口供，問錯幾多次都得。'],
+    ['返房質問','揀人，再揀一句原話。入門案用一件證物就可以問。見到「要兩件」時，諗吓兩份資料點樣互相補足。問錯可以換，留意改口同插話。'],
     ['還原真相','查齊證物、問清楚關鍵口供，指認犯案人同兩件證物。除咗唱片練習，其他案件仲要重組時間線。']
   ],([title,line],i)=>`<section><b>${marker(i+1)}</b><div><h3>${title}</h3><p>${line}</p></div></section>`)}</div>
   <p class="muted">${persistent?'每宗案獨立存檔。區內自由揀案，完成指定數量就會開放下一區。重玩同一案只計一次。問錯唔扣分。首次推理成功係 S，用過提示係 A。失敗後再破案係 B，兼用提示係 C。':'瀏覽器未開放儲存。進度只會保留到關閉或重新載入網頁。'}</p>
@@ -82,7 +82,7 @@ function opening(){
  return `<section class="banner">${cover(id)}<div class="map">${icon('pin')}${game.location} · ${game.room}</div><h1>${game.title}</h1><p>${game.intro}</p></section>
  <div class="partner">${portrait(r)}<div><small>${staff[r][0]}　·　${staff[r][1]}</small><p>${v?voices[r+'Intro']:world[id].pair[r==='m'?0:1]}</p></div>${v?btn('listen intro',icon('volume')+'聽口供','listen'):''}</div>
  <div class="witnesses">${join(game.people,(p,i)=>`<section class="panel"><h3>${person(i)}${v?btn('listen '+tapeCast[i],icon('volume'),'hear',`aria-label="重聽${p.name}口供"`):''}</h3>${join(p.lines,line=>`<p>「${line}」</p>`)}</section>`)}</div>
- ${world[id].skill?'<div class="lesson">入門練習　·　'+world[id].skill+'　｜　先搜證，再返嚟揀一句口供，用兩件證物質問。</div>':v?'<div class="lesson">案件提示　·　先撳三道櫃門，再去收銀枱。返試音室揀一句原話，配兩件證物質問。只有便條受真假規則限制。</div>':''}
+ ${world[id].skill?'<div class="lesson">入門練習　·　'+world[id].skill+'　｜　先搜證，再返嚟揀一句口供，用一件證物質問。結案先要兩件。</div>':v?'<div class="lesson">案件提示　·　先撳三道櫃門，再去收銀枱。返試音室揀一句原話，睇清楚要一件定兩件。只有便條受真假規則限制。</div>':''}
  <div class="actions">${btn('tab search','出發搜證'+icon('next'),'primary')}</div>`;
 }
 function choosePeople(action,who){
@@ -110,11 +110,11 @@ function quote(ref){
 function room(){
   const p=game.people[s.who];
   return `<section class="chapter"><div class="kicker">${icon('pin')}${game.location}</div><h1>${game.room}</h1>
-    <p>三個人都喺度。先揀人，再揀一句原話，用兩件證物一齊質問。</p></section>
+    <p>三個人都喺度。先揀人，再揀一句原話。${world[id].stars===1?"搵一件同佢講法有出入嘅證物。":"每句旁邊會寫明要幾多件證物。"}</p></section>
     <div class="progress">證物 ${s.found.length} / ${Object.keys(game.items).length}　·　關鍵口供　${game.required.length-pending().length} / ${game.required.length}　·　${pending().length?game.need:'關鍵口供已齊。'}</div>
     ${choosePeople('who',s.who)}
     <section class="panel quotes"><h2>${p.name}嘅口供</h2>
-    ${join(lines(s.who),([ref,line,source])=>btn('ask '+ref,`<span><small>${source}${s.log.some(q=>q.ref===ref&&q.success)?' · 已核對':''}</small>「${line}」</span>${icon('right')}`,'quote'))}</section>
+    ${join(lines(s.who),([ref,line,source])=>btn('ask '+ref,`<span><small>${source} · ${needed(ref)===1?'要一件':'要兩件'}${s.log.some(q=>q.ref===ref&&q.success)?' · 已核對':s.log.some(q=>q.ref===ref)?' · 問過':''}</small>「${line}」</span>${icon('right')}`,'quote'))}</section>
     <div class="actions">${btn('tab search',icon('search')+'去搜證','sub')}${btn('tab report','整理推理'+icon('next'),'sub')}</div>`;
 }
 function dialogue(ch){
@@ -122,37 +122,59 @@ function dialogue(ch){
 }
 function picker(arr,action){
   return `<div class="picker">${join(s.found,k=>`<div class="pick">
-    ${btn(action+' '+k,`<span>${icon('check')}</span><div>${game.items[k].title}<small>${evidenceState(k)}</small></div>`,'',`aria-pressed="${arr.includes(k)}"`)}
+    ${btn(action+' '+k,`<span>${icon('check')}</span><div>${game.items[k].title}<small data-usage="${k}">${evidenceState(k,action==="pair"?question:null)}</small></div>`,'',`aria-pressed="${arr.includes(k)}"`)}
     ${btn('look '+k,icon('eye'),'look',`aria-label="翻查${game.items[k].title}" aria-expanded="false"`)}
     <div hidden>${detail(k)}</div></div>`)}</div>`;
 }
 function feedback(){return `<p role="status" class="feedback"></p>`}
+// Question requirements are independent of the two exhibits at the verdict.
+function needed(ref){
+  return game.challenges.find(q=>q.line===ref)?.pair.length ?? (world[id].stars<=2?1:2);
+}
 function ask(ref){
   question=ref;pair=[];
-  const who=speaker(ref);
-  show('質問'+game.people[who].name,`<blockquote>「${quote(ref)}」</blockquote>`+
-    (s.found.length<2?`<p>要有兩件證物先可以質問。</p>${btn('tab search','去現場搜證','primary')}`:
-    `<p class="muted">揀兩件證物，撳眼睛圖示翻查內容。</p>${picker(pair,'pair')}
-    <div class="sticky">${feedback()}${btn('challenge','一齊質問　0 / 2','primary wide','disabled')}</div>`),'cross');
+  const n=needed(ref),count=n===1?'一件':'兩件';
+  const q=game.challenges.find(c=>c.line===ref);
+  const past=s.log.filter(entry=>entry.ref===ref&&entry.reason);
+  const history=past.length?`<details class="past"><summary>呢句試過嘅證物（${past.length}）</summary>
+    ${join(past,e=>`<p>${join(e.pair,k=>'〔'+game.items[k].title+'〕')}</p>`)}
+    ${n===2?'配對未夠力，唔代表兩件都冇用。':''}</details>`:'';
+  const guide=q?.guide||(n===1?'有冇直接同呢句相反嘅紀錄？':'兩件資料加埋，有冇推翻到呢句？');
+  show('質問'+game.people[speaker(ref)].name,`<blockquote>「${quote(ref)}」</blockquote>
+    <p class="brief"><b>要${count}證物</b>　${guide}</p>${history}`+
+    (s.found.length<n?`<p>仲差 ${n-s.found.length} 件先夠數。</p>${btn('tab search','去現場搜證','primary')}`:
+    `<p class="muted">撳眼睛翻查內容。${n===1?'撳另一件就可以換。':'再撳已揀嘅證物可以取消。'}</p>${picker(pair,'pair')}
+    <div class="sticky">${feedback()}${btn('challenge','提出質疑　0 / '+n,'primary wide','disabled')}</div>`),'cross');
+}
+function syncQuestion(submit){
+  const n=needed(question);
+  // Old logs may reflect different scripts and evidence requirements.
+  const repeat=!matchInterview(question,pair)&&s.log.find(e=>e.ref===question&&e.reason&&samePair(e.pair,pair));
+  submit.disabled=pair.length!==n||!!repeat;
+  submit.textContent=(repeat?(n===1?'呢件問過喇':'問過呢個組合'):'提出質疑')+'　'+pair.length+' / '+n;
+  $('.feedback',modal).textContent=repeat?repeat.reason:'';
 }
 function successGrade(){return s.failed?(s.hints?'C':'B'):(s.hints?'A':'S')}
-function samePair(a,b){return b.length===2 && a.every(k=>b.includes(k))}
+function samePair(a,b){return a.length===b.length && a.every(k=>b.includes(k))}
+function matchInterview(ref,selected){
+  return game.challenges.find(q=>q.line===ref&&[q.pair,...(q.alternatives||[])].some(items=>samePair(items,selected)));
+}
 function answer(){
-  const ch=game.challenges.find(c=>c.line===question && [c.pair,...(c.alternatives||[])].some(x=>samePair(x,pair)));
+  if(pair.length!==needed(question)||!pair.every(k=>s.found.includes(k)))return;
+  const ch=matchInterview(question,pair);
   const p=game.people[speaker(question)];
-  s.log.push({ref:question,pair:[...pair],success:ch?.id||null}); save();
+  const entry={ref:question,pair:[...pair],success:ch?.id||null};
   if(!ch){
-    let miss=p.miss;
-    if(id==='school' && question==='0:0' && pair.includes('splice'))miss='淨係睇到兩段時間，點知我嗰陣講緊咩？';
-    if(id==='cinema' && question==='0:0' && pair.includes('gold'))miss='原畫係有金粉，咁紀念版呢？';
-    if(id==='cinema' && question==='1:1' && pair.includes('sale'))miss='邊度有寫「尾場友」就係我呀？';
-    if(id==='ferry' && question==='2:1' && pair.includes('gate'))miss='有話道閘開過，冇話邊個揸匙喎。';
-    if(id==='ferry' && question==='1:1' && pair.includes('note'))miss='我係有覆過阿媽，你對過響鐘時間未？';
-    if(id==='school' && question==='2:1' && pair.includes('play'))miss='張紙得個代碼，你點知佢代表啲咩？';
-    if(id==='school' && question==='2:1' && pair.includes('splice'))miss='媒體庫講咁多種播法，知道今次係邊種咩？';
-    $('.feedback',modal).textContent=(id==='tape'?miss:`${p.name}：「${miss}」`)+'　撳已揀嘅證物可以換。';
+    const q=game.challenges.find(c=>c.line===question);
+    entry.reason=q?.gap||p.miss;
+    s.log.push(entry);save();
+    for(const label of modal.querySelectorAll('[data-usage]')){
+      label.textContent=evidenceState(label.dataset.usage,question);
+    }
+    syncQuestion($('[data-do="challenge"]',modal));
     return;
   }
+  s.log.push(entry);
   const old=s.done.includes(ch.id);
   if(!old)s.done.push(ch.id);
   render(false);
@@ -164,6 +186,10 @@ function answer(){
 function toggle(arr,k,b,submit){
   const chosen=arr.includes(k);
   const msg=$('.feedback',b.closest('.sheet')||main);
+  if(submit&&needed(question)===1&&!chosen&&arr.length){
+    $('.pick button[aria-pressed="true"]',modal).setAttribute('aria-pressed','false');
+    arr.length=0;
+  }
   if(!chosen && arr.length===2){
     msg.textContent='已經揀咗兩件。撳已揀嘅證物取消，再揀過。';
     return;
@@ -172,11 +198,8 @@ function toggle(arr,k,b,submit){
   if(chosen)arr.splice(arr.indexOf(k),1);
   else arr.push(k);
   b.setAttribute('aria-pressed',!chosen);
-  if(submit){
-    submit.disabled=arr.length!==2;
-    submit.textContent=`一齊質問　${arr.length} / 2`;
-  }
-  save();
+  if(submit)syncQuestion(submit);
+  else save();
 }
 function eventOrder(){
  if(!s.shuffle||s.shuffle.length!==game.events.length){
@@ -204,7 +227,7 @@ function report(){
     ${btn('clear',icon('reset')+'重新排序','clear')}</section>`:'')+`
     ${game.choice?'<section class="panel step"><h2>'+game.choice.title+'</h2><div class="choices">'+join(game.choice.options,n=>btn('choice '+n,n+' 號櫃','sub','aria-pressed="'+(s.choice===n)+'"'))+'</div></section>':''}
     <section class="panel step"><h2><b>${game.events.length?'02':'01'}</b>${game.question}</h2>${choosePeople('suspect',s.suspect)}</section>
-    <section class="panel step"><h2><b>${game.events.length?'03':'02'}</b>支持指控嘅證物</h2><p>${game.proofPrompt||proofPrompts[id]}再撳已揀嘅證物可以取消。</p>${picker(s.proof,'proof')}</section>
+    <section class="panel step"><h2><b>${game.events.length?'03':'02'}</b>支持指控嘅證物 · 揀兩件</h2><p>${game.proofPrompt||proofPrompts[id]}再撳已揀嘅證物可以取消。</p>${picker(s.proof,'proof')}</section>
     <p class="muted grade-preview">今次答啱可得 ${successGrade()} 級。答錯可保留證物再試，重玩保留最佳成績。</p>
     <div class="submit">${feedback()}${btn('submit','提交推理'+icon('next'),'primary')}</div>`;
 }
