@@ -214,6 +214,7 @@ const exhibit = (() => {
    case 'bloom/phone':return table(['時間','通話摘要'],[[f.hold,'老師嗰束 · 暫停'],[f.send,f.pink+' · 照送']]);
    case 'court/bell':return chip('簽到限時 '+f.times[2])+' '+chip('簽齊後只限本人退枱');
    case 'court/phone':return chip(f.cancelled+'會籍 · '+f.times[2])+' '+chip('人面認證 ✓ 手動退枱');
+   case 'kite/reel':return table(['箭頭指向','風吹向'],[[f.wind,f.towards]]);
    case 'kite/radio':return table(f.sites.map(v=>v+'架'),[f.names]);
    case 'kite/laptop':return table(f.times.slice(1),[['箭咀指'+f.wind,'過圓心','落地']]);
    case 'bus/clock':return dial(f.clock);
@@ -245,9 +246,17 @@ const exhibit = (() => {
      ${line(140,120,f.photo+' 正面示意 · 按本人左右','#f7cb82')}`)+chip(f.open+' 東叔拆「'+f.cash+'」');
    case 'tea/jar':
     return `<div class="fac-redpackets">${rows([f.cash,f.gift],label=>`<span>${esc(label)}</span>`)}</div>`;
+   case 'cinema/photo':return plate(`<rect width="280" height="138" fill="#a63733"/>
+    <path d="M5 133V8H161L228 75V133Z" fill="#fff1ca"/>
+    <path d="M161 8L228 75" stroke="#714536" stroke-width="2"/>
+    <g transform="translate(228 37)" fill="none" stroke="#ffdd78" stroke-width="3">
+    ${rows([0,60,120],a=>`<ellipse rx="10" ry="28" transform="rotate(${a})"/>`)}
+    <circle r="6" fill="#ffdd78"/></g><path d="M228 75V8H161" stroke="#fff" stroke-dasharray="4 4" fill="none"/>
+    ${line(91,85,'右上角放大示意','#502b21',17)}${line(91,111,'虛線為畫幅邊界','#704636',14)}`);
    case 'cinema/edge':return ticketEdge(f);
    case 'cinema/pay':return chip('$'+f.sum)+' '+chip(f.transaction);
    case 'estate/plan':return estatePlan(f);
+   case 'estate/cam':return chip(f.enter+' · 入口位置示意')+table(c.people.map(p=>p.name),[f.paths.map(p=>p[1])]);
    case 'estate/mail':return `<strong class="fac-mail">${esc(f.box)}</strong>`;
    case 'estate/shutter':return chip(f.gate)+' '+chip(f.sealed);
    case 'light/rabbit':return table(['珠數','大榜'],[[f.bulbs+' 粒',f.total+' 克']]);
@@ -256,7 +265,12 @@ const exhibit = (() => {
     return table(c.people.map(p=>p.name),[k==='badge'?f.issued:f.worn]);
    case 'light/box':
    case 'light/cord':return chip(f.bag);
-   case 'light/plan':return chip(f.mode+' 模式')+' '+chip(f.delay+' 秒');
+   case 'light/plan':return plate(`<rect width="280" height="138" fill="#153242"/>
+    ${rows([70,210],(x,i)=>`<path d="M${x-48} 18h96" stroke="#d7dbca" stroke-width="8"/>
+    <path d="M${x} 22${i?'v45':'q-33 10 0 23'}" stroke="#ed7757" fill="none" stroke-width="4"/>
+    <rect x="${x-17}" y="${i?67:45}" width="34" height="28" rx="6" fill="#daa25c"/>
+    <path d="M${x-58} 77h${i?28:100}" stroke="#8bbfc5" stroke-width="7"/>
+    ${line(x,122,i?'托板縮入':'托板托實')}`)}`)+chip(f.mode+' 模式')+' '+chip(f.delay+' 秒');
    case 'ferry/panel':return ferryPanel(f);
    case 'ferry/sail':return `<div class="fac-beacon" style="--lamp:${esc(f.sail)}"></div>`;
    default:return '';
