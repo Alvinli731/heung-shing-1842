@@ -34,7 +34,7 @@ cases.press={
 逐張每人只印一下，冇換位，之後直接入盒。`,extra:'由上面只見到三對手，睇唔到人樣同印文。每次都等上一層乾透。'},
   seats:{title:'開工合照',style:'photo',kind:'向後牆 · 第一張白紙落枱前 · 冇換位',body:[0,2,1].map(i=>f.seats[i]+'　'+f.roles[i]).join('\n')}
  },
- challenges:[{id:'layer',line:'0:0',pair:['ticket'],verify:['ticket'],
+ challenges:[{id:'layer',near:{ink:'試色證實佢頭半句啱。佢話紅章最後蓋，今批戲飛兩個交點都支持佢咩？',route:'見到先後，睇唔清印色。佢講緊紅章上面仲有冇其他墨。',seats:'合照認到人，未見到紅章係咪最後一層。'},line:'0:0',pair:['ticket'],verify:['ticket'],
   guide:'紅章如果最後先蓋，兩個交叉位應該見到咩？',gap:'知道點樣疊印，仲要睇到呢批飛上面，邊道墨遮住邊道。',
   why:'你話最後印嗰隻色一定喺面。咁紅圈右下角點解會斷開？',
   responses:[[0,'我淨係望住條浪，睇漏咗道黑框添。'],[1,'俯拍認唔到人，不過睇到疊紙點傳。']]}],

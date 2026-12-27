@@ -26,7 +26,7 @@ cases.buns={
   bag:{title:'紙袋貼紙',style:'ticket',kind:`${f.times[2]} · ${number}出袋紀錄`,body:`自取應裝　${take} 個\n出袋點算　${take} 個`},
   book:{title:'待用麵包簿',style:'log',kind:`${f.times[1]} · 顧客親筆確認`,body:`${number}　寄存 ${f.reserved} 個，送畀有需要嘅街坊。\n本人簽名　${f.customer}`,extra:'每筆寄存都由顧客親自提出同簽名，店員唔可以代簽。'}
  },
- challenges:[{id:'count',line:'0:0',pair:['bag'],verify:['bag'],
+ challenges:[{id:'count',near:{till:'畀錢買幾多，唔一定全部即刻拎走。店員要跟邊個數執袋？',book:'寄存簿解釋咗點解要留包，但師傅話貼紙叫人裝六個。貼紙實際點寫？'},line:'0:0',pair:['bag'],verify:['bag'],
   guide:'核實店員收到嘅裝袋指示。',gap:'付款同寄存各有紀錄，仲未睇到店員接到嘅指示同實際裝袋數量。',
   why:'紙袋上面嘅「應裝」同「點算」兩個數有冇差？',
   responses:[[0,`咦，應裝${packed}個，出袋又係${packed}個。小棠，師傅錯怪咗你。`],[1,'留店嗰個，應該有人簽咗名㗎。']]}],
@@ -34,7 +34,7 @@ cases.buns={
  events:['收銀機印出付款單','有人簽名寄存麵包','紙袋點算完成'],
  orderHint:'三份紀錄都係同一張單，由最早嗰分鐘開始排。',
  culprit:2,wrong:[`師傅發現袋入面得${packed}個，但係邊個簽名要求留包？`,'小棠跟貼紙裝袋。要求寄存嗰個有冇留名？',''],
- proof:['till','book'],proofPrompt:`邊兩份紀錄可以由${paid}個包嘅付款單，追到提出寄存嘅人？`,
+ proof:['till','book'],proofAlternatives:[['bag','book']],proofPrompt:'由付款或者出袋紀錄，對返同一張單。邊個親自要求寄存？',
  gaps:{till:`要由付款嗰一刻確認買齊${paid}個嘅係邊張單。`,book:'仲欠要求留包嗰個人嘅親筆簽名。'},
  bonds:['師傅同店員','日日見面','識咗十幾年'],timeline:['出袋後點算',`${f.times[2]} 裝好${packed}個包`,`${f.times[0]} 付款`],
  suspectHints:['買咗幾多，同拎走幾多，一定一樣咩？','睇清楚部機叫店員裝幾多個，同佢入咗幾多個落袋。'],
@@ -80,7 +80,7 @@ cases.bus={
    guide:'分清電話記錄嘅時刻同相入面嘅時刻。',gap:'影到嘅時間同撳快門嘅時間未必一樣。我要查電話自動記低嗰個。',
    why:`部電話記低嘅拍攝時間係 ${f.phone}，點解你話係 ${f.clock}？`,
    responses:[[0,'係喎！我將鐘面同部電話嘅時間撈亂咗。睇片記得對返個鐘。'],[1,'我拍卡返上車嗰陣已經過咗十一點，乜都冇留低。']]},
-  {id:'drop',line:'sync:1',pair:['board'],verify:['board'],
+  {id:'drop',near:{cam:'畫面見到把遮，但睇唔到人面。佢話自己幾時拍卡？'},line:'sync:1',pair:['board'],verify:['board'],
    guide:'核實佢返上車拍卡嗰一刻。',gap:'知道車幾點返站，仲未證明邊個幾點拍卡返上車。',
    why:`拍卡紀錄話你 ${driver[1]} 就返上車。嗰陣都未到十一點喎？`,
    responses:[[1,'好啦，我係早咗上車。不過你有冇睇清楚條片係用邊個鐘㗎？']]}
@@ -174,9 +174,9 @@ cases.photo={
   camera:{title:'相機輸出紀錄',style:'log',kind:`${f.times[2]} · 已印 1 張`,body:'相機直駁印相機，讀取今次登記嘅原檔。等比例全幅輸出，冇翻轉。'},
   photo:{title:'袋入面嘅相',style:'photo',kind:'海景相 · 正面',body:detail(picture)+'。',picture},
   book:{title:'交相簿',style:'log',kind:`${f.times[0]} · 原檔構圖紀錄`,body:f.entries.map(p=>`${p.name}　${detail(p)}`).join('\n'),extra:'三個人當場逐張睇過原檔，簽名作實。'},
-  screen:{title:'電腦預覽設定',style:'memo',kind:`${f.times[1]} · 鏡像已開`,body:'只將螢幕預覽左右倒轉，唔改相機原檔。'}
+  screen:{title:'電腦預覽設定',style:'memo',kind:`${f.times[1]} · 鏡像已開`,body:'呢張就係送印嗰張。只將螢幕預覽左右倒轉，唔改相機原檔。'}
  },
- challenges:[{id:'mirror',line:'0:0',pair:['camera'],verify:['camera'],
+ challenges:[{id:'mirror',near:{screen:'鏡像只係預覽設定。周伯講緊印出嚟嗰一步。',photo:'一張成品睇唔出印之前個方向。搵吓部機實際做過乜。'},line:'0:0',pair:['camera'],verify:['camera'],
   guide:'分清預覽畫面同實際輸出設定。',gap:'預覽同相紙可以唔同方向。仲未查實印嗰陣部機有冇翻轉。',
   why:'今次直駁印相機嗰次輸出，紀錄有冇話反轉？',
   responses:[[0,'原來部印相機直駁相機！咁睇返張相正面，照跟左右就得。']]}],
@@ -184,7 +184,7 @@ cases.photo={
  events:['三張原檔登記入簿','電腦開咗鏡像預覽','印相機印出海景相'],
  orderHint:'交相簿、電腦同相機都有時間紀錄。',
  culprit:author,wrong:['燈塔喺相嘅邊一面？印出嚟有冇倒轉？','','船數啱。仲有邊樣嘢喺天上面？'],
- proof:['photo','book'],proofPrompt:'確認冇反轉之後，邊兩件證物可以將畫面特徵連返作者？',
+ proof:['photo','book'],proofAlternatives:[['screen','book']],proofPrompt:'確認冇反轉之後，邊兩件證物可以將畫面特徵連返作者？',
  gaps:{photo:'要睇到袋入面張相嘅完整畫面。',book:'要知道每人交嗰張相有咩特徵。'},
  bonds:['相展拍檔','兩姊弟','師徒'],timeline:[`${f.times[0]} 登記原檔`,'準備相展排版','首次交相參展'],
  suspectHints:['見到倒轉嘅畫面，係咪代表曬出嚟都會反轉？','睇清楚印相機實際讀緊邊部機嘅檔案。'],
@@ -226,7 +226,7 @@ cases.laundry={
   box:{title:'補衫紀錄',style:'report',kind:`${f.times[1]} · 同批三件已補`,body:`左袖車線　${[...new Set(f.orders.map(o=>o.stitch))].map(s=>`${s}紋 ${f.orders.filter(o=>o.stitch===s).length} 件`).join('，')}。\n全部依收衫簿施工，右袖冇改過。`},
   book:{title:'收衫簿',style:'log',kind:`${f.times[0]} · 左袖指定款式／右袖原鈕`,body:f.orders.map(o=>`${o.name}　${o.stitch}紋　${o.button}`).join('\n')}
  },
- challenges:[{id:'stitch',line:'1:0',pair:['box'],verify:['box'],
+ challenges:[{id:'stitch',near:{book:'呢度係落單時要求嘅款式。佢講緊做完點算嗰次，兩個數係咪一樣？'},line:'1:0',pair:['box'],verify:['box'],
   guide:'查清完工時點過幾件同款。',gap:'落單要求同送返嚟嗰一件，都未話你知工場最後整咗幾件同款。',
   why:`工場補完三件，點算嗰陣有幾件車咗${b.stitch}紋？`,
   responses:[[1,`真係有兩件！我個經理追緊我返去，一見到${b.stitch}就衝咗去拎。`]]}],
@@ -274,7 +274,7 @@ cases.court={
   bell:{title:'接待鈴底嘅規則',style:'memo',kind:`球會守則 · ${table}今晚簽到限時 ${f.times[2]}`,body:'夠鐘未簽齊先會自動放枱。全組簽到生效後，只可以由同組其中一人親自確認退枱。'}
  },
  challenges:[
-  {id:'signed',line:'1:0',pair:['list'],verify:['list'],
+  {id:'signed',near:{bat:'掛拍有時間，但未證實係簽到之前定之後。'},line:'1:0',pair:['list'],verify:['list'],
    guide:'核實全組完成簽到嘅時間。',gap:'截止時間同退枱時間都唔等於簽到時間。仲要查全組幾時簽齊。',
    why:`全組 ${f.times[0]} 已經簽齊。你係咪睇錯時間？`,
    responses:[[1,'原來早咗簽齊。我見冇人打緊，仲以為大家趕唔切。']]},
@@ -328,7 +328,7 @@ cases.kite={
   laptop:{title:'風道電腦',style:'log',kind:'白鳥試飛 · 唯一一轉',body:`${breeze}　開風機，箭咀一直指${f.wind}。\n${flight}　白鳥通過圓心。\n${land}　白鳥落地。`}
  },
  challenges:[
-  {id:'wind',line:'1:0',pair:['reel'],verify:['reel'],
+  {id:'wind',near:{laptop:'記錄確認箭咀指東。阿喬點解認為風都吹向東？'},line:'1:0',pair:['reel'],verify:['reel'],
    guide:'核實風向標個箭咀代表乜。',gap:'知道箭咀指邊面，都要查清楚個箭咀代表來處定去向。',
    why:`指${f.wind}即係${f.wind}風。係由${f.wind}面吹嚟，定係吹去${f.wind}面？`,
    responses:[[1,`咁就係吹向${f.towards}！我一路睇反咗。`],[0,`我記得開機之前，我報嘅位係${f.sites[2]}架。`]]},

@@ -181,7 +181,7 @@ function answer(){
   const entry={ref:question,pair:[...pair],success:ch?.id||null};
   if(!ch){
     const q=game.challenges.find(c=>c.line===question);
-    entry.reason=q?.gap||p.miss;
+    entry.reason=(pair.length===1&&q?.near?.[pair[0]])||q?.gap||p.miss;
     s.log.push(entry);save();
     for(const label of modal.querySelectorAll('[data-usage]')){
       label.textContent=evidenceState(label.dataset.usage,question);
@@ -263,8 +263,8 @@ function judge(){
   if(game.choice&&s.choice!==game.choice.answer)return fail(game.choice.hint);
   if(s.order.some((n,i)=>n!==i))return fail('先後次序有出入。'+game.orderHint);
   if(s.suspect!==game.culprit)return fail(game.wrong[s.suspect]);
-  if(!samePair(game.proof,s.proof)){
-    const missing=game.proof.filter(k=>!s.proof.includes(k));
+  if(![game.proof,...(game.proofAlternatives||[])].some(keys=>samePair(keys,s.proof))){
+    const missing=game.proof.filter((k,i)=>![game.proof,...(game.proofAlternatives||[])].some(p=>s.proof.includes(p[i])));
     return fail('人揀啱咗，但證據未夠。'+join(missing,k=>game.gaps[k]));
   }
   const grade=successGrade();

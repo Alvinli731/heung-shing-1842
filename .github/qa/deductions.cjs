@@ -260,7 +260,14 @@ function checkInterviews(id,c){
   const testimony=prior?prior.responses[index][1]:c.people[person].lines[index];
   const label=id+' '+q.id;
   assert(testimony.includes(phrase),label+' witness line changed');
-  const establishes=selection=>tests.every(test=>selection.some(d=>test.test(d.text)));
+  const establishes=selection=>{
+   const shown=tests.map(test=>selection.some(d=>test.test(d.text)));
+   // A single recorded exchange plus a photograph of the two distinct
+   // nameplates also proves that the double-handled pot changed labels.
+   if(id==='broth'&&q.id==='spin'&&shown.some(Boolean)
+      &&selection.some(d=>/唯一一次移牌.*互換雙耳同單耳兩牌/.test(d.text)))return true;
+   return shown.every(Boolean);
+  };
   const minimal=[];
   for(let mask=1;mask<2**docs.length;mask++){
    const selected=docs.filter((_,n)=>mask & (1<<n));

@@ -29,7 +29,7 @@ cases.pitch={
   rail:{title:'光槍校機圖',style:'memo',kind:f.check+' · 裁判驗收合格',body:'左、中、右三個槍口固定一排，只可轉向。中間槍口、前幕中心、後靶中心排成一直線。\n光由槍口一路直行，穿幕唔會轉彎，亦冇反射。'},
   seats:{title:'就位全景',style:'photo',kind:f.start+'–'+f.claim+' · 從背後望向靶',body:'左槍　'+left+'　｜　中間支槍　'+centre+'　｜　右槍　'+right+'\n全程各自用自己嗰支。'+f.claim+' '+centre+'第一個舉手認領。'}
  },
- challenges:[{id:'offset',line:'1:0',pair:['target'],verify:['target'],
+ challenges:[{id:'offset',near:{veil:'你搵到前幕嘅光點。文叔講緊光穿過去之後嗰一格。'},line:'1:0',pair:['target'],verify:['target'],
   guide:'佢話着燈嗰格，係前面定後面？',gap:'有兩層感應器。要核實佢講嘅位置，睇坐位或者另一層嘅讀數都唔夠。',
   why:'後靶得右邊中間嗰格有光。你真係見到正中嗰格着燈？',
   responses:[[1,'個仔等緊我帶佢睇戲。我見前面正中，就扮睇埋後面，嗌咗有獎先。'],[2,'咁支槍可以打斜，我淨係睇個靶咪唔準？']]}],

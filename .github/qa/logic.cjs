@@ -91,7 +91,10 @@ for(const [key,c] of Object.entries(cases)){
   done.add(q.id);
  }
  assert(c.required.every(x=>done.has(x)),key+' unreachable required question');
- validate(c.proof);
+ const routes=[c.proof,...(c.proofAlternatives||[])];
+ for(const proof of routes)validate(proof);
+ const equivalents={buns:'bag|book',school:'key|video',photo:'book|screen'};
+ assert.deepEqual(Array.from(routes.slice(1),r=>[...r].sort().join('|')),equivalents[key]?[equivalents[key]]:[]);
  assert(c.proof.every(k=>c.gaps[k]),key+' missing diagnostic');
  const proofs=items.flatMap((a,i)=>items.slice(i+1).map(b=>[a,b]));
  // Test the actual matcher against every line, including responses and decoys.
@@ -116,14 +119,14 @@ for(const [key,c] of Object.entries(cases)){
    assert.equal(result.record.score,'S');
    assert.equal(suspect,c.culprit);
    assert.deepEqual(order,[...correct]);
-   assert.deepEqual(proof.slice().sort(),[...c.proof].sort());
+   assert(routes.some(r=>r.every(k=>proof.includes(k))));
    if(key==='tape')assert.equal(choice,24);
   }else{
    assert.equal(result.tab,'fail');
    assert(result.reason&&!result.reason.includes('undefined'),key+' missing feedback');
   }
  }
- assert.equal(solutions,1,key+' solution count');
+ assert.equal(solutions,routes.length,key+' solution count');
  let best=null;
  for(const [failed,hints,score] of [[0,0,'S'],[1,0,'B'],[0,1,'A'],[1,1,'C']]){
   const r=run(key,correct,c.culprit,[...c.proof].reverse(),c.choice?.answer??null,failed,hints,best);

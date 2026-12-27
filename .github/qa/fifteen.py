@@ -259,10 +259,10 @@ def journey(p, url, clean, out, desktop):
                 tap("look "+wrong[0])
                 for key in wrong: tap("pair "+key)
                 tap("challenge")
-                assert dialog.locator(".feedback").inner_text()==ch['gap']
+                assert dialog.locator(".feedback").inner_text()==ch.get('near',{}).get(wrong[0],ch['gap'])
                 assert action("challenge").is_disabled()
                 for key in wrong: assert '呢句用過' in action('pair '+key).inner_text()
-                assert state()['log'][-1]['reason']==ch['gap']
+                assert state()['log'][-1]['reason']==ch.get('near',{}).get(wrong[0],ch['gap'])
                 assert ch["id"] not in state()["done"] and state()["log"][-1]["success"] is None
                 check(k+"-wrong-interview",k in ("court","light"))
                 wrong_tries.append([ch["line"],*wrong])
@@ -331,11 +331,11 @@ def journey(p, url, clean, out, desktop):
                 retry("locker",data["choice"]["hint"])
                 tap("choice 24")
             decoy=next(key for key in data["items"] if key not in proof)
-            tap("proof "+proof[0])
+            tap("proof "+proof[1])
             tap("proof "+decoy)
-            retry("proof",data['gaps'][proof[0]])
+            retry("proof",data['gaps'][proof[1]])
             tap("proof "+decoy)
-            tap("proof "+proof[0])
+            tap("proof "+proof[1])
         tap("submit")
         tab("end")
         p.wait_for_function("document.querySelector('.comic img')?.naturalWidth>800 && theme.paused")

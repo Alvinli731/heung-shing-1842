@@ -32,7 +32,7 @@ with sync_playwright() as pw:
       const wrong=sets.find(x=>!matchInterview(q.line,x));
       for(const k of wrong)click(modal,'pair '+k);
       click(modal,'challenge');
-      check(valid()&&modal.querySelector('.feedback').textContent===q.gap,'feedback '+q.id);
+      check(valid()&&modal.querySelector('.feedback').textContent===(q.near?.[wrong[0]]||q.gap),'feedback '+q.id);
       click(modal,'close');click(main,'ask '+q.line);
       const past=modal.querySelector('.past');
       past.open=true;
@@ -44,6 +44,13 @@ with sync_playwright() as pw:
       click(modal,'challenge');
       check(s.log.at(-1).success===q.id&&valid(),'success '+q.id);
       click(modal,'close');
+      for(const group of q.alternatives||[]){
+        click(main,'ask '+q.line);
+        for(const k of [...group].reverse())click(modal,'pair '+k);
+        click(modal,'challenge');
+        check(s.log.at(-1).success===q.id&&valid(),'alternative '+q.id);
+        click(modal,'close');
+      }
     }
     return game.challenges.length;
    }""",k)

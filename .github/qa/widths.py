@@ -46,7 +46,12 @@ journey=r"""async ([keys,role])=>{
   const found=s.found.join(),done=s.done.join();
   click('submit');check(s.tab==='fail'&&s.reason.includes('人揀啱咗'), 'missing reason');click('retry');
   check(found===s.found.join()&&done===s.done.join(),'evidence lost');
-  click('proof '+other);click('proof '+second);click('submit');
+  click('proof '+other);
+  if(game.proofAlternatives&&innerWidth===390){
+   click('proof '+first);
+   game.proofAlternatives[0].forEach(x=>click('proof '+x));
+  }else click('proof '+second);
+  click('submit');
   check(s.tab==='end'&&s.record.score==='B','failed retry');
   for(const _ of game.reveal){
    click('frame');layout('reconstruction');frames++;
