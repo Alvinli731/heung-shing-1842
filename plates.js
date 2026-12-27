@@ -8,6 +8,7 @@ function evidenceFace(id,i,x,y,w){
 // Case-specific evidence diagrams. Coordinates are in the player's viewing direction.
 let lensIndex=0;
 function fieldPlate(id,k,c){
+ const height=({'cinema/film':216,'tea/phone':216,'estate/cam':163,'tram/glass':138})[id+'/'+k]||138;
  const f=c.facts, ink='#152e39',gold='#ffc767',blue='#449bd2',red='#b33437',cream='#fff0ca',mint='#96e3d1';
  const rect=(x,y,w,h,col,r=4)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${col}" rx="${r}"/>`;
  const dot=(x,y,r,col)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${col}"/>`;
@@ -41,9 +42,9 @@ function fieldPlate(id,k,c){
   return anchors+bench+three((x,i)=>{
    const pos=rect(x-28,39,56,20,ink)+t(x,54,f.seats[heads[i]],gold,14);
    if(photo){
-    const [sheet,row]=c.visual.cast,col=heads[i],w=48;
+    const col=heads[i];
     return pos+rect(x-27,60,54,54,brass)+
-     `<image href="art/${sheet}.webp" x="${x-24-col*w}" y="${63-row*w}" width="144" height="192" preserveAspectRatio="none" style="clip-path:inset(${row*w}px ${(2-col)*w}px ${(3-row)*w}px ${col*w}px)"/>`+
+     face(x,63,col,48)+
      t(x,131,name(col),cream,15);
    }
    const paper=rect(x-14,78,28,23,'#573728',1)+rect(x-14,75,28,23,'#ffefd1',1);
@@ -89,13 +90,19 @@ function fieldPlate(id,k,c){
    arrow(94,52)+arrow(185,52)+t(141,93,name(1),cream,15)+t(140,116,'枱下',cream,14);
  }
  case 'market/gross':return tin+rect(21,107,86,10,'#81989d')+t(182,48,'連罐及蓋')+t(182,91,(f.received+f.tare)+' 兩',mint,28);
- case 'market/cut':return rect(17,34,95,84,'#e0ae76')+line('M20 55h30m27 0h32','#872443',10)+line('M45 27L74 78M83 27L54 78','white',4)+t(190,49,f.times[2])+t(190,90,'淨重 '+f.received+' 兩',gold,20);
- case 'tram/noodle':case 'tram/salon':case 'tram/glass':return rect(9,6,262,126,'#73513e')+rect(16,13,248,112,'#537985')+rect(80,23,120,36,cream)+t(140,49,f.words,red,22)+(k==='glass'?dot(45,37,16,gold)+dot(52,31,15,'#537985')+t(140,101,'月牙窗 · 內側'):rect(23,61,234,59,'#43382f')+rect(33,65,214,7,gold)+
+ case 'market/cut':return rect(17,34,95,84,'#e0ae76')+face(65,72,2,42)+line('M20 55h30m27 0h32','#872443',10)+line('M45 27L74 78M83 27L54 78','white',4)+t(190,49,f.times[2])+t(190,90,'淨重 '+f.received+' 兩',gold,20);
+ case 'tram/noodle':case 'tram/salon':case 'tram/glass':return rect(9,6,262,126,'#73513e')+rect(16,13,248,112,'#537985')+rect(80,23,120,36,cream)+t(140,49,f.words,red,22)+(k==='glass'?dot(45,37,16,gold)+dot(52,31,15,'#537985')+t(46,94,'車外',cream,14)+t(234,94,'車內',cream,14)+
+   rect(132,65,12,52,'#c2eff4',1)+rect(144,74,6,33,cream,0)+
+   line('M149 85h18l8-9',gold,2)+t(187,81,'字貼',gold,14):rect(23,61,234,59,'#43382f')+rect(33,65,214,7,gold)+
   (k==='salon'?rect(42,76,18,39,'#f7eadc')+line('M43 85l16 -7m-16 19l16 -7m-16 19l16 -7',red,5)+line('M43 91l16 -7m-16 19l16 -7m-16 19l16 -7',blue,4):
   '<path fill="#e9d7aa" d="M35 99h51q-26 36-51 0"/>'+line('M47 94q6 -5 1 -13M60 94q6 -5 1 -13M73 94q6 -5 1 -13',cream,2))+
   t(139,103,k==='salon'?'髮廊':'雲吞舖')+rect(201,77,36,38,'#c47a42')+line('M219 78v36M203 96h32',ink,3));
  case 'tram/log':return cards(f.seats.map(x=>x[1]),f.seats.map(x=>x[0]));
- case 'stage/record':return rect(14,9,252,120,'#975b37')+rect(23,17,234,104,'#8a162b')+hairpin+line('M87 63v34M160 45v35','#ffffff90',2)+dot(87,97,4,cream)+dot(160,80,4,cream);
+ case 'stage/pin':return rect(10,10,260,118,'#8a162b')+hairpin;
+ case 'stage/record':return each([8,144],(x,i)=>t(x+64,23,i?'19:35':'19:30',gold)+
+    rect(x,34,128,79,'#975b37')+rect(x+5,40,118,65,'#8a162b')+
+    scaleAt(x-9,36,.53,hairpin+line('M87 63v34M160 45v35','#ffffffaa',3)+dot(87,97,5,cream)+dot(160,80,5,cream))+
+    t(x+64,130,i?'暗格':'正面',cream,14));
  case 'pitch/display':return t(140,87,'陳列品',gold,60);
  case 'stage/empty':return rect(14,9,252,120,'#975b37')+rect(23,17,234,104,'#fffaf0')+rect(32,27,216,84,'#f3eadc',24);
  case 'stage/sample':return t(70,34,'龍')+t(210,34,'鳳')+line('M44 51Q120 65 40 103M61 50Q136 70 62 108',gold,5)+line('M178 51l21 56M210 51v56M242 51l-20 56',gold,7);
@@ -195,7 +202,7 @@ function fieldPlate(id,k,c){
   (i===0?dot(27,23,9,gold)+line('M37 35l20-19 21 19m-36-4v14h30V31','#ff9071'):
    i===1?each([0,1,2],j=>line(`M${106+23*j} 27l11-11 11 11-11 11z`,mint,3)):
    rect(198,12,64,29,'#3a779a')+dot(229,26,9,gold)+line('M221 26l-8-6v12Z',gold))+
-   face(x,46,i,54)+t(x,121,name(i),cream,15));
+   face(x,46,i,54)+t(x,121,name(i),cream,15))+t(140,154,f.enter+' · 三入口同步',gold,15);
  case 'estate/shutter':return each([f.sealed,f.check],(a,i)=>{
   const x=72+i*136;
   return rect(x-61,7,122,96,'#57666a')+each([18,31,44,57],y=>line(`M${x-61} ${y}h122`,ink,2))+
@@ -241,7 +248,11 @@ function fieldPlate(id,k,c){
  case 'tea/phone':return three((x,i)=>
    rect(x-36,8,72,85,'#36586b')+face(x,14,i,46)+each([-30,20],dx=>rect(x+dx,27,11,57,'#f3b887',6))+
    rect(x+(f.wrists[i]==='右'?-33:18),44,16,12,f.band)+t(x,113,name(i)+' · '+f.wrists[i],cream,14))+
-   t(140,132,f.photo+' 正面 · 按本人左右',gold,13);
+   t(140,132,f.photo+' 正面 · 按本人左右',gold,13)+
+   rect(9,141,262,68,'#2c4852')+t(46,171,f.open,gold,16)+t(46,194,name(1))+
+   face(106,148,1,54)+rect(188,166,51,38,red,1)+rect(143,177,48,14,'#f3b887',6)+
+   '<path d="M188 160l9-6 8 4 9-8 9 5 16-8v6l-17 8-9-5-9 8-8-4-8 6Z" fill="#d65743"/>'+
+   rect(229,146,32,14,'#f3b887',6)+t(214,191,f.cash,gold,17);
  case 'school/video':{
    const speaker=(x,y)=>rect(x,y,40,33,'#061822')+dot(x+20,y+17,13,'#879ca5')+dot(x+20,y+17,7,ink);
    return rect(5,9,270,122,'#355466')+speaker(12,15)+t(158,36,f.camera+'　'+f.played,gold,18)+
@@ -256,10 +267,15 @@ function fieldPlate(id,k,c){
   const col=2-i;
   return rect(x-41,7,82,122,'#324c55')+rect(x-41,7,11,87,'#af4348')+rect(x+30,7,11,87,'#af4348')+
     face(x,22,col,54)+t(x,119,name(col))+
-    (i===2?rect(x-29,74,58,24,cream)+t(x,92,'№ '+f.ticket,ink,15):'');
- })+arrow(95,88)+arrow(185,88);
+    (i===2?rect(x-21,75,42,17,cream,0):'');
+ })+arrow(95,88)+arrow(185,88)+
+  rect(6,136,268,75,'#254556')+t(41,158,'畫師',cream,14)+rect(8,169,67,17,'#ebb890',7)+
+  rect(59,164,57,27,cream,1)+t(87,184,'№ '+f.ticket,ink)+line('M121 154v48',gold,1)+
+  rect(127,153,64,47,cream,0)+line('M127 153v47',red,2)+
+  rect(185,170,41,17,'#ebb890',7)+face(247,151,0,46)+t(87,206,'票尾',cream,13);
+
  default:throw Error(id+'/'+k);
  }
  };
- return `<svg viewBox="0 0 280 138" aria-hidden="true">${rect(0,0,280,138,ink)}${diagram()}</svg>`;
+ return `<svg viewBox="0 0 280 ${height}" aria-hidden="true">${rect(0,0,280,height,ink)}${diagram()}</svg>`;
 }

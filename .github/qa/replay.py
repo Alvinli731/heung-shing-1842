@@ -47,8 +47,7 @@ def run(p,url):
                 box=art.bounding_box()
                 assert box['width']>230 and abs(box['height']/box['width']-138/280)<0.01,(k,i,box)
                 assert p.evaluate('document.documentElement.scrollWidth<=innerWidth+1')
-            if k in ('school','cinema','estate','light','ferry','press','market','tram','stage','kiln','reef','pitch','broth'):
-                p.screenshot(path=f"replay/{k}-{i}.jpg",quality=75,type='jpeg')
+            p.screenshot(path=f"replay/{k}-{i}.jpg",quality=75,type='jpeg')
         tap('frame')
         tap('home')
         p.wait_for_function("!game && !location.hash")

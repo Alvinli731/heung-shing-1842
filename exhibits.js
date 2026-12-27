@@ -122,14 +122,22 @@ const exhibit = (() => {
  }
  function ticketEdge({ticket}){
       const cut='M25 66l13 5 10 -8 15 7 6 -2 21 -1 11 8 9 -7 8 1 13 -6 4 1 9 9 11 -3 12 -7 9 5 12 -1 10 5 9 -8 9 -1 6 7 14 1 9 -7 10 2';
+      const other=(x,edge)=>`<g transform="translate(${x} 136) scale(.46)">
+       <path fill="#ebd6ad" d="${cut}V11H25Z"/>
+       <path fill="#ead2a0" d="${edge}V123H25Z"/>
+      </g>`;
       return plate(`
+        <rect width="280" height="225" fill="#152e39"/>
         <path fill="#ebd6ad" d="${cut}V11H25Z"/>
         <path fill="#ead2a0" transform="translate(0 5)" d="${cut}V123H25Z"/>
         <path d="M37 58V23H243V56M37 86V116H243V86" fill="none" stroke="#ab7848"/>
         ${line(140,47,'印 刷 品','#7d4628',16)}
         ${line(140,107,'№ '+ticket,'#793526',23)}
         <path fill="none" stroke="#355e8d" stroke-width="2" d="M56 58l4 10m2 5 4 10M150 60l-6 12m-2 5 -5 10M204 53l8 10m2 5 6 9"/>
-      `);
+        ${other(3,'M25 95l35 5 36 -7 40 7 20 -16 55 6 44 -9')}
+        ${other(144,'M25 85l20 -3 51 17 38 -5 46 -9 38 10 37 -7')}
+        ${line(140,217,'另外兩截票尾 · 邊緣比對示意','#fff0ca',14)}
+      `,225);
     }
 
  function clockClips(f) {
@@ -228,7 +236,12 @@ const exhibit = (() => {
    case 'kite/laptop':return table(f.times.slice(1),[['箭咀指'+f.wind,'過圓心','落地']]);
    case 'bus/clock':return dial(f.clock);
    case 'bus/cam':return shelf(f);
-   case 'bus/phone':return chip('A')+' '+chip(f.phone);
+   case 'bus/phone':return plate(`
+      <rect x="7" y="5" width="266" height="128" rx="8" fill="#132734"/>
+      <g transform="translate(-38 11) scale(.81)">${dial(f.clock).replace(/^<svg[^>]*>|<\/svg>$/g,'')}</g>
+      ${line(202,44,'校時相 A','#ffce85',16)}
+      ${line(202,76,'拍攝時刻','#eef6ff',14)}
+      ${line(202,106,f.phone,'#b3f5d6',23)}`);
    case 'bloom/bouquet':return `<div class="fac-flowers"><span>${esc(f.yellow)}</span><span>${esc(f.pink)}</span></div>`;
    case 'bloom/card':return chip(f.teacher+' 收');
    case 'photo/screen':return '<div class="fac-reflected">'+coast(c.items.photo.picture)+'</div>';
