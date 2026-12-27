@@ -29,7 +29,7 @@ function fieldPlate(id,k,c){
  case 'press/route':return panel('窗邊 → 柱邊 → 門邊','白紙　 →　 入盒');
  case 'press/seats':return lineup(['門邊','柱邊','窗邊'],[0,2,1]);
  case 'market/sale':return rect(29,8,222,120,cream)+t(140,42,f.times[0]+'　瑤柱',ink)+line('M46 55H234',ink,1)+t(140,99,f.netMark+'  1 斤',red,31);
- case 'market/legend':return panel(f.netMark+' 扣罐重　'+f.grossMark+' 未扣', '1斤='+f.unit+'兩　罐蓋共'+f.tare+'兩');
+ case 'market/legend':return t(140,36,f.netMark+' 扣罐重　'+f.grossMark+' 未扣',gold,19)+t(140,78,'1 斤 = '+f.unit+' 兩',cream,23)+t(140,116,'罐連蓋共 '+f.tare+' 兩',mint,19);
  case 'market/take':return tin+rect(12,76,256,49,'#694c3d')+t(175,44,name(1)+'　包裝枱')+t(140,107,'櫃沿遮擋',gold);
  case 'market/gross':return tin+rect(21,107,86,10,'#81989d')+t(182,48,'連罐及蓋')+t(182,91,(f.received+f.tare)+' 兩',mint,28);
  case 'market/cut':return rect(17,34,95,84,'#e0ae76')+line('M20 55h30m27 0h32','#872443',10)+line('M45 27L74 78M83 27L54 78','white',4)+t(190,49,f.times[2])+t(190,90,'淨重 '+f.received+' 兩',gold,20);

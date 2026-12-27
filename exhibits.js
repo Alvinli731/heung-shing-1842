@@ -271,6 +271,16 @@ const exhibit = (() => {
     <rect x="${x-17}" y="${i?67:45}" width="34" height="28" rx="6" fill="#daa25c"/>
     <path d="M${x-58} 77h${i?28:100}" stroke="#8bbfc5" stroke-width="7"/>
     ${line(x,122,i?'托板縮入':'托板托實')}`)}`)+chip(f.mode+' 模式')+' '+chip(f.delay+' 秒');
+   case 'ferry/gate':return plate(`<rect width="280" height="138" fill="#18313a"/>
+    ${rows(f.eyes,([side],i)=>`<g transform="translate(${i?8:160} 7)">
+      <rect width="112" height="84" fill="#265061"/>
+      ${line(56,24,side+' · 1 人')}${line(56,54,'手柄','#f9d78e')}
+      <path d="M0 84h34m44 0h34" stroke="#e3cfaa" stroke-width="6"/>
+      ${line(56,110,i?'西閘':'東閘外按掣','#f8d893',14)}</g>`)}
+    <path d="M140 5v95" stroke="#a9bdc8" stroke-width="5" stroke-dasharray="5 3"/>`)+chip(f.entry+' · 兩廊不通');
+   case 'school/play':return table(['輸出','啟動碼','長度'],[[f.played,f.mode,f.duration+' 秒']]);
+   case 'school/voice':return table(['原聲段落','節錄'],[[f.cuts[0],'係我改咗張'],[f.cuts[1],'比賽分紙']]);
+   case 'light/spot':return table(['綵排片段開始','熄燈'],[[a.body.slice(0,8),f.blackout]]);
    case 'ferry/panel':return ferryPanel(f);
    case 'ferry/sail':return `<div class="fac-beacon" style="--lamp:${esc(f.sail)}"></div>`;
    default:return '';
