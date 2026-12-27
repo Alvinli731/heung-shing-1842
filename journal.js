@@ -35,7 +35,7 @@ function detail(k,expand=false){
  const controls=id==='tea'&&k==='cam'?btn('compare','只翻轉鏡中倒影','compare','aria-pressed="false"'):
   id==='light'&&k==='spot'?btn('sample',icon('volume')+'重播綵排鼓聲','compare'):'';
 
- return `<div class="item">${zoomControl()}${diagram}${controls}${a.extra?`<details ${expand?'open':''}><summary>仔細查閱</summary><p>${a.extra}</p></details>`:''}</div>`;
+ return `<div class="item">${zoomControl()}${diagram}${controls}${a.extra?`<details ${expand?'open':''}><summary>仔細查閱</summary><p>${a.extra}</p>${id==='school'&&k==='splice'?'<small>群組附件 · 裁剪範圍示意</small><div class="fac-art"><div class="art-window">'+fieldPlate(id,'excerpt',game)+'</div></div>':''}</details>`:''}</div>`;
 }
 function inspect(k){
  stopVoice();

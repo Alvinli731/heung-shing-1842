@@ -157,6 +157,107 @@ function fieldPlate(id,k,c){
    sleeve(160,22)+clasp(207,48)+clasp(223,48)+line('M216 56v26l-6-6m6 6 6-6',ink)+
    t(68,124,f.swap+' 解扣')+t(213,124,'放入袋');
  }
+ case 'ferry/callFrame':
+ case 'ferry/mural':{
+  // Order in the painted mural, not a map of the alarm circuits.
+  const video=k==='callFrame';
+  const dolphin=(x,y,z,flash)=>`<g transform="translate(${x} ${y}) scale(${z} ${Math.abs(z)})">
+    <path fill="#81b7d4" stroke="#bedcea" stroke-width="2" d="M0 0Q-15-24-55-21L-71-32L-67-17Q-95-6-101 24L-115 20L-105 30L-87 26L-97 22Q-65-8-45 0L-32 14L-35 1L8 5Q15 1 0 0Z"/>
+    <circle cx="-12" cy="-6" r="6" fill="${flash?'#ff5147':f.alarm}" stroke="#121c25" stroke-width="2"/>
+    ${flash?line('M-12 -17v-12M-23 -15l-9-9M-1 -15l10-10M-2 3l11 9M-12 5v13M-23 3l-10 9','#ffe08b',4):''}
+   </g>`;
+  const wall=dolphin(99,85,.73,video)+dolphin(129,60,-1.18,false)+line('M12 116q14-9 28 0t28 0t28 0t28 0t28 0t28 0t28 0t28 0t28 0',blue,3);
+  if(!video)return wall;
+  return rect(4,4,79,130,'#345768')+t(44,26,f.eyes[1][0],gold)+face(44,36,0,66)+t(44,124,name(0))+
+   scaleAt(89,36,.67,wall)+t(179,30,f.ring+'　視像掃過壁畫',cream,14);
+ }
+ case 'ferry/sail':return line('M10 103h257',blue,4)+
+   '<path fill="#ccdadc" d="M53 60H234L200 95H65Z"/>'+rect(79,31,75,29,'#8ab6cc')+rect(86,37,60,14,ink)+
+   line('M206 59V33',cream)+dot(206,26,14,f.sail)+t(142,127,'船頭 · 離岸訊號');
+ case 'ferry/panel':return each(f.eyes,([side,size],i)=>{
+   const y=35+68*i;
+   return rect(5,y-30,270,60,'#213b4d')+t(31,y+6,side,gold)+
+    line(`M69 ${y-16}v10l-11 16h22l-11-16`,'#ff9986',4)+
+    line(`M91 ${y}h68l-6-6m6 6-6 6`,mint,2)+dot(181,y,i?16:9,f.alarm)+
+    t(234,y+6,size+'海豚眼');
+ });
+ case 'ferry/gate':{
+  const person=(x,y,col)=>dot(x,y,7,col)+rect(x-10,y+9,20,13,col,6);
+  return each([1,0],(j,i)=>{
+    const x=67+136*i;
+    return rect(x-61,5,122,72,'#25485d')+t(x,25,f.eyes[j][0]+' · 1 人')+person(x,43,mint)+
+     line(`M${x-60} 78h43m34 0h43`,cream,4)+line(`M${x} 94v-19l-5 6m5-6 5 6`,mint,2)+
+     line(`M${x-42} 38v10l-9 13h18l-9-13`,'#f69282',3);
+  })+line('M135 3v79',cream,5)+t(65,121,f.entry+' 入閘',mint,14)+
+   rect(229,81,32,20,'#ba5250')+t(245,96,'掣',cream,14)+person(218,108,gold)+line('M226 122l18-21',gold,4)+t(168,117,'閘外',gold,15);
+ }
+ case 'estate/cam':return three((x,i)=>rect(x-42,6,84,125,'#254454')+
+  (i===0?dot(27,23,9,gold)+line('M37 35l20-19 21 19m-36-4v14h30V31','#ff9071'):
+   i===1?each([0,1,2],j=>line(`M${106+23*j} 27l11-11 11 11-11 11z`,mint,3)):
+   rect(198,12,64,29,'#3a779a')+dot(229,26,9,gold)+line('M221 26l-8-6v12Z',gold))+
+   face(x,46,i,54)+t(x,121,name(i),cream,15));
+ case 'estate/shutter':return each([f.sealed,f.check],(a,i)=>{
+  const x=72+i*136;
+  return rect(x-61,7,122,96,'#57666a')+each([18,31,44,57],y=>line(`M${x-61} ${y}h122`,ink,2))+
+    rect(x-61,73,122,30,'#9d8866')+line(`M${x-61} 72h122`,ink)+rect(x-20,46,40,51,gold,1)+
+    t(x,66,f.gate,ink,14)+line(`M${x-12} 79l6-5 5 14 12-12`,red,2)+t(x,126,a);
+ });
+ case 'estate/list':return rect(25,14,244,118,'#ba9f76')+rect(12,7,244,118,cream)+dot(28,21,4,ink)+dot(28,47,4,ink)+
+  t(141,36,'巡查表',ink)+t(136,70,f.fake+'　'+f.gate+' 已升起',red)+t(76,109,'簽名',ink,14)+line('M102 110h130',ink,1);
+ case 'estate/mail':return rect(15,11,112,95,'#456170')+line('M32 30h78',ink,7)+t(72,60,f.box,gold,22)+
+  rect(29,68,84,31,'#86bcca')+line('M39 90l12-15m-4 17 12-15',cream,2)+rect(10,45,24,14,gold)+
+  rect(154,11,92,95,'#546a71')+rect(165,23,81,73,ink)+line('M246 25l25 10v71l-25-10Z',cream,3)+
+  t(71,128,'正面')+t(207,128,'背門 · 東廊');
+ case 'light/phone':return three((x,i)=>rect(x-42,6,84,126,'#345260')+
+  face(x-8,13,i,60)+rect(x+18,39,18,65,'#e5b38b',8)+rect(x+13,59,28,27,cream)+
+  t(x+27,80,f.worn[i],ink,20)+dot(x+33,62,2,red)+t(x,122,name(i)));
+ case 'light/panel':return t(140,26,'大榜 · '+f.mode+' 模式',mint)+
+  rect(12,42,110,48,'#081823')+rect(158,42,110,48,'#081823')+arrow(140,66)+
+  t(67,75,f.net+' g',gold,23)+t(213,75,f.total+' g',gold,23)+t(140,119,f.update+' 復光');
+ case 'light/box':return rect(9,10,116,118,cream)+t(67,34,f.mounted,ink)+t(67,60,name(2),ink)+
+   t(45,103,'交還',ink)+rect(76,82,31,31,'#c2b392')+line('M81 96l9 9 12-19','#176949',4)+
+   rect(146,15,122,108,'#607781')+rect(158,26,98,55,'#0c1b25')+t(207,109,f.bag,gold,20)+
+   line('M236 93v-8a9 9 0 0 1 18 0',gold)+rect(230,92,22,19,gold);
+ case 'light/cord':return line('M12 20H125M155 20H268',cream,7)+line('M69 24v35','#ff705d',4)+
+  rect(32,58,74,43,'#dba661')+rect(48,54,42,11,'#c95140')+t(69,89,f.bag,ink,20)+
+  line('M13 105h17M155 105h17',blue,6)+arrow(137,65)+t(69,128,f.extra+' g')+
+  rect(164,43,94,43,'#091c26')+t(211,72,f.net+' g',mint,20)+t(211,126,'卸袋即讀');
+ case 'light/drum':return rect(29,46,120,56,'#923f34')+rect(27,39,124,14,cream)+
+   line('M37 22l87 9M57 13l80 11',gold,5)+rect(13,5,151,105,'#a6edef33')+
+   line('M13 110V6H164V110Z',mint,3)+line('M24 43l28-29m-27 39 29-29',cream,2)+
+   rect(142,73,37,52,gold)+t(161,103,'封',ink)+t(225,53,f.sealed)+t(225,82,'透明罩',mint);
+ case 'light/spot':return rect(60,8,205,83,'#a4cacb')+rect(7,50,40,23,'#977554')+dot(45,61,6,gold)+
+  '<path fill="#fff7be5e" d="M47 58L127 15V86L47 64Z"/>'+t(163,43,'何師傅打鼓',ink)+
+  t(163,70,'早場綵排',ink)+t(140,121,c.items.spot.body.slice(0,8)+' – '+f.blackout);
+ case 'kite/reel':return t(35,76,f.towards,cream,20)+t(245,76,f.wind,cream,20)+
+  line('M65 40h148l-13-11m13 11-13 11',gold,4)+t(140,25,'箭咀',gold)+
+  line('M214 96H65l13-11m-13 11 13 11',mint,4)+t(140,122,'氣流',mint);
+ case 'tea/mirror':return line('M89 17H191',mint,7)+
+   line('M29 105L140 17L251 105M29 105L68 65',gold,2)+
+   line('M29 105h222','#91aaba',1)+rect(123,87,34,36,'#774637')+t(140,111,'柱')+
+   rect(9,94,40,22,'#6a8692')+dot(32,105,8,ink)+rect(234,90,33,29,'#ad6f46')+
+   rect(13,48,61,22,'#537c87')+t(43,64,'收銀機',cream,14)+t(34,133,'鏡頭',cream,14)+
+   t(251,134,'樽',cream,14)+t(220,22,'平面鏡',mint,14);
+ case 'tea/phone':return three((x,i)=>
+   rect(x-36,8,72,85,'#36586b')+face(x,14,i,46)+each([-30,20],dx=>rect(x+dx,27,11,57,'#f3b887',6))+
+   rect(x+(f.wrists[i]==='右'?-33:18),44,16,12,f.band)+t(x,113,name(i)+' · '+f.wrists[i],cream,14))+
+   t(140,132,f.photo+' 正面 · 按本人左右',gold,13);
+ case 'school/video':{
+   const speaker=(x,y)=>rect(x,y,40,33,'#061822')+dot(x+20,y+17,13,'#879ca5')+dot(x+20,y+17,7,ink);
+   return rect(5,9,270,122,'#355466')+speaker(12,15)+t(158,36,f.camera+'　'+f.played,gold,18)+
+    each([88,193],(x,i)=>face(x,43,i,62)+t(x,125,name(i)));
+ }
+ case 'school/excerpt':return rect(9,13,118,91,'#355466')+rect(14,18,32,26,ink)+dot(30,31,10,'#879ca5')+dot(30,31,5,ink)+
+  line('M12 16H48V46H12ZM48 16L175 12M48 46L175 103',gold,2)+
+  rect(175,12,96,91,ink)+dot(223,58,38,'#879ca5')+dot(223,58,21,ink)+t(66,125,f.camera)+t(220,125,f.excerpt,cream,14);
+ case 'cinema/print':return rect(39,9,202,120,cream,0)+
+  '<path d="M170 9H241V80Z" fill="#b33838"/>'+t(112,81,'紀念版',ink)+t(138,109,f.print,ink,15);
+ case 'cinema/film':return three((x,i)=>{
+  const col=2-i;
+  return rect(x-41,7,82,122,'#324c55')+rect(x-41,7,11,87,'#af4348')+rect(x+30,7,11,87,'#af4348')+
+    face(x,22,col,54)+t(x,119,name(col))+
+    (i===2?rect(x-29,74,58,24,cream)+t(x,92,'№ '+f.ticket,ink,15):'');
+ })+arrow(95,88)+arrow(185,88);
  default:throw Error(id+'/'+k);
  }
  };

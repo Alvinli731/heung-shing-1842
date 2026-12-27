@@ -153,3 +153,4 @@
 .item.large .can-pan:before{content:"↔ 左右掃睇全圖";display:block;font-size:14px;font-weight:600;padding:4px;background:#17323f;color:#ffe4ad}
 /* Long status labels can wrap inside the narrow inspection sheet. */
 .fac-art>.fac-chip{max-width:100%;white-space:normal;overflow-wrap:anywhere;text-wrap:balance}
+.fac-art>small{color:inherit}

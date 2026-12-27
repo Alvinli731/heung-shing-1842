@@ -94,6 +94,8 @@ function sceneOverlay(id, placeIndex) {
         </g>`);
     case 'court/0':
       return plate(`
+        <path d="M50 246Q48 304 99 270" stroke="#e4cca3" fill="none" stroke-width="2"/>
+        ${mark(116,268,c.items.bat.title,77,18,-8,'#f6dbbc')}
         <g transform="matrix(.98 0 -.06 1 246 175)">
           ${txt(0,0,'第'+f.number+'號枱',11)}
           ${txt(0,23,'全組簽到  '+f.times[0],10)}

@@ -96,17 +96,6 @@ const exhibit = (() => {
     ${line(px(i),120,stair,'#182730',15)}`)}`);
  }
 
- function ferryPanel({eyes,alarm}){
-  return plate(rows(eyes,([side,scale],i)=>`
-   <g transform="translate(0 ${39+i*61})">
-     <path fill="none" stroke="#92aec1" stroke-width="2" d="M79 0H186M97 -5l6 5 -6 5M159 -5l6 5 -6 5"/>
-     <rect x="15" y="-17" width="72" height="34" rx="4" stroke="#f6ba7a" fill="#172d37"/>
-     ${line(51,5,side+'手柄','#ffd197')}
-     <circle cx="185" cy="0" r="6" fill="${esc(alarm)}" stroke="#ffaba5"/>
-     ${line(231,5,scale+'海豚眼')}
-   </g>`)+`<path stroke="#9fbed088" stroke-dasharray="4 4" d="M16 69H264"/>`);
- }
-
  function teaCamera(f){
       return plate(`
         <path fill="#334449" d="M0 0H280V138H0z"/>
@@ -208,13 +197,33 @@ const exhibit = (() => {
   if(a.picture?.boats)return coast(a.picture);
   if(!c.facts)return '';
   switch(id+'/'+k){
+   case 'ferry/mural':
+   case 'ferry/sail':
+   case 'ferry/panel':
+   case 'ferry/gate':
+   case 'estate/cam':
+   case 'estate/shutter':
+   case 'estate/list':
+   case 'estate/mail':
+   case 'light/phone':
+   case 'light/panel':
+   case 'light/box':
+   case 'light/cord':
+   case 'light/drum':
+   case 'light/spot':
+   case 'kite/reel':
+   case 'tea/mirror':
+   case 'tea/phone':
+   case 'school/video':
+   case 'cinema/print':
+   case 'cinema/film':
+    return fieldPlate(id,k,c);
    case 'buns/till':return chip(f.ticket+' 號單')+' '+chip(f.quantity+' × $'+f.price+' = $'+f.price*f.quantity);
    case 'buns/bag':return chip(f.ticket+' 號單')+' '+chip('應裝 '+(f.quantity-f.reserved)+' ／ 實裝 '+(f.quantity-f.reserved));
    case 'buns/book':return chip(f.times[1])+' '+chip(f.customer+' · 寄存 '+f.reserved);
    case 'bloom/phone':return table(['時間','通話摘要'],[[f.hold,'老師嗰束 · 暫停'],[f.send,f.pink+' · 照送']]);
    case 'court/bell':return chip('簽到限時 '+f.times[2])+' '+chip('簽齊後只限本人退枱');
    case 'court/phone':return chip(f.cancelled+'會籍 · '+f.times[2])+' '+chip('人面認證 ✓ 手動退枱');
-   case 'kite/reel':return table(['箭頭指向','風吹向'],[[f.wind,f.towards]]);
    case 'kite/radio':return table(f.sites.map(v=>v+'架'),[f.names]);
    case 'kite/laptop':return table(f.times.slice(1),[['箭咀指'+f.wind,'過圓心','落地']]);
    case 'bus/clock':return dial(f.clock);
@@ -235,15 +244,7 @@ const exhibit = (() => {
     return `<small>腕匙印記對照 · 樣本無晶片</small><div class="fac-stamps">${rows(f.stamps,(stamp,i)=>`<div>${esc(name(i))}<span>${esc(({方:'■',星:'★',半月:'◖'})[stamp]||stamp)}</span></div>`)}</div>`;
    case 'school/splice':return clockClips(f);
    case 'school/score':return table(['組別分項','草稿'],[[f.points.join('＋'),f.draft]]);
-   case 'school/video':return chip(f.camera)+' '+chip(f.played);
    case 'tea/cam':return teaCamera(f);
-   case 'tea/phone':
-    return plate(`<rect width="280" height="138" fill="#1e3743"/>
-     ${rows(f.wrists,(side,i)=>`<g transform="translate(${50+90*i} 0)">
-       <path d="M-23 12v55M23 12v55" stroke="#e3b796" stroke-width="17"/>
-       <rect x="${side==='右'?-33:13}" y="30" width="20" height="13" fill="${f.band}" stroke="#bddfff"/>
-       ${line(0,88,name(i)+' · '+side,'#fff',14)}</g>`)}
-     ${line(140,120,f.photo+' 正面示意 · 按本人左右','#f7cb82')}`)+chip(f.open+' 東叔拆「'+f.cash+'」');
    case 'tea/jar':
     return `<div class="fac-redpackets">${rows([f.cash,f.gift],label=>`<span>${esc(label)}</span>`)}</div>`;
    case 'cinema/photo':return plate(`<rect width="280" height="138" fill="#a63733"/>
@@ -256,33 +257,16 @@ const exhibit = (() => {
    case 'cinema/edge':return ticketEdge(f);
    case 'cinema/pay':return chip('$'+f.sum)+' '+chip(f.transaction);
    case 'estate/plan':return estatePlan(f);
-   case 'estate/cam':return chip(f.enter+' · 入口位置示意')+table(c.people.map(p=>p.name),[f.paths.map(p=>p[1])]);
-   case 'estate/mail':return `<strong class="fac-mail">${esc(f.box)}</strong>`;
-   case 'estate/shutter':return chip(f.gate)+' '+chip(f.sealed);
    case 'light/rabbit':return table(['珠數','大榜'],[[f.bulbs+' 粒',f.total+' 克']]);
-   case 'light/badge':
-   case 'light/phone':
-    return table(c.people.map(p=>p.name),[k==='badge'?f.issued:f.worn]);
-   case 'light/box':
-   case 'light/cord':return chip(f.bag);
+   case 'light/badge':return table(c.people.map(p=>p.name),[f.issued]);
    case 'light/plan':return plate(`<rect width="280" height="138" fill="#153242"/>
     ${rows([70,210],(x,i)=>`<path d="M${x-48} 18h96" stroke="#d7dbca" stroke-width="8"/>
     <path d="M${x} 22${i?'v45':'q-33 10 0 23'}" stroke="#ed7757" fill="none" stroke-width="4"/>
     <rect x="${x-17}" y="${i?67:45}" width="34" height="28" rx="6" fill="#daa25c"/>
     <path d="M${x-58} 77h${i?28:100}" stroke="#8bbfc5" stroke-width="7"/>
     ${line(x,122,i?'托板縮入':'托板托實')}`)}`)+chip(f.mode+' 模式')+' '+chip(f.delay+' 秒');
-   case 'ferry/gate':return plate(`<rect width="280" height="138" fill="#18313a"/>
-    ${rows(f.eyes,([side],i)=>`<g transform="translate(${i?8:160} 7)">
-      <rect width="112" height="84" fill="#265061"/>
-      ${line(56,24,side+' · 1 人')}${line(56,54,'手柄','#f9d78e')}
-      <path d="M0 84h34m44 0h34" stroke="#e3cfaa" stroke-width="6"/>
-      ${line(56,110,i?'西閘':'東閘外按掣','#f8d893',14)}</g>`)}
-    <path d="M140 5v95" stroke="#a9bdc8" stroke-width="5" stroke-dasharray="5 3"/>`)+chip(f.entry+' · 兩廊不通');
    case 'school/play':return table(['輸出','啟動碼','長度'],[[f.played,f.mode,f.duration+' 秒']]);
    case 'school/voice':return table(['原聲段落','節錄'],[[f.cuts[0],'係我改咗張'],[f.cuts[1],'比賽分紙']]);
-   case 'light/spot':return table(['綵排片段開始','熄燈'],[[a.body.slice(0,8),f.blackout]]);
-   case 'ferry/panel':return ferryPanel(f);
-   case 'ferry/sail':return `<div class="fac-beacon" style="--lamp:${esc(f.sail)}"></div>`;
    default:return '';
   }
  }
@@ -322,7 +306,7 @@ const exhibit = (() => {
   const notch=id==='tape'&&k==='ticket'&&c.facts?.stamps[2]==='半月'?' fac-notch':'';
   // The underlying source may be film or a photograph. Label the actual rendition.
   const source=['photo','video','cctv'].includes(style)||/校時相|俯拍|直播原片|交接片段|連續片段|交收相簿/.test(a.title);
-  const format=style==='audio'?'文字抄錄':source?(art?'示意圖':'文字紀錄'):'';
+  const format=style==='audio'?'文字抄錄':art.includes('<svg')?'示意圖':source?(art?'示意圖':'文字紀錄'):'';
   if(art.includes('<svg'))art='<div class="art-window">'+art+'</div>';
   return `<div class="fac fac-${style}${modifier}${notch}">
     <div class="fac-meta">${glyph(style)}<span>${esc(a.kind)}${format?' · '+format:''}</span></div>

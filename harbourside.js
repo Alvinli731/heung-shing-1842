@@ -27,7 +27,7 @@ cases.press={
   {name:'值班角',scene:'兩個鏡頭都向住印枱後幅牆。認住道門、條柱同隻窗。',items:['route','seats']}
  ],
  items:{
-  ink:{title:'試色卡',style:'memo',kind:'同批油墨 · 疊印示意',body:'先印黃，乾透再印綠。交叉位得綠色。\n各色油墨都一樣，後印嗰層會完全遮住底色。'},
+  ink:{title:'試色卡',style:'memo',kind:'同批油墨 · 乾透後再印',body:'先印黃，乾透再印綠。交叉位得綠色。\n各色油墨都一樣，後印嗰層會完全遮住底色。'},
   ticket:{title:'戲飛放大圖',style:'photo',kind:`${f.runs} 張相同 · 兩處交點`,body:`左邊　「${f.stamp}」紅圈遮住藍浪。
 右下　黑框遮住同一個紅圈。`},
   route:{title:'印枱俯拍',style:'log',kind:`${f.start} 起 · 向後牆 · 全程無剪接`,body:`白紙由${first}傳到${middle}，再到${last}。

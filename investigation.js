@@ -132,7 +132,8 @@ function room(){
     <div class="actions">${btn('tab search',icon('search')+'去搜證','sub')}${btn('tab report','整理推理'+icon('next'),'sub')}</div>`;
 }
 function dialogue(ch){
-  return `<p class="why"><small>${id==='tape'?'物證比對':staff[prefs.role][0]}</small>${ch.why}</p>${join(ch.responses,([i,line])=>`<div class="response">${face(i)}<p><small>${game.people[i].name}${i!==speaker(ch.line)?' · 插話':''}</small>${line}</p></div>`)}`;
+  const extra=id==='ferry'&&ch.id==='eye'?'<div class="art-window"><small>孫仔視像 · 連續畫面示意</small>'+fieldPlate(id,'callFrame',game)+'</div>':'';
+  return `<p class="why"><small>${id==='tape'?'物證比對':staff[prefs.role][0]}</small>${ch.why}</p>${join(ch.responses,([i,line])=>`<div class="response">${face(i)}<p><small>${game.people[i].name}${i!==speaker(ch.line)?' · 插話':''}</small>${line}</p></div>`)}${extra}`;
 }
 function picker(arr,action){
   return `<div class="picker">${join(s.found,k=>`<div class="pick">
