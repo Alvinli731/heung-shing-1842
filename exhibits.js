@@ -303,6 +303,7 @@ const exhibit = (() => {
  return function exhibit(key,k,artOnly=false) {
   const c=cases[key],id=c?.template||key;
   if(id==='tape'&&Object.hasOwn(slips,k)){
+    if(artOnly)return '';
     return `<div class="fac fac-slip"><div class="fac-note"><strong>${esc(k.slice(1))} 號櫃</strong><div class="fac-copy">${esc(slips[k])}</div></div></div>`;
   }
   const a=c?.items[k];
@@ -320,7 +321,7 @@ const exhibit = (() => {
   const modifier=id==='tea'&&k==='cam'?' fac-cctv':id==='tape'&&k==='notes'?' fac-slips':'';
   const notch=id==='tape'&&k==='ticket'&&c.facts?.stamps[2]==='半月'?' fac-notch':'';
   return `<div class="fac fac-${style}${modifier}${notch}">
-    <div class="fac-meta">${glyph(style)}<span>${esc(a.kind)}</span></div>
+    <div class="fac-meta">${glyph(style)}<span>${esc(a.kind)}${['photo','video','audio','cctv'].includes(style)?(art?' · 示意':' · 文字紀錄'):''}</span></div>
     ${art?`<div class="fac-art" aria-hidden="true">${art}</div>`:''}
     <div class="fac-copy">${transcript(id,k,a,c,style)}</div>
   </div>`;

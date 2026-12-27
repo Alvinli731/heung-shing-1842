@@ -14,3 +14,7 @@
 .cross .muted{font-size:14px;margin-bottom:10px}
 .cross .pick small{color:#c6dce3}
 .cross .pick [aria-pressed=true] small{color:var(--gold)}
+
+.recheck{margin-top:14px;border-top:1px solid var(--line);min-width:0}
+.recheck summary{cursor:pointer;padding:11px 0;color:var(--gold)}
+.recheck .item{padding-top:0}

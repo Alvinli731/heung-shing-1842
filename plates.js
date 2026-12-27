@@ -14,7 +14,7 @@ function fieldPlate(id,k,c){
  const hairpin=line('M66 86L199 59',gold,6)+each([0,1,2,3,4],a=>dot(193+11*Math.sin(a*1.257),58+11*Math.cos(a*1.257),8,gold))+dot(193,58,6,red);
  const tin=rect(32,32,62,75,'#c6d7dd')+rect(26,26,74,14,'#ef8c44')+rect(43,43,10,59,'#eff8fa');
  const pockets=(x,round,checks)=>rect(x-29,17,58,62,'#ba8961')+rect(x-36,16,19,54,checks?'#814052':blue)+(checks?line(`M${x-34} 24h15m-15 10h15m-15 10h15m-15 10h15M${x-27} 17v51`,cream,2):'')+line(`M${x-10} 43h30v13`+(round?'a15 15 0 0 1 -30 0':'v13h-30v-13')+'Z',ink,3);
- const pots=(tags)=>three((x,i)=>(i===2?'':line(`M${x-20} 47h-15v10h15`+(i===0?`M${x+20} 47h15v10h-15`:''),'#db925f',5))+rect(x-25,39,50,44,'#a4573c',13)+rect(x-26,31,52,8,'#e6a975')+rect(x-8,24,16,8,'#bf7450')+(i===0?rect(x-25,54,50,9,gold):'')+t(x,108,tags[i],cream,18));
+ const pots=(tags)=>three((x,i)=>(i===2?'':line(`M${x-20} 47h-15v10h15`+(i===0?`M${x+20} 47h15v10h-15`:''),'#db925f',5))+rect(x-25,39,50,44,'#a4573c',13)+rect(x-26,31,52,8,'#e6a975')+rect(x-8,24,16,8,'#bf7450')+rect(x+11,29,8,20,cream,1)+(i===0?rect(x-25,54,50,9,gold)+rect(x-6,52,12,13,'#fff1a0',1):'')+t(x,108,tags[i],cream,18));
  // Use the witness sheet itself for a labelled seating reconstruction.
  const lineup=(labels,order)=>three((x,i)=>{
   const [sheet,row]=c.visual.cast, col=order[i];
@@ -30,7 +30,7 @@ function fieldPlate(id,k,c){
  case 'press/seats':return lineup(['門邊','柱邊','窗邊'],[0,2,1]);
  case 'market/sale':return rect(29,8,222,120,cream)+t(140,42,f.times[0]+'　瑤柱',ink)+line('M46 55H234',ink,1)+t(140,99,f.netMark+'  1 斤',red,31);
  case 'market/legend':return t(140,36,f.netMark+' 扣罐重　'+f.grossMark+' 未扣',gold,19)+t(140,78,'1 斤 = '+f.unit+' 兩',cream,23)+t(140,116,'罐連蓋共 '+f.tare+' 兩',mint,19);
- case 'market/take':return tin+rect(12,76,256,49,'#694c3d')+t(175,44,name(1)+'　包裝枱')+t(140,107,'櫃沿遮擋',gold);
+ case 'market/take':return tin+rect(12,76,256,49,'#694c3d')+t(182,32,f.times[0]+' – '+f.times[1],mint,16)+t(182,60,name(1)+'　包裝枱')+t(140,107,'櫃沿遮擋',gold);
  case 'market/gross':return tin+rect(21,107,86,10,'#81989d')+t(182,48,'連罐及蓋')+t(182,91,(f.received+f.tare)+' 兩',mint,28);
  case 'market/cut':return rect(17,34,95,84,'#e0ae76')+line('M20 55h30m27 0h32','#872443',10)+line('M45 27L74 78M83 27L54 78','white',4)+t(190,49,f.times[2])+t(190,90,'淨重 '+f.received+' 兩',gold,20);
  case 'tram/noodle':case 'tram/salon':case 'tram/glass':return rect(9,6,262,126,'#73513e')+rect(16,13,248,112,'#537985')+rect(80,23,120,36,cream)+t(140,49,f.words,red,22)+(k==='glass'?dot(45,37,16,gold)+dot(52,31,15,'#537985')+t(140,101,'月牙窗 · 內側'):rect(23,61,234,59,'#43382f')+rect(33,65,214,7,gold)+
@@ -50,8 +50,8 @@ function fieldPlate(id,k,c){
  case 'reef/weights':return each([f.west,f.east],(n,i)=>rect(8+i*136,12,128,112,cream)+t(72+i*136,41,i?'東灘':'西堤',ink)+t(72+i*136,68,f.times[i],ink)+t(72+i*136,105,n+' kg',red,23));
  case 'reef/voyage':return panel('西堤　→　東灘','全艙過磅 · 未卸貨');
  case 'reef/claim':return rect(10,11,260,116,'#ffdf7e')+t(140,44,'預印領隊　'+name(0),ink)+t(140,93,(f.west+f.east)+' 公斤',ink,28);
- case 'reef/copies':return rect(9,13,126,112,'white')+rect(145,13,126,112,'#ffc7ce')+t(72,48,'白聯',ink)+t(208,48,'粉聯',ink)+line('M26 98h92M162 98h92',ink,1)+t(210,90,f.west+f.east,'#fff9f6',26)+t(208,89,f.west+f.east,'#62688d',26)+t(208,118,'複寫痕',ink,14);
- case 'reef/handover':return cards(f.crew,['白聯','黃聯','粉聯']);
+ case 'reef/copies':return rect(9,13,126,112,'white')+rect(145,13,126,112,'#ffc7ce')+t(72,48,'白聯',ink)+t(208,48,'粉聯',ink)+line('M26 98h92M162 98h92',ink,1)+t(208,89,f.west+f.east,'#62688d',26)+t(208,118,'公斤',ink,14);
+ case 'reef/handover':return three((x,i)=>rect(x-41,10,82,118,[cream,gold,'#ffc7ce'][i])+t(x,36,f.times[i+2],ink)+t(x,72,f.crew[i],ink)+t(x,108,['白聯','黃聯','粉聯'][i],ink));
  case 'kiln/bowl':return '<ellipse cx="140" cy="70" rx="115" ry="58" fill="#fffff2" stroke="#4687bf" stroke-width="7"/>'+t(140,82,f.word,'#144fa2',27)+line('M60 88Q119 49 214 62','#ffffff80',8);
  case 'kiln/leaflet':return panel('義賣 · 首件拍品','私人題字即退件');
  case 'kiln/sample':return each([76,204],(x,i)=>rect(x-54,77,108,25,cream)+rect(x-54,60,108,17,mint)+rect(x-25,i?53:77,50,7,'#185196')+t(x,35,i?'後補':'先寫'))+t(140,126,'淺綠層 ＝ 透明釉',mint);

@@ -90,8 +90,10 @@ function reveal(){
  if(s.step===0)return `<section class="cutin"><div class="comic"><img width="1672" height="941" alt="${staff[r][0]}指證" src="${assets.accuse(r)}"><div class="rays"></div><strong>${caption}</strong></div><div class="actions">${skip}${btn('frame','重現真相'+icon('next'),'primary')}</div></section>`;
  if(frame<game.reveal.length){
   const [title,body]=game.reveal[frame],item=world[id].frames[frame];
-  return `<article class="ending strip"><div class="reconstruction">${game.visual?.props?`<div class="panel-art">${crop(item)}${fieldPlate(id,item,game)}</div>`:crop(item)}<small>重現真相　${marker(s.step)} / ${marker(game.reveal.length)}</small></div>
-   <section class="panel"><h2>${title}</h2><p>${body}</p></section>
+  const diagram=exhibit(id,item,true);
+  const view=diagram.startsWith('<svg')?`<div class="panel-art">${crop(item)}${diagram}</div>`:crop(item);
+  return `<article class="ending strip"><div class="reconstruction">${view}<small>重現真相 · 示意　${marker(s.step)} / ${marker(game.reveal.length)}</small></div>
+   <section class="panel"><h2>${title}</h2><p>${body}</p><details class="recheck"><summary>翻查呢幕證物</summary>${game.items[item]?detail(item):exhibit(id,item)}</details></section>
    <div class="actions">${skip}${btn('frame',s.step===game.reveal.length?'後記'+icon('next'):'下一幕'+icon('next'),'primary')}</div></article>`;
  }
  return `<article class="ending solution">${heading('CASE CLOSED　/　'+(s.record.score||s.record.grade),'真相大白')}
