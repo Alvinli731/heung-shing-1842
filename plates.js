@@ -8,7 +8,7 @@ function evidenceFace(id,i,x,y,w){
 // Case-specific evidence diagrams. Coordinates are in the player's viewing direction.
 let lensIndex=0;
 function fieldPlate(id,k,c,frame){
- const height=({'cinema/film':216,'tea/phone':216,'estate/cam':163,'tram/glass':138})[id+'/'+k]||138;
+ const height=({'cinema/film':216,'tea/phone':216,'estate/cam':163})[id+'/'+k]||138;
  const f=c.facts, ink='#152e39',gold='#ffc767',blue='#449bd2',red='#b33437',cream='#fff0ca',mint='#96e3d1';
  const rect=(x,y,w,h,col,r=4)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${col}" rx="${r}"/>`;
  const dot=(x,y,r,col)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${col}"/>`;
@@ -119,7 +119,7 @@ function fieldPlate(id,k,c,frame){
    arrow(94,52)+arrow(185,52)+t(141,93,name(1),cream,15)+t(140,116,'枱下',cream,14);
  }
  case 'market/gross':return tin+rect(21,107,86,10,'#81989d')+t(182,48,'連罐及蓋')+t(182,91,(f.received+f.tare)+' 兩',mint,28);
- case 'market/cut':return rect(17,34,95,84,'#e0ae76')+face(65,72,2,42)+line('M20 55h30m27 0h32','#872443',10)+line('M45 27L74 78M83 27L54 78','white',4)+t(190,49,f.times[2])+t(190,90,'淨重 '+f.received+' 兩',gold,20);
+ case 'market/cut':return rect(17,34,95,84,'#e0ae76')+face(148,13,2,54)+line('M20 55h30m27 0h32','#872443',10)+line('M45 27L74 78M83 27L54 78','white',4)+t(225,46,f.times[2])+t(190,90,'淨重 '+f.received+' 兩',gold,20);
  case 'tram/noodle':case 'tram/salon':case 'tram/glass':return rect(9,6,262,126,'#73513e')+rect(16,13,248,112,'#537985')+rect(80,23,120,36,cream)+t(140,49,f.words,red,22)+(k==='glass'?dot(45,37,16,gold)+dot(52,31,15,'#537985')+t(46,94,'車外',cream,14)+t(234,94,'車內',cream,14)+
    rect(132,65,12,52,'#c2eff4',1)+rect(144,74,6,33,cream,0)+
    line('M149 85h18l8-9',gold,2)+t(187,81,'字貼',gold,14):rect(23,61,234,59,'#43382f')+rect(33,65,214,7,gold)+
