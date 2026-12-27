@@ -17,6 +17,7 @@ python migration.py > migration.log
 python grades.py > grades.log
 python media.py > media.log
 python sheets.py > sheets.log
+python swipe.py > swipe.log
 python first.py > first.log
 python prompts.py > prompts.log
 python widths.py > widths.log
