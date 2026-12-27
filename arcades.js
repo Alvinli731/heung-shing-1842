@@ -6,22 +6,22 @@ const [[man,sun],[yan,moon],[po,star]]=f.seats;
 const sign=`「${f.words}」`;
 cases.tram={
  facts:f,title:'最後一碗雲吞',location:'沿線影社',room:'剪片房',
- visual:{draft:true,district:'灣仔',region:'港島',zone:'island',geo:[114.173,22.277],stars:2,duration:'8–10',
-  props:{noodle:'相紙',salon:'相片夾',glass:'驗車相',log:'隨車簿'},
+ visual:{district:'灣仔',region:'港島',zone:'island',geo:[114.173,22.277],stars:2,duration:'8–10',
+  props:{noodle:'相紙',salon:'相架',glass:'驗車相',log:'隨車簿'},
   castNotes:['文哥，四十多歲男，捲髮蓄鬚、啡色攝影背心','茵茵，二十多歲女，橙色短直髮、藍色吊帶褲','寶玲，六十歲女，銀髮丸子頭、墨綠絲巾'],
-  backdrops:['包租電車上層一個工作位，窗外灣仔舊唐樓散焦，木檯左留白放相紙，右留白放相片夾，避免畫出案發窗標記。','下層車掌座，暖黃木紋橫枱，左邊相片及右邊記錄簿各佔一半，紙面留空，遠景金屬扶手及模糊電車路。'],
+  backdrops:['包租電車上層一個工作位，窗外灣仔舊唐樓散焦，木檯左留白放相紙，右留白放相架，避免畫出案發窗標記。','下層車掌座，暖黃木紋橫枱，左邊相片及右邊記錄簿各佔一半，紙面留空，遠景金屬扶手及模糊電車路。'],
   pair:['街景一路郁，你試吓淨係望住嗰四個字。','阿叔煮咗六十年雲吞，點解連自己幾時收爐都唔知？'],
   frames:['salon','glass','log'],win:['舖頭過咗，嗰四個字仲跟住你！','架車去到邊，張告示就跟到邊！'],fail:'街坊仲以為雲吞舖要執笠'},
  hook:'灣仔老字號突然排晒長龍。人人話要食最後一碗，老闆一頭霧水。',
  intro:`影社包電車搞街景直播賽。三位參賽者各守一窗，唔准加道具。入圍片段影到雲吞舖門口有${sign}四個字，老闆話冇貼過。評判叫齊三個人返剪片房睇原片。`,
  question:`邊個親手貼咗${sign}四個字？`,
  people:[
-  {name:man,role:'街拍導師',lines:[`我記得好清楚，${sign}淨係對正雲吞舖嗰陣先見到。`],miss:'你睇返同一段片，架車過咗間舖之後仲見唔見到呀？'},
+  {name:man,role:'街拍導師',lines:[`我記得，${sign}淨係對正雲吞舖嗰陣先見到。`],miss:'你睇返同一段片，架車過咗間舖之後仲見唔見到呀？'},
   {name:yan,role:'自由攝影師',lines:['贏咗就有半年片約。我淨係想條片多啲人睇啫。'],miss:'邊個唔想贏呀？有冇嘢證明我掂過嗰隻窗先？'},
   {name:po,role:'影社學員',lines:['一上車就各有各坐，連樽水都要隔住塊板指畀人睇。'],miss:'個個位都有窗，梗係要分清楚邊隻打邊隻。'}
  ],
  places:[
-  {name:'上層工作位',scene:'枱面攤住入圍片嘅兩張截圖，第二張仲夾喺相片夾。',items:['noodle','salon']},
+  {name:'上層工作位',scene:'長櫈兩邊嘅相架放住入圍片嘅截圖。',items:['noodle','salon']},
   {name:'車掌座',scene:'車掌留低一張近照同隨車紀錄。',items:['glass','log']}
  ],
  items:{
@@ -57,7 +57,7 @@ const [actor,brother,boss]=f.people;
 const [dragon,bird]=f.motifs;
 cases.stage={
  facts:f,title:'開盒無釵',location:'錦弦戲棚',room:'班房',
- visual:{draft:true,district:'油麻地',region:'九龍',zone:'kowloon',geo:[114.17,22.311],stars:2.5,duration:'10–13',
+ visual:{district:'油麻地',region:'九龍',zone:'kowloon',geo:[114.17,22.311],stars:2.5,duration:'10–13',
   props:{record:'相簿',empty:'即影即有',sample:'木雕樣辦',catch:'機關圖',carry:'連拍相紙'},
   castNotes:['阿芹，二十多歲女武旦，束黑高髻，淡青練功衫，袖口窄','明皓，三十歲男文武生，短髮，紫色對襟衫','姚姐，五十歲女舞台監督，方眼鏡，黑色工作服'],
   backdrops:['油麻地戲棚化妝間，鎢絲燈圍鏡，前景木枱左中右三塊等寬空位放相簿、相紙同兩件木樣，鏡內不反映人像。','戲台側翼，後方虛焦竹棚與紅色繡簾，前景有矮桌兩側留白，左放機關圖，右放連拍相紙，紙面唔畫字。'],
@@ -68,7 +68,7 @@ cases.stage={
  question:'由閂蓋到開蓋，邊個親手啟動咗換托機關？',
  people:[
   {name:actor,role:'師妹 · 武旦',lines:['師傅講明唔拍廣告㗎。我一路都冇放開個柄。'],miss:'我冇鬆手，點樣伸隻手入盒呀？'},
-  {name:brother,role:'師兄 · 文武生',lines:['師傅連手都未伸，揭開嗰吓就已經係白色。'],miss:'你問抬盒嗰陣？左右我會撈亂，睇雕花就實認得。'},
+  {name:brother,role:'師兄 · 文武生',lines:['師傅未伸手，揭開嗰吓就已經係白色。'],miss:'你問抬盒嗰陣？左右我會撈亂，睇雕花就實認得。'},
   {name:boss,role:'舞台監督',lines:['台上見到嗰個空托，就係我擺金釵嗰個。上台嗰陣有人偷咗支釵！'],miss:'你有冇擺釵同開盒兩張相畀我對吓？'}
  ],
  places:[

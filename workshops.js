@@ -3,7 +3,7 @@
 const f={word:'留畀阿爸',start:'14:00',end:'14:30'};
 cases.kiln={
  facts:f,title:'一隻唔賣嘅碗',location:'白浪陶社',room:'窰房茶水間',
- visual:{draft:true,zone:'isles',region:'離島',district:'坪洲',geo:[114.04,22.286],stars:2,duration:'8–10',
+ visual:{zone:'isles',region:'離島',district:'坪洲',geo:[114.04,22.286],stars:2,duration:'8–10',
   pair:['你斜斜哋望吓，個碗反光嗰陣，行字有冇凸出嚟？','我問過窰房，呢隻碗淨係上過一次釉。'],
   props:{bowl:'海浪碗',leaflet:'場刊',sample:'試片盒',shift:'交接平板'},
   castNotes:['樂姨，六十歲，灰白髮髻，靛藍麻衣','阿澈，二十餘歲，鬈髮，沾泥點嘅米色工衣','芷芬，三十餘歲，圓框眼鏡，綠色領巾'],
@@ -15,7 +15,7 @@ cases.kiln={
  people:[
   {name:'樂姨',role:'陶匠家姐',lines:['我交嗰陣，隻碗入面雪白㗎。','芷芬拆箱嗰陣用支筆補上去嘅，行字梗係喺釉面啦。'],miss:'有藍筆，係咪就寫到依家咁？'},
   {name:'阿澈',role:'陶匠個仔',lines:['啲浪係我畫嘅。阿爸聽到要賣隻碗，成晚冇出過聲。'],miss:'我畫碗嗰時，芷芬仲未返工。'},
-  {name:'芷芬',role:'義賣統籌',lines:['我支筆攞嚟寫價錢牌㗎。開箱嗰陣，隻碗已經有字。'],miss:'你睇吓啲藍色係咪浮喺面先。'}
+  {name:'芷芬',role:'義賣統籌',lines:['支筆寫價錢牌㗎。開箱嗰陣，隻碗已經有字。'],miss:'你睇吓啲藍色係咪浮喺面先。'}
  ],
  places:[{name:'義賣廳',scene:'海浪碗留喺展示架，場刊攤開咗。',items:['bowl','leaflet']},{name:'上釉工枱',scene:'盒入面有兩塊教學試片，隔籬部平板存咗交接紀錄。',items:['sample','shift']}],
  items:{
@@ -41,7 +41,7 @@ cases.kiln={
 const f={first:'16:00',win:'17:00',swap:'17:01',photo:'17:02'};
 cases.broth={
  facts:f,title:'飲邊家湯',location:'禾塘村秋宴',room:'祠堂偏廳',
- visual:{draft:true,zone:'north',region:'新界',district:'元朗',geo:[114.03,22.445],stars:3,duration:'12–15',
+ visual:{zone:'north',region:'新界',district:'元朗',geo:[114.03,22.445],stars:3,duration:'12–15',
   pair:['煲可以跟住張枱轉，個煲耳又點會轉咗款？','每次交接都有人影相，我幫你按來源分好咗。'],
   props:{mock:'摺表',draw:'籤筒',uniform:'合照',award:'即影相',news:'相機',clip:'攝錄機'},
   castNotes:['麥生，五十歲司儀，粗眉，格袖圓袋圍裙','阿甯，二十多歲，短馬尾，格袖方袋圍裙','小野，三十歲，寸頭，淨色袖方袋圍裙'],
@@ -52,7 +52,7 @@ cases.broth={
  question:'邊個親手對調冠軍煲同另一煲嘅店牌？',
  people:[
   {name:'麥生',role:'司儀',lines:['我照摺表讀，雙耳煲係月記。摺表同三間舖簽嗰張一樣㗎。'],miss:'張表有齊三間舖，點解唔用得？'},
-  {name:'阿甯',role:'月記東主個女',lines:['我只係幫手招呼。屋企間舖等緊呢張送飯單出糧。'],miss:'月記想贏，唔代表我有掂過牌。'},
+  {name:'阿甯',role:'月記東主個女',lines:['我幫手招呼咋。屋企間舖等緊呢張送飯單出糧。'],miss:'月記想贏，唔代表我有掂過牌。'},
   {name:'小野',role:'圍村義工',lines:['叫名嗰下，我淨係掛住轉張枱畀記者影。'],miss:'轉枱啫，煲同牌都會跟住轉㗎。'}
  ],
  places:[{name:'接待處',scene:'司儀留低張摺表。籤筒有正本，旁邊放住開場大合照。',items:['mock','draw','uniform']},{name:'採訪席',scene:'即影即有相、記者相機同全程錄影嘅攝錄機都喺度。',items:['award','news','clip']}],

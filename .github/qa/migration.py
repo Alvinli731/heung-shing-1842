@@ -16,7 +16,7 @@ def check(width):
  assert a.ev("completed()===15 && ids.length===23 && ids.every(unlocked)")
  assert a.ev('regions.map(r=>r.files)')==list(ZONES.values())
  assert a.ev('regions.map(r=>r.target)')[:4]==[4,1,1,2]
- assert a.ev("ids.filter(k=>world[k].draft).every(k=>!read(k).started)")
+ assert a.ev("ids.filter(k=>world[k].props).every(k=>!read(k).started)")
  click('files')
  for n,count in [('1',8),('2',6),('2.5',3),('3',3),('4',2),('5',1)]:
   p.select_option('#by-stars',n)

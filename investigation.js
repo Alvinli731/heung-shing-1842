@@ -79,7 +79,7 @@ function person(i){
 }
 function opening(){
  const r=partner(),v=id==='tape';
- return `${world[id].draft?'<p class="draft-note">內部試玩 · 場景及人物暫用示意圖</p>':''}<section class="banner">${cover(id)}<div class="map">${icon('pin')}${game.location} · ${game.room}</div><h1>${game.title}</h1><p>${game.intro}</p></section>
+ return `<section class="banner">${cover(id)}<div class="map">${icon('pin')}${game.location} · ${game.room}</div><h1>${game.title}</h1><p>${game.intro}</p></section>
  <div class="partner">${portrait(r)}<div><small>${staff[r][0]}　·　${staff[r][1]}</small><p>${v?voices[r+'Intro']:world[id].pair[r==='m'?0:1]}</p></div>${v?btn('listen intro',icon('volume')+'聽口供','listen'):''}</div>
  <div class="witnesses">${join(game.people,(p,i)=>`<section class="panel"><h3>${person(i)}${v?btn('listen '+tapeCast[i],icon('volume'),'hear',`aria-label="重聽${p.name}口供"`):''}</h3>${join(p.lines,line=>`<p>「${line}」</p>`)}</section>`)}</div>
  ${world[id].skill?'<div class="lesson">入門練習　·　'+world[id].skill+'　｜　先搜證，再返嚟揀一句口供，用兩件證物質問。</div>':v?'<div class="lesson">案件提示　·　先撳三道櫃門，再去收銀枱。返試音室揀一句原話，配兩件證物質問。只有便條受真假規則限制。</div>':''}

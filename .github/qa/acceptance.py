@@ -122,7 +122,7 @@ def fixtureSetup(width):
  def extra(route):
   r=route.fetch()
   route.fulfill(response=r,body=r.text()+fixtureJS)
- p.route('**/draft.js*',extra)
+ p.route('**/sets.js*',extra)
  go();intro()
  assert ev('ids.length===50&&new Set(ids).size===50&&regions.every((r,i)=>r.files.length===10&&r.target===[4,1,1,2,5][i])')
  return ctx

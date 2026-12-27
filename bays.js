@@ -5,7 +5,7 @@ const f={check:'18:00',start:'18:04',shot:'18:05',claim:'18:06',front:'正中',r
 const [left,centre,right]=f.players;
 cases.pitch={
  facts:f,title:'正中紅心',location:'石灣街坊會',room:'活動室',
- visual:{draft:true,zone:'north',region:'新界',district:'青衣',geo:[114.104,22.355],stars:2,duration:'8–10',
+ visual:{zone:'north',region:'新界',district:'青衣',geo:[114.104,22.355],stars:2,duration:'8–10',
   props:{veil:'前幕感應器',target:'後靶顯示屏',rail:'校機圖板',seats:'裁判平板'},
   castNotes:['唐欣，二十多歲女義工，橙色短袖衫、黑長馬尾','文叔，四十多歲爸爸，灰白橫間衫、方框眼鏡','何教練，五十多歲女教練，藍運動外套、銀灰短髮'],
   backdrops:['青衣街坊會室內遊戲攤位，日落海旁窗景，面向細網紗幕與後方九宮格靶，前景預留兩個裝置位置。無人、無字、無光點。','活動室裁判枱俯視，暖色木紋、邊緣有兩張空白戲票，中央預留圖板及平板。無字無人物。'],
@@ -15,7 +15,7 @@ cases.pitch={
  intro:'三支光槍各有一個掣。最後一鋪，得一支發到光，穿過前幕射中後靶就有獎。文叔第一個舉手，何教練都話有份。散場前，裁判請你判返個獎。',
  question:'邊個射中後靶，應該攞走兩張戲飛？',
  people:[
-  {name:left,role:'攤位義工',lines:['我嫌個準星太埋邊，臨撳掣扭咗一扭支槍。唔知中唔中呢？'],miss:'扭過支槍，又唔一定有光出。'},
+  {name:left,role:'攤位義工',lines:['準星太埋邊，臨撳掣扭咗一扭支槍。唔知中唔中呢？'],miss:'扭過支槍，又唔一定有光出。'},
   {name:centre,role:'街坊爸爸',lines:['前後兩點光冇左右錯開過。我坐正中間，直射就中啦。'],miss:'我講緊兩點光有冇左右錯開喎。'},
   {name:right,role:'球隊教練',lines:['後面右手邊著燈，我坐右邊，仲唔係我中？'],miss:'我淨係顧住望個靶，前面嗰層睇唔切。'}
  ],
@@ -55,7 +55,7 @@ const [a,b,c]=f.crew,[west,east,first,second,last]=f.times;
 const inflated=f.west+f.east;
 cases.reef={
  facts:f,title:'一船兩磅',location:'石環淨灘站',room:'義工休息室',
- visual:{draft:true,zone:'isles',region:'離島',district:'長洲',geo:[114.028,22.208],stars:2.5,duration:'11–14',
+ visual:{zone:'isles',region:'離島',district:'長洲',geo:[114.028,22.208],stars:2.5,duration:'11–14',
   props:{weights:'兩張磅單',voyage:'防水航簿',claim:'黃聯封袋',copies:'兩張副本',handover:'交接平板'},
   castNotes:['鄺姨，六十歲長洲居民，短曲髮，米色漁夫帽、深紫恤衫','浩仔，三十歲男義工，平頭、青綠色防曬袖套、白背心','孟叔，五十歲艇家，深膚色，短鬍鬚、朱紅色風褸'],
   backdrops:['長洲細灣木艇棚，遠景一艘小艇泊岸，灰藍海面，前景乾爽工作檯預留兩物。無人物、無字、無磅數。','海邊臨時登記處，墨綠膠布枱面，帆布帳篷，三份物件留白。無人物、無填寫數字、無商標。'],
@@ -70,7 +70,7 @@ cases.reef={
   {name:c,role:'接載艇家',lines:['一張西堤，一張東灘，兩張磅單加埋咪啱數囉。'],miss:'兩次過磅，中間隻艇做過啲咩？'}
  ],
  places:[
-  {name:'艇棚',scene:'收艇嗰陣，孟叔用航簿壓住兩張磅單。',items:['weights','voyage']},
+  {name:'艇棚',scene:'收艇嗰陣，孟叔將航簿放喺兩張磅單隔籬。',items:['weights','voyage']},
   {name:'登記處',scene:'申報表三聯已經收返齊，交接全程有錄影。',items:['claim','copies','handover']}
  ],
  items:{

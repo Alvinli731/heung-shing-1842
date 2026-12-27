@@ -34,6 +34,20 @@ with a.sync_playwright() as pw:
       wrap('證物簿','')+
       Object.keys(game.items).map(x=>'<div>'+game.items[x].title+exhibit(id,x)+'</div>').join('');
     const srcs=Array.from(new Set([...document.querySelectorAll('main .picture,main .face')].map(e=>getComputedStyle(e).backgroundImage).filter(s=>s.startsWith("url(")).map(s=>s.slice(5,-2))));
+    if(game.visual?.props){
+      const w=world[k];
+      const poster=document.createElement('div');
+      poster.innerHTML=cover(k);
+      const im=poster.querySelector('img');
+      if(!im?.src.endsWith('/art/'+k+'-poster.webp'))throw Error(k+' poster');
+      srcs.push(im.src);
+      if(!srcs.some(u=>u.endsWith('/'+k+'-rooms.webp'))||!srcs.some(u=>u.endsWith('/'+w.cast[0]+'.webp')))throw Error(k+' missing room or face');
+      if(main.querySelectorAll('.fac-art svg').length!==spots.length)throw Error(k+' missing diagram');
+      for(const label of main.querySelectorAll('.fac-art svg text')){
+        const box=label.getBBox();
+        if(box.x<0||box.x+box.width>280||box.y<0||box.y+box.height>138)throw Error(k+' cropped label '+label.textContent);
+      }
+    }
     await Promise.all(srcs.map(src=>{const img=new Image;img.src=src;return img.decode()}));
     await document.fonts.ready;
     const bad=Array.from(document.querySelectorAll('main .thumb .picture')).filter(x=>{let a=x.getBoundingClientRect(),b=x.parentElement.getBoundingClientRect();return a.top>b.top+1||a.bottom+1<b.bottom||a.left>b.left+1||a.right+1<b.right});

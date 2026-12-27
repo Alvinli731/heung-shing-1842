@@ -8,7 +8,7 @@ const [first,middle,last]=f.pass.map(i=>f.seats[i]);
 cases.press={
  facts:f,
  title:'一疊贈券',location:'木棉印社',room:'摺紙間',
- visual:{draft:true,zone:'kowloon',region:'九龍',district:'深水埗',geo:[114.161,22.33],stars:2,duration:'8–10',
+ visual:{zone:'kowloon',region:'九龍',district:'深水埗',geo:[114.161,22.33],stars:2,duration:'8–10',
   pair:['兩隻色撞埋嘅位置，最值得睇。','油墨乾透先再印。呢度仲留低張試色卡。'],
   props:{ink:'試色卡',ticket:'戲飛',route:'監察屏',seats:'合照'},
   castNotes:['五十歲女印務主管，銀框眼鏡、紫色頭巾、墨綠工作服','廿幾歲男插畫師，黑曲髮、黃白間條上衣','六十歲男義工，短灰髮、啡色背心、笑紋深'],
@@ -18,7 +18,7 @@ cases.press={
  intro:`深水埗街坊籌款，最後 ${f.runs} 張手印戲飛本來要賣。每人每張只蓋一下，藍浪、黑框都啱，淨係紅色「正價」變咗「${f.stamp}」。三個經手人返晒摺紙間。`,
  question:'邊個親手蓋咗紅色「贈券」章？',
  people:[
-  {name:foreman,role:'印務主管',lines:['你睇，個紅圈遮住咗道藍浪。個紅章梗係最後先蓋啦。'],miss:'你攞張飛同試過嗰啲油墨對過未？'},
+  {name:foreman,role:'印務主管',lines:['個紅圈遮住咗道藍浪。個紅章梗係最後先蓋啦。'],miss:'你攞張飛同試過嗰啲油墨對過未？'},
   {name:artist,role:'插畫師',lines:['三個位都有成套印仔，兩款紅章都有。我都驚拎錯。'],miss:'印仔冇刻名，三套都一樣㗎。'},
   {name:helper,role:'戲棚義工',lines:['我問過可唔可以送飛畀班搭棚師傅，戲班話唔得。'],miss:'問過啫。邊個印，要睇返點傳啲飛。'}
  ],
@@ -62,7 +62,7 @@ const start=f.unit+f.tare,finish=f.received+f.tare,lost=start-finish;
 cases.market={
  facts:f,
  title:'連罐一斤',location:'榮滿海味行',room:'閣樓辦公室',
- visual:{draft:true,zone:'island',region:'港島',district:'上環',geo:[114.147,22.287],stars:2.5,duration:'10–13',
+ visual:{zone:'island',region:'港島',district:'上環',geo:[114.147,22.287],stars:2.5,duration:'10–13',
   pair:['剪開條絲帶，唔代表剪嗰個攞過裏面啲嘢。','我對過兩個磅，兩個都準。要睇埋有冇扣罐重。'],
   props:{sale:'磅紙',legend:'磅機牌',take:'直播平板',gross:'覆磅機',cut:'收貨手機'},
   castNotes:['六十歲女店主，栗色短鬈髮、白色袖套、格仔圍裙','三十歲男包裝員，窄面、黑框眼鏡、深藍圍裙','四十歲男送貨員，方下巴、灰綠短外套、紅色斜孭袋帶'],
@@ -73,7 +73,7 @@ cases.market={
  question:`邊個喺出門前攞走咗 ${lost} 兩瑤柱？`,
  people:[
   {name:owner,role:'海味行東主',lines:['磅紙嗰一斤係連罐㗎。去到個客度都係咁重，邊有少？'],miss:'睇吓個磅印咗乜記號出嚟先。'},
-  {name:packer,role:'包裝員',lines:['今日我負責包禮袋。尋日打瀉咗客人寄存嘅瑤柱，已經畀人鬧過一餐。'],miss:'講返今日呢罐啦，邊個時候開始輕咗？'},
+  {name:packer,role:'包裝員',lines:['我包禮袋㗎。尋日打瀉咗客人寄存嘅瑤柱，已經畀人鬧過一餐。'],miss:'講返今日呢罐啦，邊個時候開始輕咗？'},
   {name:courier,role:'送貨員',lines:['條絲帶係我剪㗎。個客對手攞住部手機，叫我幫手。'],miss:'由我落車到開罐，個客拍足全程。'}
  ],
  places:[

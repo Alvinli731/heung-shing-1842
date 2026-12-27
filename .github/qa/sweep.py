@@ -42,7 +42,7 @@ def verify(p,width,height,out,url):
         places=p.evaluate("game.places.map(p=>p.items)")
         for i,keys in enumerate(places):
             tap("place "+str(i))
-            check(k+'-'+str(i),k in ('ferry','court','photo'))
+            check(k+'-'+str(i),width==390 or k in ('ferry','court','photo'))
             for key in keys:
                 button=p.locator(f'[data-do="inspect {key}"]')
                 button.scroll_into_view_if_needed()

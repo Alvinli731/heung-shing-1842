@@ -172,11 +172,7 @@ def journey(p, url, clean, out, desktop):
         assert p.evaluate("s.tab==='start' && game.people.length===3 && prefs.role===" + repr(role))
         faces=p.locator('.witnesses .face').evaluate_all('''els=>els.map(e=>[
             e.style.backgroundImage,e.style.backgroundPosition, e.getAttribute('style').includes("NaN")])''')
-        if p.evaluate('!!world[id].draft'):
-            assert len(set(p.locator('.witnesses .initial').all_inner_texts()))==3,k
-            assert p.locator('main .draft-note').count()==1
-        else:
-            assert len(faces)==3 and len(set(t[1] for t in faces))==3 and not any(t[2] for t in faces),(k,faces)
+        assert len(faces)==3 and len(set(t[1] for t in faces))==3 and not any(t[2] for t in faces),(k,faces)
         if k in ('tape','quick'): assert all('more.webp' in t[0] and t[1].endswith(' 0%') for t in faces),faces
         if k=="tape" and not clean:
             p.wait_for_function("voice.currentTime>0 && !theme.paused && theme.currentTime>0")

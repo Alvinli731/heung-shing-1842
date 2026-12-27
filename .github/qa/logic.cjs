@@ -41,11 +41,12 @@ for(const [key,c] of Object.entries(cases)){
  const keys=Array.from(new Set(spots.map(k=>Object.hasOwn(slips,k)?'notes':k)));
  assert.equal(keys.length,items.length,key+' item count');
  assert.equal(c.people.length,3);
- if(w.draft){
+ if(w.props){
   assert(!w.skill&&!w.tutorial&&w.zone!=='rookie');
   assert.equal(w.backdrops.length,2);
   assert.equal(w.castNotes.length,3);
-  assert.equal(new Set(c.people.map(p=>p.name.slice(-1))).size,3,key+' distinct temporary portraits');
+  assert.equal(w.cast[2],4);
+  assert.equal(w.poster,key+'-poster');
   assert.equal(c.challenges.length,({2:1,2.5:2,3:3})[w.stars],key+' depth');
   assert.equal(items.length,({2:4,2.5:5,3:6})[w.stars]);
   assert(items.every(k=>w.props[k]&&w.props[k].length<=5),key+' prop names');

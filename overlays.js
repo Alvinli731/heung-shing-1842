@@ -3,6 +3,7 @@
 // and storyboard views. Printed numbers and names come from the case script.
 function sceneOverlay(id, placeIndex) {
   const c=cases[id], f=c?.facts;
+  if(c?.visual?.props)return insertArt(id,placeIndex);
   if (!f) return '';
   const ink='#552b20', paper='#f6d099';
   const txt=(x,y,value,size=9,colour=ink,anchor='middle')=>

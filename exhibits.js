@@ -203,6 +203,7 @@ const exhibit = (() => {
 
  function closeup(id,k,a,c) {
   const f=c.facts||{},name=i=>c.people[i].name;
+  if(c.visual?.props)return fieldPlate(id,k,c);
   if(a.picture?.boats)return coast(a.picture);
   if(!c.facts)return '';
   switch(id+'/'+k){
