@@ -303,6 +303,7 @@ document.addEventListener('click',e=>{
       choice.focus({preventScroll:true});
       $('.area-browser').scrollIntoView({block:'start'});break;
     }
+    case 'paper':stepPaper(b,Number(k));break;
     case 'zoom':{
       const large=b.closest('.item').classList.toggle('large');
       b.setAttribute('aria-pressed',large);

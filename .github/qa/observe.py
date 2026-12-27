@@ -26,7 +26,7 @@ with sync_playwright() as pw:
  p.add_style_tag(content="""body main{width:1080px;max-width:none;display:block;padding:4px}header{display:none}body main>section{display:grid;gap:5px;margin-bottom:5px}
  main .sceneart{margin:0}main .fac{margin:0}main h4{margin:0;font:15px/1.5 sans-serif;color:#f7cb82}
  main .strip{padding:0;margin:0} main .strip>section,main .strip .actions{display:none}
- main .panel-art{grid-template-columns:1fr;padding:30px 5px 3px}main .panel-art .crop{width:150px}
+ main .reconstruction .panel-art{grid-template-columns:1fr;padding:30px 5px 3px}main .reconstruction .panel-art .crop{width:150px}
  main .strip .reconstruction{margin:0;min-height:0} 
  main .reconstruction>small{top:0;left:0;bottom:auto;font:13px/1.25 sans-serif}""")
  data=p.evaluate('''()=>Object.fromEntries(ids.map(k=>[k,{...cases[k],frames:world[k].frames,stars:world[k].stars}]))''')

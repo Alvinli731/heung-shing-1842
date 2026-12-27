@@ -7,7 +7,7 @@ function evidenceFace(id,i,x,y,w){
 }
 // Case-specific evidence diagrams. Coordinates are in the player's viewing direction.
 let lensIndex=0;
-function fieldPlate(id,k,c){
+function fieldPlate(id,k,c,frame){
  const height=({'cinema/film':216,'tea/phone':216,'estate/cam':163,'tram/glass':138})[id+'/'+k]||138;
  const f=c.facts, ink='#152e39',gold='#ffc767',blue='#449bd2',red='#b33437',cream='#fff0ca',mint='#96e3d1';
  const rect=(x,y,w,h,col,r=4)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${col}" rx="${r}"/>`;
@@ -27,7 +27,7 @@ function fieldPlate(id,k,c){
  const arrow=(x,y)=>line(`M${x-8} ${y}h16l-6 -6m6 6-6 6`,gold,2.5);
  const scaleAt=(x,y,z,g)=>`<g transform="translate(${x} ${y}) scale(${z})">${g}</g>`;
  // Both cameras face the same wall. Only the photo resolves identities.
- const pressBench=photo=>{
+ const pressBench=(photo,frame)=>{
   const brass='#edbc74',wood='#80503b',pane='#89c7cd';
   const hand=(x,sign)=>`<g transform="translate(${x} 67) scale(${sign} 1)">
     <path d="M-6 -10h12l1 16h-14Z" fill="#487179"/>
@@ -39,6 +39,34 @@ function fieldPlate(id,k,c){
    rect(127,8,26,40,'#b6a788',0)+rect(144,8,9,40,'#837a6a',0)+rect(122,6,36,6,'#e7d4ad',0)+rect(122,43,36,6,'#d6bf96',0)+
    rect(201,9,58,36,pane,1)+line('M201 26h58M220 9v36M240 9v36',ink,3)+line('M198 46h64',brass,4);
   const bench=rect(5,60,270,55,wood)+line('M95 61v53M185 61v53','#ca9362',2);
+ // Same fixed camera as the staff photograph. The gold outline and counters
+ // are tracking annotations. No colour or identity is encoded in this shot.
+ const passFrame=n=>{
+  const x=[255,230,230,230,185,140,140,140,95,50,50,50,21][n];
+  const contact=[2,6,10], down=contact.includes(n);
+  const active=contact.findIndex(v=>v===n);
+  const arm=(from,to,y,side)=>{
+   const d=to-from;
+   return line(`M${from} 60l${d*.76} ${(y-60)*.76}`,'#638393',11)+
+    line(`M${from+d*.76} ${60+(y-60)*.76}L${to} ${y}`,'#ffc091',9)+
+    rect(to-5,y-4,10,12,'#ffd1a7',4)+line(`M${to} ${y}l${side*6} 3`,'#f3b27d',4);
+  };
+  const marker=(a,y)=>rect(a-10,y,20,5,'#502b1c',1)+rect(a-7,y-4,14,5,'#da8e57',1)+dot(a,y-6,5,'#a75e35');
+  const ticket=rect(x-16,80,32,23,gold,1)+rect(x-14,82,28,19,'#fff7dd',1)+
+   each(contact, (v,i)=>n>v?rect(x-11+i*8,94,6,4,'#738089',1):'');
+  return anchors+bench+rect(6,78,34,29,'#b37841')+rect(9,81,28,22,ink)+
+   rect(249,77,25,28,'#ccb48d',1)+rect(247,76,25,26,cream,1)+
+   ticket+three((a,i)=>{
+    const j=2-i, at=contact[j], pressing=j===active;
+    const right=n===at-2, left=n===at+2;
+    const stage=rect(a-27,39,54,20,ink)+t(a,54,f.seats[heads[i]],gold,14);
+    const tool=pressing?marker(a,89):marker(a-21,77);
+    const grip=pressing?arm(a-18,a-1,81,1):arm(a-18,left?x+17:a-32,left?88:72,1);
+    const rest=arm(a+18,right?x-17:(pressing?a+19:a+30),right?88:(pressing?92:72),-1);
+    return stage+tool+grip+rest+t(a,132,n>=at?'● 1':'○ 0',n>=at?gold:mint,14);
+   })+(down?line(`M${x-9} 104l-4 5m13-5v6m9-6 4 5`,gold,2):'');
+ };
+  if(frame!==undefined)return passFrame(frame);
   return anchors+bench+three((x,i)=>{
    const pos=rect(x-28,39,56,20,ink)+t(x,54,f.seats[heads[i]],gold,14);
    if(photo){
@@ -78,6 +106,7 @@ function fieldPlate(id,k,c){
  }
  case 'press/paper':return '<g transform="scale(1.55 1)">'+rect(0,0,181,138,cream)+impression()+'</g>';
  case 'press/ticket':return ticket();
+ case 'press/track':return pressBench(false,frame);
  case 'press/route':return pressBench(false);
  case 'press/seats':return pressBench(true);
  case 'market/sale':return rect(29,8,222,120,cream)+t(140,42,f.times[0]+'　瑤柱',ink)+line('M46 55H234',ink,1)+t(140,99,f.netMark+'  1 斤',red,31);

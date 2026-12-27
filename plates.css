@@ -19,3 +19,9 @@
 .recheck summary{cursor:pointer;padding:11px 0;color:var(--gold)}
 .recheck .item{padding-top:0}
 .reconstruction .panel-art>.fac{margin:6px 0;font-size:15px}.reconstruction .panel-art>.fac .fac-art>small{position:static;background:transparent;padding:0;border:none;letter-spacing:normal}
+.paper-run{background:#152e39;color:#ffefcd;border:1px solid #798987;padding:10px 5px;margin:10px auto;border-radius:5px;max-width:510px;text-align:center}
+.paper-run p{font-size:14px;margin:5px 6px;text-align:left;line-height:1.6}
+.paper-shot svg{width:100%;height:auto;display:block}
+.paper-nav{display:grid;grid-template-columns:auto 1fr auto;align-items:center;margin:7px 0 0}
+.paper-nav output{font-size:14px;line-height:1.5;text-wrap:balance}
+.paper-run .paper-nav button{color:#ffe3af;border-color:#eec88a96;background:#19232c;padding:6px 8px;min-width:46px;min-height:44px}

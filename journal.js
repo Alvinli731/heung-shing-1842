@@ -32,7 +32,7 @@ function zoomControl(){
 function detail(k,expand=false){
  const a=game.items[k];
  const diagram=exhibit(id,k);
- const controls=id==='tea'&&k==='cam'?btn('compare','只翻轉鏡中倒影','compare','aria-pressed="false"'):
+ const controls=id==='press'&&k==='route'?pressPlayer():id==='tea'&&k==='cam'?btn('compare','只翻轉鏡中倒影','compare','aria-pressed="false"'):
   id==='light'&&k==='spot'?btn('sample',icon('volume')+'重播綵排鼓聲','compare'):'';
 
  return `<div class="item">${zoomControl()}${diagram}${controls}${a.extra?`<details ${expand?'open':''}><summary>仔細查閱</summary><p>${a.extra}</p>${id==='school'&&k==='splice'?'<small>群組附件 · 裁剪範圍示意</small><div class="fac-art"><div class="art-window">'+fieldPlate(id,'excerpt',game)+'</div></div>':''}</details>`:''}</div>`;
@@ -114,4 +114,25 @@ function notes(mode='items'){
  show('偵探記事簿',`<div class="notetabs">${join([['items','證物簿'],['people','人物關係'],['log','推理筆記']],([x,t])=>btn('journal '+x,t,(board?'people':mode)===x?'current':''))}</div><div class="notes">${body}</div>`,'journal');
  const ta=$('textarea',modal);
  if(ta){ta.value=s.memo;ta.oninput=()=>{s.memo=ta.value;save()}}
+}
+
+// Manual stepping keeps each hand-off available even with reduced motion.
+const pressActions=['抽白紙','移到窗邊','按印','提起','窗邊交畀柱邊','接紙','按印','提起','柱邊交畀門邊','接紙','按印','提起','入盒'];
+function pressPlayer(){
+ return `<section class="paper-run" data-frame="0">
+  <strong>跟住一張飛 · 逐格示意</strong>
+  <p>金邊追蹤同一張紙，下面記低每個位落印幾多次。灰格代表印痕，睇唔清印文。</p>
+  <div class="paper-shot">${fieldPlate('press','track',cases.press,0)}</div>
+  <div class="paper-nav">${btn('paper -1','上格','sub','disabled')}<output>1 / 13　抽白紙</output>${btn('paper 1','下格','sub')}</div>
+ </section>`;
+}
+function stepPaper(b,delta){
+ const player=b.closest('.paper-run');
+ const i=Number(player.dataset.frame)+delta;
+ if(!pressActions[i])return;
+ player.dataset.frame=i;
+ player.querySelector('.paper-shot').innerHTML=fieldPlate('press','track',cases.press,i);
+ player.querySelector('output').textContent=(i+1)+' / '+pressActions.length+'　'+pressActions[i];
+ const [prev,next]=player.querySelectorAll('button');
+ prev.disabled=i===0;next.disabled=i===pressActions.length-1;
 }
