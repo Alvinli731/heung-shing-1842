@@ -24,15 +24,15 @@ cases.press={
  ],
  places:[
   {name:'檢色枱',scene:'師傅留低塊卡教人睇油墨。拎張飛，睇埋兩個交叉位。',items:['ink','ticket']},
-  {name:'值班角',scene:'開工前影咗合照，開工後就由天花嗰部機影。',items:['route','seats']}
+  {name:'值班角',scene:'兩個鏡頭都向住印枱後幅牆。認住道門、條柱同隻窗。',items:['route','seats']}
  ],
  items:{
-  ink:{title:'試色卡',style:'memo',kind:'同批油墨 · 疊印測試',body:'先印黃，乾透再印綠。交叉位得綠色。\n各色油墨都一樣，後印嗰層會完全遮住底色。'},
+  ink:{title:'試色卡',style:'memo',kind:'同批油墨 · 疊印示意',body:'先印黃，乾透再印綠。交叉位得綠色。\n各色油墨都一樣，後印嗰層會完全遮住底色。'},
   ticket:{title:'戲飛放大圖',style:'photo',kind:`${f.runs} 張相同 · 兩處交點`,body:`左邊　「${f.stamp}」紅圈遮住藍浪。
 右下　黑框遮住同一個紅圈。`},
-  route:{title:'印枱俯拍',style:'log',kind:`${f.start} 起 · 全程無剪接`,body:`白紙由${first}傳到${middle}，再到${last}。
+  route:{title:'印枱俯拍',style:'log',kind:`${f.start} 起 · 向後牆 · 全程無剪接`,body:`白紙由${first}傳到${middle}，再到${last}。
 逐張每人只印一下，冇換位，之後直接入盒。`,extra:'由上面只見到三對手，睇唔到人樣同印文。每次都等上一層乾透。'},
-  seats:{title:'開工合照',style:'photo',kind:'第一張白紙落枱前 · 拍完冇換位',body:[0,2,1].map(i=>f.seats[i]+'　'+f.roles[i]).join('\n')}
+  seats:{title:'開工合照',style:'photo',kind:'向後牆 · 第一張白紙落枱前 · 冇換位',body:[0,2,1].map(i=>f.seats[i]+'　'+f.roles[i]).join('\n')}
  },
  challenges:[{id:'layer',line:'0:0',pair:['ticket'],verify:['ticket'],
   guide:'紅章如果最後先蓋，兩個交叉位應該見到咩？',gap:'知道點樣疊印，仲要睇到呢批飛上面，邊道墨遮住邊道。',

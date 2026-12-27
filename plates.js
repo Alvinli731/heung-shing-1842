@@ -1,5 +1,6 @@
 'use strict';
 // Case-specific evidence diagrams. Coordinates are in the player's viewing direction.
+let lensIndex=0;
 function fieldPlate(id,k,c){
  const f=c.facts, ink='#152e39',gold='#ffc767',blue='#449bd2',red='#b33437',cream='#fff0ca',mint='#96e3d1';
  const rect=(x,y,w,h,col,r=4)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${col}" rx="${r}"/>`;
@@ -22,12 +23,60 @@ function fieldPlate(id,k,c){
    `<image href="art/${sheet}.webp" x="${x-31-col*62}" y="${34-row*62}" width="186" height="248" preserveAspectRatio="none" style="clip-path:inset(${row*62}px ${(2-col)*62}px ${(3-row)*62}px ${col*62}px)"/>`+
    t(x,26,labels[i],gold)+t(x,120,name(col));
  });
+ // Both cameras face the same wall. Only the photo resolves identities.
+ const pressBench=photo=>{
+  const brass='#edbc74',wood='#80503b',pane='#89c7cd';
+  const hand=(x,sign)=>`<g transform="translate(${x} 67) scale(${sign} 1)">
+    <path d="M-6 -10h12l1 16h-14Z" fill="#487179"/>
+    <path d="M-6 5h12l1 6 5 4q1 3-2 3l-4-2v8q-2 3-4 0-1 4-4 0-3 2-4-2l-1-9Z" fill="#f9cd97" stroke="#5c3528" stroke-width="1.2"/>
+    <path d="M2 24v-6M-2 24v-6" stroke="#ab6a50"/></g>`;
+  const heads=[0,2,1];
+  const anchors=rect(4,4,272,48,'#284857')+
+   rect(26,6,46,43,wood,1)+rect(31,10,36,39,'#bd8152',1)+rect(35,13,28,17,'#603c2b',1)+dot(60,38,3,brass)+
+   rect(127,8,26,40,'#b6a788',0)+rect(144,8,9,40,'#837a6a',0)+rect(122,6,36,6,'#e7d4ad',0)+rect(122,43,36,6,'#d6bf96',0)+
+   rect(201,9,58,36,pane,1)+line('M201 26h58M220 9v36M240 9v36',ink,3)+line('M198 46h64',brass,4);
+  const bench=rect(5,60,270,55,wood)+line('M95 61v53M185 61v53','#ca9362',2);
+  return anchors+bench+three((x,i)=>{
+   const pos=rect(x-28,39,56,20,ink)+t(x,54,f.seats[heads[i]],gold,14);
+   if(photo){
+    const [sheet,row]=c.visual.cast,col=heads[i],w=48;
+    return pos+rect(x-27,60,54,54,brass)+
+     `<image href="art/${sheet}.webp" x="${x-24-col*w}" y="${63-row*w}" width="144" height="192" preserveAspectRatio="none" style="clip-path:inset(${row*w}px ${(2-col)*w}px ${(3-row)*w}px ${col*w}px)"/>`+
+     t(x,131,name(col),cream,15);
+   }
+   const paper=rect(x-14,78,28,23,'#573728',1)+rect(x-14,75,28,23,'#ffefd1',1);
+   const stamp=rect(x-9,81,18,9,'#512818',2)+rect(x-6,79,12,8,'#dc914c',2)+dot(x,81,4,'#60331c');
+   return pos+paper+stamp+hand(x-19,1)+hand(x+19,-1)+
+    t(x,111,'印位 '+(f.pass.indexOf(heads[i])+1),cream,14);
+  })+
+  (photo?'':rect(6,118,34,17,'#b57743',1)+rect(10,117,26,8,cream,1)+line('M6 121h34',brass,4)+
+   each([72,162,252],x=>line(`M${x} 125h-26m8-6-8 6 8 6`,gold,3))+
+   t(108,131,'傳紙',cream,14)+t(198,131,'傳紙',cream,14)+
+   each([4,2,0],d=>rect(253+d,117+d,18,13,'#fff5df',1)));
+ };
+ // The two loupes use the same paths as the printed ticket. No answer text.
+ const impression=()=>line('M14 66Q30 47 51 67T87 67','#1678bf',9)+
+   `<circle cx="92" cy="67" r="41" fill="none" stroke="#bb2433" stroke-width="9"/>`+
+   t(96,57,f.stamp,'#ac2531',15)+line('M101 93H163V122H85','#121a23',9);
+ const ticket=()=>{
+  const base=rect(4,5,174,128,cream)+impression();
+  const lens="print-lens-"+(++lensIndex);
+  const loupe=(x,y,cy,label)=>`<g transform="translate(211 ${cy})"><g clip-path="url(#${lens})">
+    <rect x="-30" y="-30" width="60" height="60" fill="${cream}"/>
+    <g transform="scale(2.2) translate(${-x} ${-y})">${impression()}</g></g>
+    <circle r="29" fill="none" stroke="${gold}" stroke-width="2"/></g>`+t(260,cy+5,label,gold,14);
+  return `<defs><clipPath id="${lens}"><circle r="29"/></clipPath></defs>`+base+loupe(51,67,35,'左')+loupe(124,93,103,'右下');
+ };
  const diagram=()=>{
  switch(id+'/'+k){
- case 'press/ink':return line('M24 78H256',gold,16)+line('M148 29V111','#4cbd8f',18)+t(52,51,'先印')+t(206,48,'後印');
- case 'press/ticket':return rect(7,7,266,124,cream)+line('M20 70Q46 44 86 70T145 70',blue,10)+`<circle cx="136" cy="64" r="49" fill="none" stroke="${red}" stroke-width="9"/>`+rect(107,45,58,38,cream)+t(136,72,f.stamp,red,22)+line('M121 125H224V93H145',ink,8);
- case 'press/route':return panel('窗邊 → 柱邊 → 門邊','白紙　 →　 入盒');
- case 'press/seats':return lineup(['門邊','柱邊','窗邊'],[0,2,1]);
+ case 'press/ink':{
+  const swatch=(x,both)=>rect(x-37,7,74,86,cream)+line(`M${x-22} 25l44 49`,'#edb41e',17)+(both?line(`M${x-22} 74l44-49`,'#14744d',17):'');
+  return swatch(60,false)+swatch(220,true)+line('M109 50h62m-11-10 11 10-11 10',gold,4)+t(140,79,'乾透',gold,14)+t(60,120,'先印黃')+t(220,120,'再印綠');
+ }
+ case 'press/paper':return '<g transform="scale(1.55 1)">'+rect(0,0,181,138,cream)+impression()+'</g>';
+ case 'press/ticket':return ticket();
+ case 'press/route':return pressBench(false);
+ case 'press/seats':return pressBench(true);
  case 'market/sale':return rect(29,8,222,120,cream)+t(140,42,f.times[0]+'　瑤柱',ink)+line('M46 55H234',ink,1)+t(140,99,f.netMark+'  1 斤',red,31);
  case 'market/legend':return t(140,36,f.netMark+' 扣罐重　'+f.grossMark+' 未扣',gold,19)+t(140,78,'1 斤 = '+f.unit+' 兩',cream,23)+t(140,116,'罐連蓋共 '+f.tare+' 兩',mint,19);
  case 'market/take':return tin+rect(12,76,256,49,'#694c3d')+t(182,32,f.times[0]+' – '+f.times[1],mint,16)+t(182,60,name(1)+'　包裝枱')+t(140,107,'櫃沿遮擋',gold);
