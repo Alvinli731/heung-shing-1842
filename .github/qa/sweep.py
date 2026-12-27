@@ -12,7 +12,7 @@ def verify(p,width,height,out,url):
     p.on("response",lambda r:errors.append(f"{r.status} {r.url}") if r.status>=400 else None)
     p.set_default_timeout(7000)
     p.goto(url)
-    assert p.evaluate("completed()===15 && ids.every(unlocked)")
+    assert p.evaluate("completed()===23 && ids.every(unlocked)")
     def tap(key):
         scope='dialog[open] ' if key.startswith(('open ','close','restart','zoom','mute')) else ''
         p.locator(f'{scope}[data-do="{key}"]:visible').first.tap()
@@ -61,7 +61,7 @@ def verify(p,width,height,out,url):
         assert p.evaluate("s.found.length===Object.keys(game.items).length")
         tap("home")
         p.wait_for_function("!game && !location.hash")
-        assert p.evaluate("completed()===15 && ids.every(unlocked)")
+        assert p.evaluate("completed()===23 && ids.every(unlocked)")
     payload=dict(width=width,height=height,records=records,issues=issues)
     (out/f"{width}.json").write_text(json.dumps(payload,indent=2))
     print(width,height,len(records),'targets',"min actual clipped width/height",min(r[4] for r in records),min(r[5] for r in records),len(issues),"overflow issues",flush=True)
@@ -70,9 +70,9 @@ def verify(p,width,height,out,url):
 if __name__=="__main__":
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("storage_state")
-    parser.add_argument("--url",default="http://127.0.0.1:3000/15/")
+    parser.add_argument("--url",default="http://127.0.0.1:3123/")
     parser.add_argument("--out",type=Path,default=Path("layout"))
-    parser.add_argument("--sizes",nargs='+',default=['320x568','768x1024','844x390'])
+    parser.add_argument("--sizes",nargs='+',default=['320x568','390x844','430x932','768x1024','844x390'])
     opts=parser.parse_args()
     opts.out.mkdir(parents=True,exist_ok=True)
     count=0

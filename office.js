@@ -73,21 +73,29 @@ let selected;
 function portrait(r){return `<span aria-hidden="true" class="portrait ${r}"></span>`}
 function face(i){
  const w=world[id];
+ if(w.draft){
+  const ink=['#315768','#865845','#465978'][i];
+  return `<span class="face initial" aria-hidden="true" style="--chip:${ink}">${game.people[i].name.slice(-1)}</span>`;
+ }
  const [file,row,count]=w.cast||(w.sheet!==undefined?['more',w.sheet,4]:['faces',w.old,3]);
  return `<span class="face" aria-hidden="true" style="background-image:url(art/${file}.webp);background-size:300% ${count*100}%;background-position:${i*50}% ${row*100/(count-1)}%"></span>`;
 }
 function scenePicture(k,i,style=''){
+ if(world[k].draft)return studyScene(k,i,style);
  return `<span class="picture" aria-hidden="true" style="background-image:url(${assets.scene(k,i)});background-position:center ${(world[k].sceneSlot??i)%2*100}%;${style}">${sceneOverlay(k,i)}</span>`;
 }
 function cover(k){
  const w=world[k],n=w.sheet;
+ if(w.draft)return '<span class="cover study-cover" aria-label="暫用封面"><b>試作<br>草圖</b></span>';
  const image=w.art?scenePicture(k,0):n===undefined?`<img loading="lazy" src="art/${w.poster||k}.webp" alt="">`:`<span style="background-position:${n%2*100}% ${Math.floor(n/2)*100}%"></span>`;
  return `<span class="cover" aria-hidden="true">${image}</span>`;
 }
 const duration=k=>world[k].duration||minutes[world[k].stars];
+const starValues=[1,2,2.5,3,4,5];
+const starName=n=>n===2.5?'2.5 星':ranks[n];
 function difficulty(k){
  const n=world[k].stars;
- return `<div class="rating"><span aria-label="${n} 星">${'★'.repeat(n)}<i>${'★'.repeat(5-n)}</i></span>${ranks[n]} <em></em>${icon('clock')}${duration(k)} 分鐘</div>`;
+ return `<div class="rating"><span aria-label="${n} 星">${'★'.repeat(Math.floor(n))}${n%1?'<b class="half-star">★</b>':''}<i>${'★'.repeat(5-Math.ceil(n))}</i></span>${starName(n)} <em></em>${icon('clock')}${duration(k)} 分鐘</div>`;
 }
 function status(k){
  const a=read(k);
@@ -98,7 +106,7 @@ function selectCase(k,fromIndex=false){
  if(fromIndex)indexScroll=modal.scrollTop;
  show(r.heading,`<article class="dossier">
  <div class="poster">${cover(k)}<div class="caseNo">FILE　${marker(ids.indexOf(k)+1)}</div><div class="map">${icon('pin')}${w.region} · ${w.district}　${b.location}</div></div>
- <div class="blurb"><h2>${b.title}</h2>${difficulty(k)}<p>${b.hook}</p>
+ <div class="blurb">${w.draft?'<p class="draft-note">內部試玩 · 場景及人物暫用示意圖</p>':''}<h2>${b.title}</h2>${difficulty(k)}<p>${b.hook}</p>
  <div class="record">${open?status(k):goal(r)}</div>
  ${btn('open '+k,open?((a.tab==='end'?'重溫結局':a.started?'繼續調查':'開始調查')+icon('next')):icon('lock')+'待解鎖','primary wide',open?'':'disabled')}</div></article>
  ${fromIndex?btn('back-files',icon('back')+'返回篩選結果','allCases'):''}`,'casefile');
@@ -113,7 +121,7 @@ function fileRow(k,action){
 const filterDefs=[
  ['zone','篇章',regions.map(r=>[r.id,r.heading]),k=>world[k].zone],
  ['district','地區',[...new Set(ids.map(k=>world[k].district))].map(d=>[d,d]),k=>world[k].district],
- ['stars','難度',ranks.slice(1).map((r,i)=>[String(i+1),'★'.repeat(i+1)+' '+r]),k=>String(world[k].stars)],
+ ['stars','難度',starValues.map(n=>[String(n),n===2.5?'2.5 星':'★'.repeat(n)+' '+ranks[n]]),k=>String(world[k].stars)],
  ['time','時間',[['5','5 分鐘內'],['15','6–15 分鐘'],['30','16 分鐘以上']],k=>{
    const n=Number(duration(k).match(/\d+/g).at(-1));return n<=5?'5':n<=15?'15':'30';
  }],

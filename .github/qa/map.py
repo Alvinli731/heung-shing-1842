@@ -38,7 +38,7 @@ def capture(w,h,scale=100,simulate=False):
  assert p.goto(url).ok
  p.evaluate('document.fonts.ready')
  if scale!=100:p.add_style_tag(content='html {font-size:'+str(scale)+'%}')
- assert p.evaluate('completed()===2 && ids.length===15 && progress(regionById.rookie)===1 && progress(regionById.kowloon)===1')
+ assert p.evaluate('completed()===2 && ids.length===23 && progress(regionById.rookie)===1 && progress(regionById.kowloon)===1')
  assert p.locator('.atlas .land').count()==4 and p.locator('.atlas [data-region=rookie]').count()==0
  assert '入門委託' in p.locator('.practice').inner_text() and '新手' not in p.content()
  assert p.evaluate("""()=>['north','kowloon'].every(k=>{

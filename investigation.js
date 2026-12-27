@@ -70,7 +70,7 @@ function help(){
     ['返房質問','揀人，再揀一句原話。用兩件證物一齊質問，留意辯解同插話。可以再問新口供，問錯幾多次都得。'],
     ['還原真相','查齊證物、問清楚關鍵口供，指認犯案人同兩件證物。除咗唱片練習，其他案件仲要重組時間線。']
   ],([title,line],i)=>`<section><b>${marker(i+1)}</b><div><h3>${title}</h3><p>${line}</p></div></section>`)}</div>
-  <p class="muted">${persistent?'每宗案獨立存檔。區內自由揀案，完成指定數量就會開放下一區。重玩同一案只計一次。提示同失敗次數會影響評級，唔會扣體力。':'瀏覽器未開放儲存。進度只會保留到關閉或重新載入網頁。'}</p>
+  <p class="muted">${persistent?'每宗案獨立存檔。區內自由揀案，完成指定數量就會開放下一區。重玩同一案只計一次。問錯唔扣分。首次推理成功係 S，用過提示係 A。失敗後再破案係 B，兼用提示係 C。':'瀏覽器未開放儲存。進度只會保留到關閉或重新載入網頁。'}</p>
   ${game?btn('reset',icon('reset')+'由頭再玩呢一案','sub'):btn('close','知道喇','primary wide')}`);
 }
 function person(i){
@@ -79,7 +79,7 @@ function person(i){
 }
 function opening(){
  const r=partner(),v=id==='tape';
- return `<section class="banner">${cover(id)}<div class="map">${icon('pin')}${game.location} · ${game.room}</div><h1>${game.title}</h1><p>${game.intro}</p></section>
+ return `${world[id].draft?'<p class="draft-note">內部試玩 · 場景及人物暫用示意圖</p>':''}<section class="banner">${cover(id)}<div class="map">${icon('pin')}${game.location} · ${game.room}</div><h1>${game.title}</h1><p>${game.intro}</p></section>
  <div class="partner">${portrait(r)}<div><small>${staff[r][0]}　·　${staff[r][1]}</small><p>${v?voices[r+'Intro']:world[id].pair[r==='m'?0:1]}</p></div>${v?btn('listen intro',icon('volume')+'聽口供','listen'):''}</div>
  <div class="witnesses">${join(game.people,(p,i)=>`<section class="panel"><h3>${person(i)}${v?btn('listen '+tapeCast[i],icon('volume'),'hear',`aria-label="重聽${p.name}口供"`):''}</h3>${join(p.lines,line=>`<p>「${line}」</p>`)}</section>`)}</div>
  ${world[id].skill?'<div class="lesson">入門練習　·　'+world[id].skill+'　｜　先搜證，再返嚟揀一句口供，用兩件證物質問。</div>':v?'<div class="lesson">案件提示　·　先撳三道櫃門，再去收銀枱。返試音室揀一句原話，配兩件證物質問。只有便條受真假規則限制。</div>':''}
@@ -135,6 +135,7 @@ function ask(ref){
     `<p class="muted">揀兩件證物，撳眼睛圖示翻查內容。</p>${picker(pair,'pair')}
     <div class="sticky">${feedback()}${btn('challenge','一齊質問　0 / 2','primary wide','disabled')}</div>`),'cross');
 }
+function successGrade(){return s.failed?(s.hints?'C':'B'):(s.hints?'A':'S')}
 function samePair(a,b){return b.length===2 && a.every(k=>b.includes(k))}
 function answer(){
   const ch=game.challenges.find(c=>c.line===question && [c.pair,...(c.alternatives||[])].some(x=>samePair(x,pair)));
@@ -204,6 +205,7 @@ function report(){
     ${game.choice?'<section class="panel step"><h2>'+game.choice.title+'</h2><div class="choices">'+join(game.choice.options,n=>btn('choice '+n,n+' 號櫃','sub','aria-pressed="'+(s.choice===n)+'"'))+'</div></section>':''}
     <section class="panel step"><h2><b>${game.events.length?'02':'01'}</b>${game.question}</h2>${choosePeople('suspect',s.suspect)}</section>
     <section class="panel step"><h2><b>${game.events.length?'03':'02'}</b>支持指控嘅證物</h2><p>${game.proofPrompt||proofPrompts[id]}再撳已揀嘅證物可以取消。</p>${picker(s.proof,'proof')}</section>
+    <p class="muted grade-preview">今次答啱可得 ${successGrade()} 級。答錯可保留證物再試，重玩保留最佳成績。</p>
     <div class="submit">${feedback()}${btn('submit','提交推理'+icon('next'),'primary')}</div>`;
 }
 function judge(){
@@ -224,7 +226,7 @@ function judge(){
     const missing=game.proof.filter(k=>!s.proof.includes(k));
     return fail('人揀啱咗，但證據未夠。'+join(missing,k=>game.gaps[k]));
   }
-  const grade=s.failed?(s.hints?'C':'B'):(s.hints?'A':'S');
+  const grade=successGrade();
   const last=(s.failed?'重試 '+s.failed+' 次成功':'首次成功')+(s.hints?' · 用過提示':' · 無提示');
   const best=s.record&&'SABC'.includes(s.record.grade)&&'SABC'.indexOf(grade)>'SABC'.indexOf(s.record.grade)?s.record.grade:grade;
   s.record={last,grade:best,score:grade,wins:(s.record?.wins||0)+1,role:prefs.role};

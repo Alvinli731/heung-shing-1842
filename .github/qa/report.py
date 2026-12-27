@@ -6,7 +6,7 @@ def read(file):
     return json.loads(Path(file).read_text())
 def load(path):
     rows=read(path+'/results.json')
-    assert len(rows)==15
+    assert len(rows)==23
     return {r['id']:r for r in rows}
 m,t,d,r=cases=[load(path) for path in ('phone/clean','phone/retry','desktop/clean','desktop/retry')]
 logic=[json.loads(x.split(' ',1)[1]) for x in Path('logic.log').read_text().splitlines()]
@@ -14,28 +14,25 @@ totals=logic.pop()
 assert totals['allItems']==sum(len(x['items']) for x in m.values())
 assert totals['questionCount']==sum(len(x['questions']) for x in m.values())
 for file in ['phone.log','desktop.log']:
-    assert Path(file).read_text().count('PASS 15 cases')==2
-for width in (320,768,844):
+    assert Path(file).read_text().count('PASS 23 cases')==2
+for width in (320,390,430):
     layout=read('layout/'+str(width)+'.json')
     assert not layout['issues']
     assert len(layout['records'])==totals['targets']
     assert min(min(row[4:]) for row in layout['records'])>=44
-print("""# 瀏覽器回歸驗收
+for file,token,n in [('acceptance','PASS',13),('migration','PASS',4),('grades','PASS',3),('map','PASS',8),('deductions','DETECTED',8),('replay','PASS 110 thumbnails',1),('gallery','[69, 112, 78, 110]',1)]:
+    assert Path(file+'.log').read_text().count(token)==n,file
+for group in cases:
+    assert set(group)=={x for keys in ZONES.values() for x in keys}
+    assert all(x['wrongPair'] for x in group.values() if x['retried'])
+print("""# 香城私家偵探 · 23 案第一輪內部驗收
 
-以全新 Chromium 156 測試環境開啟獨立預覽。每個尺寸嘅兩輪遊戲都由空白存檔開始。測試使用 Playwright 點擊畫面或觸控，無強制穿透遮擋，無改動遊戲狀態。測試按劇本資料揀答案，唔代表首次玩家嘅解謎難度。所有時間係遊戲估計，未做真人計時。
+以隔離 Chromium 由本機首頁測試。手機採用 390 × 844 模擬觸控，桌面為 1366 × 900 滑鼠。兩種畫面各跑空白存檔首勝及失敗重試，共 92 次通關。答案由測試程式讀取劇本作參照，所有操作經介面完成。案件分鐘數是設計估計，未做真人計時。未測 iOS Safari 實機，未製作或驗收正式新美術。
 
-- 手機用 390 × 844 Chromium 觸控模擬。桌面用 1366 × 900 滑鼠。每個尺寸各一輪首次無提示通關及一輪故意犯錯、用提示再通關。
-- 最終版本兩個尺寸合共 60 次完整通關。每個尺寸無提示輪 754 次點擊或觸控，重試輪 1,435 次。每宗由事務所選區及接案，逐件撳畫面實物，返口供室問清所有可質問句子，重載、離開及續玩，指人及舉證，確認主角演出、評級及結局。每案兩輪交換男女主角。
-- 失敗輪逐案驗證證物未齊及口供未齊時未能結案。問錯展示回應並可即時換證物。漏填提交唔計失敗。各項正式錯答會顯示 D 及相應原因，再試保留證物、口供、筆記同推理選擇。揀啱人但錯證物會指出欠缺。成功輪驗證 S，重試兼用提示輪驗證 C。
-- 驗證兩路音量獨立調節、全靜音、重載還原、錄音帶案語音播放及跳過、鼓聲重播、閉路電視翻轉、指證時停配樂。未作人耳音質評估。
-- 所有案件記錄筆記、連結證物同對照新舊口供。核對各案三人頭像均有不同定位，兩宗唱片舖案沿用同一批證人。實際重玩錄音帶案後，總完成數保留 15，其他存檔不變。
-- 以實際通關測試檔在 320 × 568、768 × 1024 同 844 × 390 另開隔離視窗，重玩全部案件，逐件撳實物、放大、關閉，三種尺寸合計 225 個搜證位置，目標最小有效範圍 44 × 44 CSS 像素，畫面同證物無橫向溢出。手機及平板均為模擬，未驗證 iOS Safari 或實機。
-
-## 首輪發現及修正
-
-- 入門唱片案曾缺少角色圖組設定。修正後兩宗唱片舖案件都載入同一排角色圖。測試亦會拒絕三人定位重複及無效座標。
-- 米白色證物視窗原先嘅放大掣對比度偏低，現已改為深啡色字，放大後以深底淺色字顯示「還原大小」。
-- 320px 寬時，碼頭場景最右側按鈕邊界曾超出畫面約 2px。現會隨畫面限制位置，保持 44px 最小觸控範圍。版面測試會檢查場景、證物、彈窗同整頁寬度。
+- 每案測試錯配證物、正確質問、重載、離開續玩、記事簿、人物關係、提示、案發次序、人物及舉證。重試保留搜證、口供、筆記及選擇。兩輪互換主角，主流程驗證 S 及 C，另以三宗半星案核對評級提示與 B、A、C。單純問錯不計正式失敗。
+- 在 320 × 568、390 × 844、430 × 932 逐一點擊及放大證物，合共 336 個位置，最小可見觸控範圍至少 44 × 44 CSS 像素。核對 110 個縮圖及 78 幕重播，總通關數無重複計算。新案以姓名標誌和場景草圖代替原畫。
+- 測試三案、八案及十五案測試存檔，包括 2/15 進度轉為 2/23、15 個舊案鍵值保留、新案可接及續玩、等級篩選。測試用 27 份臨時樣本擴至 50 案，五個寬度通過。另測地圖四區及章節入口、放大字級和模擬安全邊距。
+- 另以八套人工建立嘅條件模型檢查新案人物、證物角色和次序。逐案在測試副本改一個線索，八次都被偵測到。文字語義及尚未製作嘅圖片仍需人手覆核。
 
 ## 逐案結果
 
@@ -61,16 +58,4 @@ for i,x in enumerate(m.values(),1):
         print(f"\n完成第 {i} 案《{x['name']}》解鎖{label}。")
 print('\n## 評分程式及劇本資料檢查\n')
 print(f"Node 獨立載入實際判分函式，枚舉 {totals['combos']:,} 種完整時序、人物、櫃號同兩件證物組合。每案只有一組獲判成功。另測 S、A、B、C 及最佳紀錄。核對 {totals['allItems']} 件證物共 {totals['targets']} 個熱點、{totals['questionCount']} 個質問共 {totals['pairCount']} 組有效配對、{totals['totalFrames']} 幕揭曉。程式唯一解同劇本邏輯公平性需要分開理解。")
-print("""
-## 重跑指引
-
-需要 Python、Playwright、/usr/bin/chromium 及 Node。在測試資料夾執行下列指令，按實際網站位置加入 --url 參數及調整程式目錄。測試快照係獨立測試帳本，唔會寫入使用者瀏覽器。
-
-```
-python fifteen.py --both --out phone > phone.log
-python fifteen.py --desktop --width 1366 --height 900 --both --out desktop > desktop.log
-python sweep.py phone/clean/completed-state.json > layout.log
-node logic.cjs ../.. > logic.log
-python report.py > QA.md
-```
-""")
+print("\n詳細重跑步驟見分支 .github/qa/README.md。")

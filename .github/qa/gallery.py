@@ -33,7 +33,7 @@ with a.sync_playwright() as pw:
       world[id].frames.map((x,i)=>'<div class="thumb">'+game.reveal[i][0]+crop(x)+'</div>').join('')+
       wrap('證物簿','')+
       Object.keys(game.items).map(x=>'<div>'+game.items[x].title+exhibit(id,x)+'</div>').join('');
-    const srcs=Array.from(new Set([...document.querySelectorAll('main .picture,main .face')].map(e=>getComputedStyle(e).backgroundImage.slice(5,-2))));
+    const srcs=Array.from(new Set([...document.querySelectorAll('main .picture,main .face')].map(e=>getComputedStyle(e).backgroundImage).filter(s=>s.startsWith("url(")).map(s=>s.slice(5,-2))));
     await Promise.all(srcs.map(src=>{const img=new Image;img.src=src;return img.decode()}));
     await document.fonts.ready;
     const bad=Array.from(document.querySelectorAll('main .thumb .picture')).filter(x=>{let a=x.getBoundingClientRect(),b=x.parentElement.getBoundingClientRect();return a.top>b.top+1||a.bottom+1<b.bottom||a.left>b.left+1||a.right+1<b.right});
@@ -44,5 +44,5 @@ with a.sync_playwright() as pw:
   totals=[a+b for a,b in zip(totals,result['dims'])]
   p.locator('main').screenshot(path=dest/(k+'.jpg'),quality=90)
  print("TOTALS portraits, hotspot crops, storyboard crops, exhibits",totals)
- assert totals==[45,75,50,73] and not a.errors
+ assert totals==[69,112,78,110] and not a.errors
  ctx.close()

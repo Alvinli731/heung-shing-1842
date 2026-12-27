@@ -14,6 +14,7 @@
   <link rel="stylesheet" href="exhibits.css?v=15">
   <link rel="stylesheet" href="overlays.css?v=15">
   <link rel="stylesheet" href="districts.css?v=16">
+  <link rel="stylesheet" href="draft.css?v=23.1">
   <script>
     const cases = new Proxy(Object.create(null), {set(all,k,c){
       if(!/^[a-z][a-z0-9_-]*$/.test(k)||k in all)throw Error('無效或重複案件代號 '+k);
@@ -31,16 +32,21 @@
   <script defer src="light.js?v=15"></script>
   <script defer src="ferry.js?v=15"></script>
   <script defer src="commissions.js?v=15"></script>
+  <script defer src="harbourside.js?v=23"></script>
+  <script defer src="arcades.js?v=23.1"></script>
+  <script defer src="bays.js?v=23"></script>
+  <script defer src="workshops.js?v=23"></script>
+  <script defer src="draft.js?v=23"></script>
   <script defer src="world.js?v=15"></script>
   <script defer src="coast.js?v=16"></script>
-  <script defer src="regions.js?v=17"></script>
+  <script defer src="regions.js?v=23"></script>
   <script defer src="atlas.js?v=17"></script>
   <script defer src="overlays.js?v=15"></script>
-  <script defer src="office.js?v=16"></script>
+  <script defer src="office.js?v=23.1"></script>
   <script defer src="exhibits.js?v=15"></script>
-  <script defer src="journal.js?v=15"></script>
+  <script defer src="journal.js?v=23.2"></script>
   <script defer src="performance.js?v=15"></script>
-  <script defer src="investigation.js?v=17"></script>
+  <script defer src="investigation.js?v=23.2"></script>
 </head>
 <body>
   <header><div id="bar"></div></header>

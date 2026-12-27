@@ -1,4 +1,4 @@
-"""Check the 73 album thumbnails and replay all 50 frames after crop refinements.
+"""Check the album thumbnails and replay all frames after crop refinements.
 Usage: python replay.py phone/clean/completed-state.json
 """
 from pathlib import Path
@@ -11,7 +11,7 @@ def run(p,url):
     p.on('response',lambda r:errors.append(r.url) if r.status>=400 else None)
     p.set_default_timeout(9000)
     p.goto(url)
-    assert p.evaluate("completed()===15 && ids.every(unlocked)")
+    assert p.evaluate("completed()===23 && ids.every(unlocked)")
     def tap(key):
         sel='dialog[open] ' if key.startswith(('open ','close')) else ''
         p.locator(f'{sel}[data-do="{key}"]:visible').first.tap()
@@ -48,15 +48,17 @@ def run(p,url):
         p.wait_for_function("!game && !location.hash")
         data[k]={'records':thumbnails,'frames':frames}
         print(k,len(thumbnails),len(frames),'PASS',flush=True)
-    assert sum(len(x['records']) for x in data.values())==73
-    assert sum(len(x['frames']) for x in data.values())==50
-    assert p.evaluate("completed()===15 && ids.every(k=>read(k).record.wins===1)")
+    records=sum(len(x['records']) for x in data.values())
+    assert records==110
+    frames=sum(len(x['frames']) for x in data.values())
+    assert frames==p.evaluate('ids.reduce((n,k)=>n+world[k].frames.length,0)')
+    assert p.evaluate("completed()===23 && ids.every(k=>read(k).record.wins===1)")
     Path("replay/results.json").write_text(json.dumps(data,ensure_ascii=False,indent=2))
-    print('PASS 73 thumbnails + 50 replay frames, no duplicate wins')
+    print(f'PASS {records} thumbnails + {frames} replay frames, no duplicate wins')
 if __name__=='__main__':
     parser=argparse.ArgumentParser()
     parser.add_argument('storage_state')
-    parser.add_argument('--url',default='http://127.0.0.1:3000/15/')
+    parser.add_argument('--url',default='http://127.0.0.1:3123/')
     opts=parser.parse_args()
     Path('replay').mkdir(exist_ok=True)
     with sync_playwright() as pw:

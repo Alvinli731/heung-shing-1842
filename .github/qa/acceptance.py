@@ -6,7 +6,7 @@ from playwright.sync_api import sync_playwright, expect
 root=Path(__file__).resolve().parent
 out=root/'evidence'
 out.mkdir(exist_ok=True)
-url=os.getenv('GAME_URL','http://127.0.0.1:3000/15/')
+url=os.getenv('GAME_URL','http://127.0.0.1:3123/')
 origin=urlsplit(url).scheme+'://'+urlsplit(url).netloc
 eight=json.loads((root/'example8.json').read_text())
 eight['origins'][0]['origin']=origin
@@ -104,10 +104,10 @@ def mutate():
  print('PASS changed exactly one 028 → 791 in response. Scene ×2, receipt + catalogue, script, challenge, reveal, solution and S.')
  ctx.close()
 
-# Inject only into the test context. 2+8+9+7+9 files. The engine, map, list
+# Inject only into the test context. 2+6+7+5+7 files. The engine, map, list
 # and gate definitions have no fixture paths.
 fixtureJS="""
-for(const [zone,count] of Object.entries({rookie:2,kowloon:8,island:9,north:7,isles:9})){
+for(const [zone,count] of Object.entries({rookie:2,kowloon:6,island:7,north:5,isles:7})){
  for(let i=0;i<count;i++){
   const k='fixture-'+zone+'-'+i;
   const c=structuredClone(cases.quick);
@@ -122,9 +122,9 @@ def fixtureSetup(width):
  def extra(route):
   r=route.fetch()
   route.fulfill(response=r,body=r.text()+fixtureJS)
- p.route('**/commissions.js*',extra)
+ p.route('**/draft.js*',extra)
  go();intro()
- assert ev('ids.length===50&&new Set(ids).size===50&&regions.every(r=>r.files.length===10&&r.target===5)')
+ assert ev('ids.length===50&&new Set(ids).size===50&&regions.every((r,i)=>r.files.length===10&&r.target===[4,1,1,2,5][i])')
  return ctx
 def aligned():
  ok=ev("""()=>{
@@ -184,7 +184,7 @@ def thresholds():
  ctx=fixtureSetup(390)
  for index,z in enumerate(['rookie','kowloon','island','north','isles']):
   ks=ev('regionById.'+z+'.files')
-  positions=[7,10,1,9,2] if not index else [7,10,5,9,6]
+  positions=[7,10,1,9,2] if not index else [7,10,8,9,6]
   for n,nth in enumerate(positions):
    k=ks[nth-1]
    win(z,k)
@@ -193,7 +193,7 @@ def thresholds():
     win(z,k,True)
     assert ev('read("court").record.wins===2&&completed()===1&&opened.size===1')
    assert ev('completed()')==index*5+n+1
-   assert ev('opened.size')==min(5,index+1+(n==4))
+   assert ev('opened.size')==min(5,index+1+(n+1>=[4,1,1,2,5][index]))
   p.reload();p.wait_for_selector('.atlas')
   win(z,k,True)
   assert ev('completed()')==index*5+5 and ev('opened.size')==min(5,index+2)
@@ -213,7 +213,7 @@ def layout50():
   assert ev('document.querySelector("dialog").scrollWidth<=document.querySelector("dialog").clientWidth+1')
   assert ev("""()=>[...document.querySelectorAll('#allfiles button')].every((b,i)=>b.dataset.do==='file '+filesByZone[i]&&b.innerText.includes('待解鎖')===!unlocked(filesByZone[i])&&b.scrollWidth<=b.clientWidth+1)""")
   snap('50-index-'+str(width))
-  for field,value,n in [('zone','isles',10),('district','石硤尾',37),('stars','1',43),('time','5',43),('time','15',4),('time','30',3),('status','locked',40),('status','fresh',10),('status','done',0)]:
+  for field,value,n in [('zone','isles',10),('district','石硤尾',29),('stars','1',35),('stars','2.5',3),('time','5',35),('time','15',12),('time','30',3),('status','locked',40),('status','fresh',10),('status','done',0)]:
    p.select_option('#by-'+field,value)
    assert p.locator('#allfiles button').count()==n,(field,value,n,p.locator('#resultcount').inner_text())
    p.select_option('#by-'+field,'')

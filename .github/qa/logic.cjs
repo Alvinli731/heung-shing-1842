@@ -17,7 +17,7 @@ const section = (a,b) => {
  assert(i>=0 && j>i,'Could not isolate '+a+' to '+b);
  return engine.slice(i,j);
 };
-const scoring = section('function samePair(', 'function answer(')+'\n'+section('function judge(', "document.addEventListener('click'");
+const scoring = section('function successGrade(', 'function answer(')+'\n'+section('function judge(', "document.addEventListener('click'");
 const test = `
 const prefs={role:'f'};
 const syncRegions=()=>{},speak=()=>{},join=(a,f)=>a.map(f).join('');
@@ -34,13 +34,29 @@ function* permutations(seq) {
  if(seq.length===0){yield [];return}
  for(const x of seq)for(const tail of permutations(seq.filter(y=>y!==x)))yield [x,...tail];
 }
-assert.equal(Object.keys(cases).length,15);
+assert.equal(Object.keys(cases).length,23);
 let combos=0, questionCount=0, pairCount=0, allItems=0, targets=0, totalFrames=0;
 for(const [key,c] of Object.entries(cases)){
  const w=world[key],items=Object.keys(c.items),spots=c.places.flatMap(place=>place.items);
  const keys=Array.from(new Set(spots.map(k=>Object.hasOwn(slips,k)?'notes':k)));
  assert.equal(keys.length,items.length,key+' item count');
  assert.equal(c.people.length,3);
+ if(w.draft){
+  assert(!w.skill&&!w.tutorial&&w.zone!=='rookie');
+  assert.equal(w.backdrops.length,2);
+  assert.equal(w.castNotes.length,3);
+  assert.equal(new Set(c.people.map(p=>p.name.slice(-1))).size,3,key+' distinct temporary portraits');
+  assert.equal(c.challenges.length,({2:1,2.5:2,3:3})[w.stars],key+' depth');
+  assert.equal(items.length,({2:4,2.5:5,3:6})[w.stars]);
+  assert(items.every(k=>w.props[k]&&w.props[k].length<=5),key+' prop names');
+  assert(new Set(c.events).size===c.events.length&&c.events.length>=3);
+  assert.equal(c.timeline.length,3);
+  assert.equal(c.bonds.length,3);
+  assert(c.challenges.every(q=>c.required.includes(q.id)));
+  assert(c.proofPrompt&&c.need&&c.orderHint&&c.suspectHints.length);
+  assert(c.wrong.every((t,i)=>i===c.culprit||t));
+  assert(c.people.every(p=>p.miss&&p.lines.length>0));
+ }
  assert.equal(c.reveal.length,w.frames.length);
  assert.equal(c.places.length,w.rooms.length);
  for(const [i,p] of c.places.entries())assert.equal(w.rooms[i].length,p.items.length,key+' hotspot count');

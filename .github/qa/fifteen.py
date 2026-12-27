@@ -1,4 +1,4 @@
-"""15-case browser acceptance test. No state injection, force-clicks or network mocking.
+"""23-case browser acceptance test. No state injection, force-clicks or network mocking.
 
 Examples: python fifteen.py --both --width 390 --height 844 --out phone
           python fifteen.py --desktop --both --width 1366 --height 900 --out desktop
@@ -12,14 +12,15 @@ from pathlib import Path
 import time
 from playwright.sync_api import expect, sync_playwright
 
-JOURNEY = "court bus quick photo school tea light estate ferry buns laundry bloom kite tape cinema".split()
+JOURNEY = "court bus quick photo press tram pitch estate reef kiln stage market broth school tea light ferry buns laundry bloom kite tape cinema".split()
 ZONES = {
     'rookie': "quick buns bus bloom photo laundry court kite".split(),
-    'kowloon': ["tape","school"],
-    'island': ["tea"],
-    'north': ["cinema","estate","light"],
-    'isles': ["ferry"],
+    'kowloon': ["tape","school","press","stage"],
+    'island': ["tea","market","tram"],
+    'north': ["cinema","estate","light","pitch","broth"],
+    'isles': ["ferry","reef","kiln"],
 }
+GATES = dict(rookie=4,kowloon=1,island=1,north=2,isles=2)
 ZONE = {k:z for z,ks in ZONES.items() for k in ks}
 
 def journey(p, url, clean, out, desktop):
@@ -83,7 +84,7 @@ def journey(p, url, clean, out, desktop):
         opened = set()
         for z,ks in ZONES.items():
             opened.add(z)
-            if len(done.intersection(ks))*2<len(ks): break
+            if len(done.intersection(ks))<GATES[z]: break
         assert set(p.evaluate("ids.filter(isDone)"))==done, n
         assert p.evaluate("completed()")==n,n
         assert set(p.evaluate("ids.filter(unlocked)"))=={k for k,z in ZONE.items() if z in opened},(n,opened,p.evaluate("ids.filter(unlocked)"))
@@ -112,6 +113,7 @@ def journey(p, url, clean, out, desktop):
     expect(action("choose-intro m")).to_be_visible()
     expect_progress(0)
     assert p.evaluate("regionById.rookie.files[6]")==JOURNEY[0]
+    assert len(set(JOURNEY))==len(JOURNEY)==len(ZONE)==23
     check("choose", True)
     tap("choose-intro "+("f" if clean else "m"))
     check("commission",not clean)
@@ -170,7 +172,11 @@ def journey(p, url, clean, out, desktop):
         assert p.evaluate("s.tab==='start' && game.people.length===3 && prefs.role===" + repr(role))
         faces=p.locator('.witnesses .face').evaluate_all('''els=>els.map(e=>[
             e.style.backgroundImage,e.style.backgroundPosition, e.getAttribute('style').includes("NaN")])''')
-        assert len(faces)==3 and len(set(t[1] for t in faces))==3 and not any(t[2] for t in faces),(k,faces)
+        if p.evaluate('!!world[id].draft'):
+            assert len(set(p.locator('.witnesses .initial').all_inner_texts()))==3,k
+            assert p.locator('main .draft-note').count()==1
+        else:
+            assert len(faces)==3 and len(set(t[1] for t in faces))==3 and not any(t[2] for t in faces),(k,faces)
         if k in ('tape','quick'): assert all('more.webp' in t[0] and t[1].endswith(' 0%') for t in faces),faces
         if k=="tape" and not clean:
             p.wait_for_function("voice.currentTime>0 && !theme.paused && theme.currentTime>0")
@@ -358,7 +364,7 @@ def journey(p, url, clean, out, desktop):
     p.reload()
     expect(action("zone rookie")).to_be_visible()
     check("finished",True)
-    expect_progress(15)
+    expect_progress(len(JOURNEY))
     assert p.evaluate("ids.every(k=>read(k).record.wins===1)")
     if not clean:
         assert p.evaluate("ids.every(k=>read(k).memo==='筆記 '+k && read(k).pins[2][0]===read(k).found[0])")
@@ -367,13 +373,13 @@ def journey(p, url, clean, out, desktop):
     tap("reset")
     tap("restart")
     assert not state()["found"] and p.evaluate("read('school').tab==='end' && read('ferry').tab==='end' && s.record.wins===1")
-    expect_progress(15)
+    expect_progress(len(JOURNEY))
     assert not errors,errors
-    say("PASS 15 cases",steps,"real UI actions, separate saves and replay, no page or HTTP resource errors")
+    say("PASS 23 cases",steps,"real UI actions, separate saves and replay, no page or HTTP resource errors")
 
 if __name__=="__main__":
     parser=argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--url",default="http://127.0.0.1:3000/15/")
+    parser.add_argument("--url",default="http://127.0.0.1:3123/")
     parser.add_argument("--out",type=Path,default=Path("phone"))
     parser.add_argument("--width",type=int,default=390)
     parser.add_argument("--height",type=int,default=844)

@@ -1,10 +1,11 @@
 'use strict';
 // Chapter order and gates remain independent of the four geographic areas.
+// Keep the 15-case route length when more optional files arrive.
 const regions=[
- {id:'rookie',name:'入門委託',heading:'入門委託',area:'九龍',gate:{share:.5}},
- {id:'kowloon',name:'九龍',heading:'九龍正式委託',area:'九龍',gate:{share:.5}},
- {id:'island',name:'港島',heading:'港島委託',area:'港島',gate:{share:.5}},
- {id:'north',name:'新界',heading:'新界委託',area:'新界',gate:{share:.5}},
+ {id:'rookie',name:'入門委託',heading:'入門委託',area:'九龍',gate:{count:4}},
+ {id:'kowloon',name:'九龍',heading:'九龍正式委託',area:'九龍',gate:{count:1}},
+ {id:'island',name:'港島',heading:'港島委託',area:'港島',gate:{count:1}},
+ {id:'north',name:'新界',heading:'新界委託',area:'新界',gate:{count:2}},
  {id:'isles',name:'離島',heading:'離島委託',area:'離島',gate:{share:.5}}
 ];
 const regionById=Object.fromEntries(regions.map(r=>[r.id,r]));

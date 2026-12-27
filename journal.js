@@ -65,7 +65,7 @@ function hint(){
  const v=id==='tape'?(!s.done.includes('contrary')?'mHint':'fHint'):'';
  save();if(s.tab==='search')render(false);
  show('搭檔提示　'+marker(no),`<div class="partner">${portrait(v?v[0]:r)}<div><small>${staff[v?v[0]:r][0]}</small><p>${v?voices[v]:hint}</p></div></div>${v?`<p>${hint}</p>`:''}
- <p class="muted">已記錄使用提示。唔會扣查案次數。</p>${btn('close','繼續調查','primary wide')}`);
+ <p class="muted">已記錄使用提示。今次答啱可得 ${successGrade()} 級，問錯唔扣分。</p>${btn('close','繼續調查','primary wide')}`);
  if(v)speak([v]);
 }
 function evidenceState(k){
