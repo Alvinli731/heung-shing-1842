@@ -320,8 +320,12 @@ const exhibit = (() => {
   if(artOnly)return art;
   const modifier=id==='tea'&&k==='cam'?' fac-cctv':id==='tape'&&k==='notes'?' fac-slips':'';
   const notch=id==='tape'&&k==='ticket'&&c.facts?.stamps[2]==='半月'?' fac-notch':'';
+  // The underlying source may be film or a photograph. Label the actual rendition.
+  const source=['photo','video','cctv'].includes(style)||/校時相|俯拍|直播原片|交接片段|連續片段|交收相簿/.test(a.title);
+  const format=style==='audio'?'文字抄錄':source?(art?'示意圖':'文字紀錄'):'';
+  if(art.includes('<svg'))art='<div class="art-window">'+art+'</div>';
   return `<div class="fac fac-${style}${modifier}${notch}">
-    <div class="fac-meta">${glyph(style)}<span>${esc(a.kind)}${['photo','video','audio','cctv'].includes(style)?(art?' · 示意':' · 文字紀錄'):''}</span></div>
+    <div class="fac-meta">${glyph(style)}<span>${esc(a.kind)}${format?' · '+format:''}</span></div>
     ${art?`<div class="fac-art" aria-hidden="true">${art}</div>`:''}
     <div class="fac-copy">${transcript(id,k,a,c,style)}</div>
   </div>`;

@@ -82,7 +82,7 @@ function opening(){
  return `<section class="banner">${cover(id)}<div class="map">${icon('pin')}${game.location} · ${game.room}</div><h1>${game.title}</h1><p>${game.intro}</p></section>
  <div class="partner">${portrait(r)}<div><small>${staff[r][0]}　·　${staff[r][1]}</small><p>${v?voices[r+'Intro']:world[id].pair[r==='m'?0:1]}</p></div>${v?btn('listen intro',icon('volume')+'聽口供','listen'):''}</div>
  <div class="witnesses">${join(game.people,(p,i)=>`<section class="panel"><h3>${person(i)}${v?btn('listen '+tapeCast[i],icon('volume'),'hear',`aria-label="重聽${p.name}口供"`):''}</h3>${join(p.lines,line=>`<p>「${line}」</p>`)}</section>`)}</div>
- ${world[id].skill?'<div class="lesson">入門練習　·　'+world[id].skill+'　｜　先搜證，再返嚟揀一句口供，用一件證物質問。結案先要兩件。</div>':v?'<div class="lesson">案件提示　·　先撳三道櫃門，再去收銀枱。返試音室揀一句原話，睇清楚要一件定兩件。只有便條受真假規則限制。</div>':''}
+ ${world[id].skill?'<div class="lesson">入門練習　·　'+world[id].skill+'　｜　先搜證，再揀口供。質問用一件，結案用兩件。</div>':v?'<div class="lesson">案件提示　·　先撳三道櫃門，再去收銀枱。返試音室揀一句原話，睇清楚要一件定兩件。只有便條受真假規則限制。</div>':''}
  <div class="actions">${btn('tab search','出發搜證'+icon('next'),'primary')}</div>`;
 }
 function choosePeople(action,who){
@@ -143,7 +143,7 @@ function ask(ref){
   show('質問'+game.people[speaker(ref)].name,`<blockquote>「${quote(ref)}」</blockquote>
     <p class="brief"><b>要${count}證物</b>　${guide}</p>${history}`+
     (s.found.length<n?`<p>仲差 ${n-s.found.length} 件先夠數。</p>${btn('tab search','去現場搜證','primary')}`:
-    `<p class="muted">撳眼睛翻查內容。${n===1?'撳另一件就可以換。':'再撳已揀嘅證物可以取消。'}</p>${picker(pair,'pair')}
+    `<p class="muted">撳眼睛翻查。${n===1?'撳另一件就可以換。':'再撳已揀嘅證物可以取消。'}</p>${picker(pair,'pair')}
     <div class="sticky">${feedback()}${btn('challenge','提出質疑　0 / '+n,'primary wide','disabled')}</div>`),'cross');
 }
 function syncQuestion(submit){
@@ -288,6 +288,21 @@ document.addEventListener('click',e=>{
       const large=b.closest('.item').classList.toggle('large');
       b.setAttribute('aria-pressed',large);
       b.textContent=large?'還原大小':'放大證物';
+      const pane=b.closest('.item').querySelector('.art-window');
+      if(pane){
+        pane.scrollLeft=0;
+        const pan=large&&pane.scrollWidth>pane.clientWidth+1;
+        pane.parentElement.classList.toggle('can-pan',pan);
+        if(pan){
+          pane.removeAttribute('aria-hidden');
+          pane.parentElement.removeAttribute('aria-hidden');
+          pane.setAttribute('tabindex','0');
+          pane.setAttribute('aria-label','放大圖解，可左右捲動');
+        }else{
+          pane.parentElement.setAttribute('aria-hidden','true');
+          pane.removeAttribute('tabindex');
+        }
+      }
       b.scrollIntoView({block:'nearest'});break;
     }
     case 'select':selectCase(k);break;
@@ -301,7 +316,7 @@ document.addEventListener('click',e=>{
       const art=b.previousElementSibling;
       const flipped=art.classList.toggle('flipped');
       b.setAttribute('aria-pressed',flipped);
-      b.textContent=flipped?'還原閉路電視原圖':'只翻轉鏡中倒影';break;
+      b.textContent=flipped?'還原倒影':'只翻轉鏡中倒影';break;
     }
     case 'sample':speak(['drum']);break;
     case 'listen':speak(k==='intro'?openingAudio:voices[k]?[k]:[k+'1',k+'2']);break;

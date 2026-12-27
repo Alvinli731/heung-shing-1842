@@ -17,7 +17,7 @@
 .fac-copy{position:relative;white-space:pre-line;padding:12px 15px}
 .fac-copy time{font-weight:bold;letter-spacing:.01em;color:var(--fac-accent);white-space:nowrap}
 .fac-art{margin:12px 14px 0;text-align:center}
-.fac-art>svg{display:block;width:100%;height:auto;max-width:412px;margin:auto;border-radius:3px}
+.art-window>svg{display:block;width:100%;height:auto;max-width:412px;margin:auto;border-radius:3px}
 .fac-chip{
   display:inline-block;border-radius:3px;border:1px solid var(--fac-line);color:var(--fac-accent);
   background:#8671440f;padding:2px 8px;font-size:1.08em;line-height:1.25;font-weight:600;
@@ -100,7 +100,7 @@
 .fac-video{--fac-accent:#f3d39f}
 .fac-video .fac-meta:after{content:"";width:9px;height:9px;border-radius:50%;flex:none;margin-left:auto;background:#fa7972}
 .fac-cctv .fac-art{margin:0;position:relative;isolation:isolate}
-.fac-cctv .fac-art:after{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(transparent 0 2px,#030c122d 2px 3px);box-shadow:inset 0 0 27px #141b20a8}
+.fac-cctv .fac-art:after{content:"";pointer-events:none;position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(transparent 0 2px,#030c122d 2px 3px);box-shadow:inset 0 0 27px #141b20a8}
 .fac-cctv.flipped .fac-meta svg{transform:none}
 .fac-blueprint{
   background-color:#142a3b;
@@ -147,3 +147,7 @@
  .fac-copy table{font-size:min(.94em,7.2cqi)}
  .fac-copy table th,.fac-copy table td{padding-inline:1px}
 }
+.item.large .art-window{overflow-x:auto;overscroll-behavior-x:contain;scrollbar-color:#c09258 #132939}
+.item.large .art-window>svg,.item.large .fac-reflected svg{width:max(380px,100%);max-width:580px}
+.item.large .art-window .fac-reflected{min-width:380px}
+.item.large .can-pan:before{content:"↔ 左右掃睇全圖";display:block;font-size:14px;font-weight:600;padding:4px;background:#17323f;color:#ffe4ad}

@@ -4,7 +4,7 @@ function search(){
  const w=world[id],place=game.places[s.place],showLight=w.stars<=3||s.lamp;
  const left=Object.keys(game.items).length-s.found.length;
  const next=game.places.findIndex(p=>p.items.some(x=>!collected(x)));
- return `<section class="chapter searchtitle"><div class="kicker">${icon('pin')}${game.location}</div><h1>現場搜證</h1><p>直接撳場景入面嘅物件${showLight?'，留意微光。':'。呢度冇微光，可以請搭檔提示。'} 已收集 ${s.found.length} / ${Object.keys(game.items).length} 件證物。</p></section>
+ return `<section class="chapter searchtitle"><div class="kicker">${icon('pin')}${game.location}</div><h1>現場搜證</h1><p>撳現場物件${showLight?'，留意微光。':'。呢度冇微光，可以請搭檔提示。'} 已收集 ${s.found.length} / ${Object.keys(game.items).length} 件證物。</p></section>
  <div class="places">${join(game.places,({name,items},i)=>btn('place '+i,`${name}<small>${items.filter(collected).length} / ${items.length}</small>`,'panel',`aria-pressed="${s.place===i}"`))}</div>
  <div class="sceneart">${scenePicture(id,s.place)}
  ${join(place.items,(k,i)=>{
@@ -56,7 +56,7 @@ function hint(){
  if(more)s.lamp=true;
  const required=pending().map(challenge).find(ch=>lines(speaker(ch.line)).some(([ref])=>ref===ch.line));
  const r=partner();
- let hint=more?'去未查齊嘅地方，搵畫面上嘅微光。':game.suspectHints[(no-1)%game.suspectHints.length];
+ let hint=more?'去「'+(game.places.find(p=>p.items.some(k=>!collected(k)))?.name||game.location)+'」撳微光物件。':game.suspectHints[(no-1)%game.suspectHints.length];
  if(!more&&!required)hint=game.orderHint+' '+(game.proofPrompt||proofPrompts[id]);
  if(!more&&required&&no>=3){
    const person=game.people[speaker(required.line)];
@@ -65,7 +65,7 @@ function hint(){
  const v=id==='tape'?(!s.done.includes('contrary')?'mHint':'fHint'):'';
  save();if(s.tab==='search')render(false);
  show('搭檔提示　'+marker(no),`<div class="partner">${portrait(v?v[0]:r)}<div><small>${staff[v?v[0]:r][0]}</small><p>${v?voices[v]:hint}</p></div></div>${v?`<p>${hint}</p>`:''}
- <p class="muted">已記錄使用提示。今次答啱可得 ${successGrade()} 級，問錯唔扣分。</p>${btn('close','繼續調查','primary wide')}`);
+ <p class="muted">已用提示，答啱可得 ${successGrade()} 級，問錯唔扣分。</p>${btn('close','繼續調查','primary wide')}`);
  if(v)speak([v]);
 }
 function evidenceState(k,ref=null){
@@ -74,7 +74,7 @@ function evidenceState(k,ref=null){
  const doubt=used.some(ch=>ch.doubt?.includes(k)),verified=used.some(ch=>(ch.verify||ch.pair).includes(k));
  const pinned=game.people.filter((p,i)=>s.pins[i]?.includes(k)).map(p=>p.name);
  const current=log.filter(q=>q.ref===ref);
- const usage=current.some(q=>q.success)?'呢句已核對':current.length?'呢句用過':names.length?'曾質問 '+names.join('、'):'未使用';
+ const usage=current.some(q=>q.success)?'呢句已核對':current.length?'呢句用過，未證實':names.length?'曾質問 '+names.join('、'):'未使用';
  return [usage,doubt?'存在疑點':verified?(current.length&&!current.some(q=>q.success)?'另有口供已核對':'已證實'):'',pinned.length?'已連結 '+pinned.join('、'):''].filter(Boolean).join(' · ');
 }
 function linkEvidence(k,b){

@@ -39,7 +39,13 @@ with a.sync_playwright() as pw:
       const poster=document.createElement('div');
       poster.innerHTML=cover(k);
       const im=poster.querySelector('img');
-      if(!im?.src.endsWith('/art/'+k+'-poster.webp'))throw Error(k+' poster');
+      const layered=['market','broth','stage'].includes(k);
+      if(!im?.src.endsWith('/art/'+k+(layered?'-emblem.svg':'-poster.webp')))throw Error(k+' poster');
+      if(layered){
+        const setting='art/'+k+'-poster.webp';
+        if(!im.parentElement.style.getPropertyValue('--setting').includes(setting))throw Error(k+' setting');
+        srcs.push(setting);
+      }
       srcs.push(im.src);
       if(!srcs.some(u=>u.endsWith('/'+k+'-rooms.webp'))||!srcs.some(u=>u.endsWith('/'+w.cast[0]+'.webp')))throw Error(k+' missing room or face');
       if(main.querySelectorAll('.fac-art svg').length!==spots.length)throw Error(k+' missing diagram');
