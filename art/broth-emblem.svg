@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 480 280">
+<defs>
+ <linearGradient id="clay"><stop stop-color="#55251b"/><stop offset=".22" stop-color="#c7703d"/><stop offset=".43" stop-color="#ae5324"/><stop offset=".79" stop-color="#642311"/><stop offset="1" stop-color="#33191b"/></linearGradient>
+ <linearGradient id="glaze" x2=".33" y2="1"><stop stop-color="#f6b66b"/><stop offset=".64" stop-color="#a14115"/><stop offset="1" stop-color="#5b2318"/></linearGradient>
+ <g id="pot" stroke="#331613" stroke-width="3">
+  <ellipse cy="56" rx="69" ry="11" fill="#180e0e" opacity=".74"/>
+  <path fill="url(#clay)" d="M-62-20Q-63 32-42 49Q0 64 42 49Q63 32 62-20Z"/>
+  <path fill="url(#glaze)" d="M-62-18Q-53-55 0-55T62-18Q0 4-62-18Z"/>
+  <path d="M-63-23Q0-6 63-23M-17-56Q0-50 17-56" stroke="#ee9c4c" fill="none" stroke-width="6" stroke-linecap="round"/>
+  <path fill="url(#clay)" d="M-14-52l-4-13Q0-71 18-65L14-52Q0-48-14-52Z"/>
+  <path d="M-48-33q5-8 23-12M-51-3q24 7 46 5" stroke="#ffdfaf" fill="none"/>
+ </g>
+ <g id="ear" fill="none" stroke-linecap="round"><path d="M56-11Q104-19 79 9L55 18" stroke="#35140f" stroke-width="17"/><path d="M56-11Q104-19 79 9L55 18" stroke="#c96730" stroke-width="10"/><path d="M60-14q24-5 26 2" stroke="#ffd795" stroke-width="3"/></g>
+</defs>
+<g transform="translate(131 110)"><use xlink:href="#ear" transform="scale(-1 1)"/><use xlink:href="#pot"/></g>
+<use xlink:href="#pot" x="351" y="110"/>
+<g transform="translate(240 197) scale(1.12)"><use xlink:href="#ear"/><use xlink:href="#ear" transform="scale(-1 1)"/><use xlink:href="#pot"/></g>
+</svg>

@@ -81,6 +81,7 @@ function scenePicture(k,i,style=''){
 }
 function cover(k){
  const w=world[k],n=w.sheet;
+ if(w.emblem)return `<span class="cover vignette" aria-hidden="true" style="--setting:url(art/${w.poster}.webp)"><img loading="lazy" src="art/${w.emblem}.svg" alt=""></span>`;
  const image=w.art?scenePicture(k,0):n===undefined?`<img loading="lazy" src="art/${w.poster||k}.webp" alt="">`:`<span style="background-position:${n%2*100}% ${Math.floor(n/2)*100}%"></span>`;
  return `<span class="cover" aria-hidden="true">${image}</span>`;
 }

@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 480 280">
+<defs>
+ <linearGradient id="lacquer" x2=".8" y2=".6"><stop stop-color="#ba3723"/><stop offset=".5" stop-color="#82191b"/><stop offset="1" stop-color="#520f16"/></linearGradient>
+ <linearGradient id="brass" x2=".3" y2="1"><stop stop-color="#ffe493"/><stop offset=".5" stop-color="#bf6624"/><stop offset="1" stop-color="#ffdc78"/></linearGradient>
+ <g id="handle" fill="none" stroke-linejoin="round"><path d="M119 117H32V170H119" stroke="#39120e" stroke-width="29"/><path d="M119 117H32V170H119" stroke="url(#brass)" stroke-width="21"/><path d="M119 117H32V170H119" stroke="#842516" stroke-width="15"/></g>
+ <pattern id="silk" width="30" height="30" patternUnits="userSpaceOnUse"><path d="M0 15L15 0 30 15 15 30Z" stroke="#efac58" fill="none"/></pattern>
+</defs>
+<ellipse cx="240" cy="218" rx="176" ry="20" fill="#120a09" opacity=".84"/>
+<use xlink:href="#handle"/><use xlink:href="#handle" transform="translate(480) scale(-1 1)"/>
+<g stroke="#ffe6a3" stroke-width="3" fill="none" stroke-linecap="round">
+ <path d="M32 111q38 5 44 12M41 111q40 0 46 12M402 111l10 12m6-12 10 12m6-12 10 12"/>
+</g>
+<g stroke="url(#brass)" stroke-width="5" fill="url(#lacquer)">
+ <path d="M104 84L129 46H351L376 84Z"/>
+ <rect x="104" y="84" width="272" height="129" rx="6"/>
+ <rect x="114" y="94" width="252" height="109" fill="url(#silk)" opacity=".6"/>
+ <path d="M104 128H376M104 136H376"/>
+ <path d="M225 123V105L240 94L255 105V123L274 139L240 173L206 139Z"/>
+ <circle cx="240" cy="135" r="9" fill="url(#brass)"/>
+</g>
+</svg>

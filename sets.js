@@ -14,6 +14,7 @@ const locations23={
  const w=cases[k].visual;
  w.rooms=locations23[k];
  w.poster=k+'-poster';
+ if(['market','stage','broth'].includes(k))w.emblem=k+'-emblem';
  w.cast=['cast'+Math.floor(i/4),i%4,4];
 });
 function insertArt(id,i){
