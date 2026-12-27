@@ -111,11 +111,12 @@ const exhibit = (() => {
       return plate(`
         <path fill="#334449" d="M0 0H280V138H0z"/>
         <path fill="#53605e" d="M0 95 280 85V138H0z"/>
-        <path fill="#1c2b30" d="M8 67H88V81L97 99V119H8z"/>
+        <path fill="#1c2b30" d="M8 67H85V81L88 99V119H8z"/>
         <rect x="13" y="72" width="68" height="19" rx="1" fill="#10181a"/>
         ${line(47,86,f.time,'#a8ecd1',15)}
         <path stroke="#919991" stroke-width="3" stroke-dasharray="6 4" d="M16 98H82M16 105H86"/>
-        <g stroke="#c5dcd3">
+        <rect x="90" y="3" width="187" height="134" rx="4" fill="#213439" stroke="#adc6c2" stroke-width="2"/>
+        <g class="reflection"><g stroke="#c5dcd3">
           <path fill="#78948f" fill-opacity=".58" d="M196 49H254V57Q265 63 265 73V118Q265 126 257 126H193Q185 126 185 118V73Q185 63 196 57z"/>
           <path fill="#33494c" d="M191 43H259V51H191Z"/>
           <path fill="#ac4141" d="M204 65H245V120H204Z" transform="rotate(-13 225 95)"/>
@@ -126,7 +127,7 @@ const exhibit = (() => {
         <g transform="${f.wrists[0]==='右'?'':'translate(254 0) scale(-1 1)'}"><path fill="#d2b599" stroke="#6a5950" stroke-width="1.4" stroke-linejoin="round" d="M118 141L123 104Q119 95 107 85L92 66Q89 58 97 59Q102 59 113 70L107 31Q107 23 114 24Q118 24 119 30L125 57L124 18Q125 10 132 12Q136 12 136 18L137 55L141 23Q141 17 147 18Q152 18 152 25L149 58L155 38Q158 33 162 34Q167 36 165 43L160 81Q158 94 153 102L157 141Z"/>
         <path fill="none" stroke="#937865" d="M115 73Q132 75 133 94M121 65Q135 71 154 67M139 88Q143 78 155 79"/>
         <path fill="${esc(f.band)}" stroke="#9dbfee" stroke-width="1.5" d="M120 102Q138 106 155 101L156 113Q138 118 119 114Z"/>
-        </g><circle cx="15" cy="15" r="4" fill="#ff8276"/>
+        </g></g><circle cx="15" cy="15" r="4" fill="#ff8276"/>
         ${line(26,20,'REC','#fff',13,'start')}${line(267,20,f.time,'#fff',13,'end')}
         `);
  }
@@ -176,7 +177,7 @@ const exhibit = (() => {
       <path d="M-6 1l11 11 M5 1L-6 12" stroke="#f6eee2" stroke-width="2"/>`:
      `<path d="${stitch==='月牙'?'M-26 -3Q0 46 26 -3Q0 28 -26 -3Z':'M-26 7H26'}" fill="none" stroke="#465b88" stroke-width="3" stroke-dasharray="4 1"/>`}
    </g>`)}
-   ${line(70,119,stitch,'#25323f',18)}${line(210,119,button,'#25323f',18)}`);
+   ${line(70,119,'左袖 · '+stitch,'#25323f',18)}${line(210,119,'右袖 · '+button,'#25323f',18)}`);
  }
  function sites(f){
   const pos={東:[216,98],西:[64,98],北:[140,22]};
@@ -207,8 +208,14 @@ const exhibit = (() => {
   if(a.picture?.boats)return coast(a.picture);
   if(!c.facts)return '';
   switch(id+'/'+k){
-   case 'buns/till':return chip(f.ticket+' 號單')+' '+chip('$'+f.price*f.quantity);
-   case 'buns/bag':return chip(f.ticket+' 號單');
+   case 'buns/till':return chip(f.ticket+' 號單')+' '+chip(f.quantity+' × $'+f.price+' = $'+f.price*f.quantity);
+   case 'buns/bag':return chip(f.ticket+' 號單')+' '+chip('應裝 '+(f.quantity-f.reserved)+' ／ 實裝 '+(f.quantity-f.reserved));
+   case 'buns/book':return chip(f.times[1])+' '+chip(f.customer+' · 寄存 '+f.reserved);
+   case 'bloom/phone':return table(['時間','通話摘要'],[[f.hold,'老師嗰束 · 暫停'],[f.send,f.pink+' · 照送']]);
+   case 'court/bell':return chip('簽到限時 '+f.times[2])+' '+chip('簽齊後只限本人退枱');
+   case 'court/phone':return chip(f.cancelled+'會籍 · '+f.times[2])+' '+chip('人面認證 ✓ 手動退枱');
+   case 'kite/radio':return table(f.sites.map(v=>v+'架'),[f.names]);
+   case 'kite/laptop':return table(f.times.slice(1),[['箭咀指'+f.wind,'過圓心','落地']]);
    case 'bus/clock':return dial(f.clock);
    case 'bus/cam':return shelf(f);
    case 'bus/phone':return chip('A')+' '+chip(f.phone);
@@ -224,13 +231,18 @@ const exhibit = (() => {
    case 'tape/ticket':
     return `<div class="fac-store">${esc(c.location)}${chip(f.code)}</div>`;
    case 'tape/keys':
-    return `<div class="fac-stamps">${rows(f.stamps,(stamp,i)=>`<div>${esc(name(i))}<span>${esc(({方:'■',星:'★',半月:'◖'})[stamp]||stamp)}</span></div>`)}</div>`;
+    return `<small>腕匙印記對照 · 樣本無晶片</small><div class="fac-stamps">${rows(f.stamps,(stamp,i)=>`<div>${esc(name(i))}<span>${esc(({方:'■',星:'★',半月:'◖'})[stamp]||stamp)}</span></div>`)}</div>`;
    case 'school/splice':return clockClips(f);
    case 'school/score':return table(['組別分項','草稿'],[[f.points.join('＋'),f.draft]]);
    case 'school/video':return chip(f.camera)+' '+chip(f.played);
    case 'tea/cam':return teaCamera(f);
    case 'tea/phone':
-    return table(c.people.map(p=>p.name),[f.wrists.map(side=>side+'腕')]);
+    return plate(`<rect width="280" height="138" fill="#1e3743"/>
+     ${rows(f.wrists,(side,i)=>`<g transform="translate(${50+90*i} 0)">
+       <path d="M-23 12v55M23 12v55" stroke="#e3b796" stroke-width="17"/>
+       <rect x="${side==='右'?-33:13}" y="30" width="20" height="13" fill="${f.band}" stroke="#bddfff"/>
+       ${line(0,88,name(i)+' · '+side,'#fff',14)}</g>`)}
+     ${line(140,120,f.photo+' 正面示意 · 按本人左右','#f7cb82')}`)+chip(f.open+' 東叔拆「'+f.cash+'」');
    case 'tea/jar':
     return `<div class="fac-redpackets">${rows([f.cash,f.gift],label=>`<span>${esc(label)}</span>`)}</div>`;
    case 'cinema/edge':return ticketEdge(f);
@@ -272,7 +284,14 @@ const exhibit = (() => {
   const a=c?.items[k];
   if(!a)return '';
   const style=category(a);
-  const art=closeup(id,k,a,c);
+  let art=closeup(id,k,a,c);
+  if(!artOnly&&id==='bus'&&k==='cam'){
+    const empty=plate(`<rect width="280" height="138" fill="#28434a"/>
+      <path d="M0 43H280M0 95H280" stroke="#8a9e9d" stroke-width="11"/>
+      <path d="M0 95L25 123H255L280 95" stroke="#677f86" stroke-width="4" fill="none"/>
+      ${line(20,24,'REC','#ff9487',15,'start')}${line(261,24,c.facts.arrived,'#e8e2d0',16,'end')}`);
+    art=empty+art;
+  }
   if(artOnly)return art;
   const modifier=id==='tea'&&k==='cam'?' fac-cctv':id==='tape'&&k==='notes'?' fac-slips':'';
   const notch=id==='tape'&&k==='ticket'&&c.facts?.stamps[2]==='半月'?' fac-notch':'';

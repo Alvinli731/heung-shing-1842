@@ -94,7 +94,7 @@ textarea{width:100%;padding:12px;border-radius:6px;background:#0e171d;font:inher
 .lesson{font-size:15px;margin:20px auto 0;padding:14px 20px;color:#f5d19c;border-left:2px solid currentColor;background:#1a1d21}
 .stopVoice{margin-left:auto;color:var(--gold);padding:0 12px}
 .dialogbar .stopVoice+.x{margin-left:8px}
-.fac-cctv.flipped svg{transform:scaleX(-1)}
+.fac-cctv.flipped .reflection{transform:translateX(367px) scaleX(-1)}
 .compare{display:flex;border:1px solid currentColor;font-size:14px;padding:6px 16px;margin:10px auto 16px;border-radius:6px}
 .links .sub[aria-pressed=true]:hover,.choices .sub[aria-pressed=true]:hover,.tag.chosen:hover{color:#17191c}
 .hit{min-height:44px;min-width:44px}

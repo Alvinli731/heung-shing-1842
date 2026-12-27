@@ -32,7 +32,7 @@ function zoomControl(){
 function detail(k,expand=false){
  const a=game.items[k];
  const diagram=exhibit(id,k);
- const controls=id==='tea'&&k==='cam'?btn('compare','左右翻轉畫面','compare','aria-pressed="false"'):
+ const controls=id==='tea'&&k==='cam'?btn('compare','只翻轉鏡中倒影','compare','aria-pressed="false"'):
   id==='light'&&k==='spot'?btn('sample',icon('volume')+'重播綵排鼓聲','compare'):'';
 
  return `<div class="item">${zoomControl()}${diagram}${controls}${a.extra?`<details ${expand?'open':''}><summary>仔細查閱</summary><p>${a.extra}</p></details>`:''}</div>`;

@@ -301,7 +301,7 @@ document.addEventListener('click',e=>{
       const art=b.previousElementSibling;
       const flipped=art.classList.toggle('flipped');
       b.setAttribute('aria-pressed',flipped);
-      b.textContent=flipped?'還原閉路電視原圖':'左右翻轉畫面';break;
+      b.textContent=flipped?'還原閉路電視原圖':'只翻轉鏡中倒影';break;
     }
     case 'sample':speak(['drum']);break;
     case 'listen':speak(k==='intro'?openingAudio:voices[k]?[k]:[k+'1',k+'2']);break;
