@@ -32,7 +32,7 @@ function zoomControl(){
 function detail(k,expand=false){
  const a=game.items[k];
  const diagram=exhibit(id,k);
- const controls=id==='press'&&k==='route'?pressPlayer():id==='tea'&&k==='cam'?btn('compare','只翻轉鏡中倒影','compare','aria-pressed="false"'):
+ const controls=world[id].edition===28?experiment(k):id==='press'&&k==='route'?pressPlayer():id==='tea'&&k==='cam'?btn('compare','只翻轉鏡中倒影','compare','aria-pressed="false"'):
   id==='light'&&k==='spot'?btn('sample',icon('volume')+'重播綵排鼓聲','compare'):'';
 
  return `<div class="item">${zoomControl()}${diagram}${controls}${a.extra?`<details ${expand?'open':''}><summary>仔細查閱</summary><p>${a.extra}</p>${id==='school'&&k==='splice'?'<small>群組附件 · 裁剪範圍示意</small><div class="fac-art"><div class="art-window">'+fieldPlate(id,'excerpt',game)+'</div></div>':''}</details>`:''}</div>`;

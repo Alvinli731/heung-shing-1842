@@ -26,6 +26,11 @@ function fieldPlate(id,k,c,frame){
  const face=(x,y,col,w=40)=>evidenceFace(id,col,x-w/2,y,w);
  const arrow=(x,y)=>line(`M${x-8} ${y}h16l-6 -6m6 6-6 6`,gold,2.5);
  const scaleAt=(x,y,z,g)=>`<g transform="translate(${x} ${y}) scale(${z})">${g}</g>`;
+ const custom={neon:cityPlate,station:cityPlate,pool:tidalPlate,bakery:tidalPlate,barber:barberPlate}[id];
+ if(custom){
+  const graphic=custom(id,k,c,{f,ink,gold,blue,red,cream,mint,rect,dot,line,t,each,name,panel,cards,three,face,arrow,scaleAt,frame});
+  return `<svg viewBox="0 0 280 138" aria-hidden="true">${rect(0,0,280,138,ink)}${graphic}</svg>`;
+ }
  // Both cameras face the same wall. Only the photo resolves identities.
  const pressBench=(photo,frame)=>{
   const brass='#edbc74',wood='#80503b',pane='#89c7cd';

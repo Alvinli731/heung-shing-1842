@@ -123,7 +123,7 @@ function observeCovers(root){
 }
 function fileRow(k,action){
  const w=world[k],a=read(k);
- return btn(action+' '+k,`<span class="cover" data-cover="${k}" aria-hidden="true"></span><span class="filecopy"><small>${w.district} · ${cases[k].location}</small>
+ return btn(action+' '+k,`<span class="cover" data-cover="${k}" aria-hidden="true"></span><span class="filecopy"><small>${w.edition===28?'新案 · ':''}${w.district} · ${cases[k].location}</small>
  <strong>${cases[k].title}</strong>${difficulty(k)}
  <small>${isActive(k)?status(k):a.record?`已破案　·　最佳 ${a.record.grade}`:!unlocked(k)?'待解鎖':w.skill||'未調查'}</small></span>
  ${icon(!unlocked(k)?'lock':a.record&&!isActive(k)?'check':'right')}`,phase(k));
@@ -135,7 +135,7 @@ const filterDefs=[
  ['time','時間',[['5','5 分鐘內'],['15','6–15 分鐘'],['30','16 分鐘以上']],k=>{
    const n=Number(duration(k).match(/\d+/g).at(-1));return n<=5?'5':n<=15?'15':'30';
  }],
- ['status','進度',[['fresh','未調查'],['active','調查中'],['done','已破案'],['locked','待解鎖']],k=>unlocked(k)?phase(k):'locked']
+ ['status','進度',[['new28','五宗新案'],['fresh','未調查'],['active','調查中'],['done','已破案'],['locked','待解鎖']],k=>unlocked(k)?phase(k):'locked']
 ];
 let filters={},indexScroll=0;
 function files(back=false){
@@ -148,7 +148,7 @@ function files(back=false){
  function results(){
   const query=filters.filename?.trim()||'';
   const found=filesByZone.filter(k=>[cases[k].title,world[k].district,cases[k].location].some(t=>t.includes(query))&&
-   filterDefs.every(([key,,,field])=>!filters[key]||field(k)===filters[key]||key==='status'&&filters[key]==='done'&&isDone(k)));
+   filterDefs.every(([key,,,field])=>!filters[key]||field(k)===filters[key]||key==='status'&&(filters[key]==='done'&&isDone(k)||filters[key]==='new28'&&world[k].edition===28)));
   $('#resultcount').textContent=`符合條件　${found.length} / ${ids.length} 宗`;
   $('#allfiles').innerHTML=join(found,k=>fileRow(k,'file'))||'<p>搵唔到符合條件嘅委託，試吓放寬篩選。</p>';
   observeCovers(modal);

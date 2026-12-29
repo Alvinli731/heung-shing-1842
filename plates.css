@@ -25,3 +25,18 @@
 .paper-nav{display:grid;grid-template-columns:auto 1fr auto;align-items:center;margin:7px 0 0}
 .paper-nav output{font-size:14px;line-height:1.5;text-wrap:balance}
 .paper-run .paper-nav button{color:#ffe3af;border-color:#eec88a96;background:#19232c;padding:6px 8px;min-width:46px;min-height:44px}
+
+/* Evidence experiments. Keep every control comfortably within a phone sheet. */
+.bench .paper-nav{display:flex;gap:5px}
+.bench .paper-nav button{flex:1;padding:5px 2px;font-size:14px}
+.bench .paper-shot{font-size:15px;line-height:1.6;font-variant-numeric:tabular-nums}
+.bench .paper-shot output{display:block;color:#ffdf97;font-size:14px}
+.bench .paper-shot svg{max-width:310px;margin:auto}
+.bench-read{position:absolute;clip-path:inset(50%);height:1px;width:1px;overflow:hidden}
+.bench .compare-row{display:grid;grid-template-columns:3em 1fr;align-items:center;margin:4px;background:#244857;min-height:38px}
+.compare-row b{color:#99e7d4}
+.compare-row span{text-align:left;padding:5px;overflow-wrap:anywhere}
+.fold-test{display:flex;justify-content:center;gap:2px;margin:8px 0}
+.fold-test div{width:18%;max-width:50px;font-size:18px;display:grid;grid-template-rows:1fr 1fr;gap:2px}
+.fold-test span:not(:empty){background:#98e3d4;color:#183544}
+.fold-test b{background:#ffefcd;color:#183544}
