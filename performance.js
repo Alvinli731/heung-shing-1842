@@ -58,7 +58,7 @@ function soundButton(){
 function sound(){
  show('音效設定',`<div class="settings">
  ${join([['music','氣氛音樂'],['voice','廣東話配音']],([x,t])=>`<label>${t}<output>${prefs[x]}%</output><input id="${x}Level" type="range" min="0" max="100" value="${prefs[x]}"></label>`)}
- <p class="muted">《尾班車之後》備有五把 AI 廣東話聲線試聽版。燈會案有綵排鼓聲，《少咗一個菠蘿包》部分口供同偵探對白已加廣東話配音，其他段落保留原有字幕。音樂同語音可以分開關閉。</p>
+ <p class="muted">《尾班車之後》備有五把 AI 廣東話聲線試聽版。燈會案有綵排鼓聲，《少咗一個菠蘿包》部分口供同偵探對白已加廣東話配音，其他段落保留原有字幕。歡迎試聽並回報發音問題。音樂同語音可以分開關閉。</p>
  <div class="actions">${btn('mute',prefs.music||prefs.voice?'全部靜音':'恢復音效','sub')}${btn('close','完成','primary')}</div></div>`);
  for(const key of ['voice','music']){
   const input=$('#'+key+'Level');
