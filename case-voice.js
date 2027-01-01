@@ -11,12 +11,22 @@ const caseAudio=Object.freeze({
   "buns.statement.1.0": {
     "subtitle": "部機叫我入幾多個落袋，我就入幾多個。",
     "src": "audio/case/buns.statement.1.0.wav"
+  },
+  "buns.statement.2.0": {
+    "subtitle": "我係畀咗六個嘅錢。張單你哋睇吖。",
+    "src": "audio/case/buns.statement.2.0.wav"
+  },
+  "buns.partner.f": {
+    "subtitle": "試吓跟住同一張單，由畀錢睇到出袋。",
+    "src": "audio/case/buns.partner.f.wav"
   }
 });
 function caseVoiceText(slot){
  if(id!=='buns'||!game)return null;
  if(slot==='partner.m')return world.buns.pair[0];
  if(slot==='statement.1.0')return game.people[1].lines[0];
+ if(slot==='statement.2.0')return game.people[2].lines[0];
+ if(slot==='partner.f')return world.buns.pair[1];
  if(slot==='win.m')return world.buns.win[0];
  return null;
 }
