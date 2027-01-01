@@ -96,7 +96,7 @@ function notes(mode='items'){
   <h3>${game.people[who].name} · 口供</h3>
   ${join(lines(who),([ref,line,tag])=>{
    const audio=id==='tape'?(challenge(ref.split(':')[0])?.audio||tapeCast[who]+(+ref.split(':')[1]+1)):null;
-   return `<div class="statement"><small>${tag}</small><p>${line}</p>${audio?btn('listen '+audio,icon('volume'),'hear','aria-label="重聽口供"'):''}</div>`;
+   return `<div class="statement"><small>${tag}</small><p>${line}</p>${audio?btn('listen '+audio,icon('volume'),'hear','aria-label="重聽口供"'):caseVoiceButton('statement.'+ref.replace(':','.'),line)}</div>`;
   })}
   ${!pending().length&&s.found.length===Object.keys(game.items).length?`<h3>時間線</h3><p>${game.timeline[who]}</p>`:''}
   <h3>連結證物</h3><p>撳一下記低你認為同佢有關嘅證物，再撳解除。</p>

@@ -29,7 +29,7 @@ function mix(interaction=false){
 }
 function stopVoice(){
  document.querySelector('dialog .stopVoice')?.remove();
- serial++;talking=false;voice.onended=voice.onerror=null;voice.pause();
+ serial++;talking=false;voice.onended=voice.onerror=null;voice.pause();updateCaseVoiceButtons();
  const panel=document.querySelector('#talk');
  panel.hidden=true;panel.innerHTML='';mix();
 }
@@ -58,7 +58,7 @@ function soundButton(){
 function sound(){
  show('音效設定',`<div class="settings">
  ${join([['music','氣氛音樂'],['voice','廣東話配音']],([x,t])=>`<label>${t}<output>${prefs[x]}%</output><input id="${x}Level" type="range" min="0" max="100" value="${prefs[x]}"></label>`)}
- <p class="muted">《尾班車之後》備有五把 AI 廣東話聲線試聽版。燈會案有綵排鼓聲，其他案件以字幕演出。音樂同語音可以分開關閉。</p>
+ <p class="muted">《尾班車之後》備有五把 AI 廣東話聲線試聽版。燈會案有綵排鼓聲，《少咗一個菠蘿包》部分口供同偵探對白已加廣東話配音，其他段落保留原有字幕。音樂同語音可以分開關閉。</p>
  <div class="actions">${btn('mute',prefs.music||prefs.voice?'全部靜音':'恢復音效','sub')}${btn('close','完成','primary')}</div></div>`);
  for(const key of ['voice','music']){
   const input=$('#'+key+'Level');
@@ -87,7 +87,7 @@ function reveal(){
  const r=s.record.role||prefs.role,frame=s.step-1;
  const caption=id==='tape'?voices[r+'Win']:world[id].win?world[id].win[r==='m'?0:1]:r==='m'?'每一句口供都對得上。落手嗰個，就係你！':'時間同證據都吻合。你仲想點解釋？';
  const skip=btn('skip','直接睇結局','clear');
- if(s.step===0)return `<section class="cutin"><div class="comic"><img width="1672" height="941" alt="${staff[r][0]}指證" src="${assets.accuse(r)}"><div class="rays"></div><strong>${caption}</strong></div><div class="actions">${skip}${btn('frame','重現真相'+icon('next'),'primary')}</div></section>`;
+ if(s.step===0)return `<section class="cutin"><div class="comic"><img width="1672" height="941" alt="${staff[r][0]}指證" src="${assets.accuse(r)}"><div class="rays"></div><strong>${caption}</strong></div><div class="actions">${caseVoiceButton('win.'+r,caption)}${skip}${btn('frame','重現真相'+icon('next'),'primary')}</div></section>`;
  if(frame<game.reveal.length){
   const [title,body]=game.reveal[frame],item=world[id].frames[frame];
   const diagram=exhibit(id,item,true);

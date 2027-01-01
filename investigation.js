@@ -94,8 +94,8 @@ function person(i){
 function opening(){
  const r=partner(),v=id==='tape';
  return `<section class="banner">${cover(id)}<div class="map">${icon('pin')}${game.location} · ${game.room}</div><h1>${game.title}</h1><p>${game.intro}</p></section>
- <div class="partner">${portrait(r)}<div><small>${staff[r][0]}　·　${staff[r][1]}</small><p>${v?voices[r+'Intro']:world[id].pair[r==='m'?0:1]}</p></div>${v?btn('listen intro',icon('volume')+'聽口供','listen'):''}</div>
- <div class="witnesses">${join(game.people,(p,i)=>`<section class="panel"><h3>${person(i)}${v?btn('listen '+tapeCast[i],icon('volume'),'hear',`aria-label="重聽${p.name}口供"`):''}</h3>${join(p.lines,line=>`<p>「${line}」</p>`)}</section>`)}</div>
+ <div class="partner">${portrait(r)}<div><small>${staff[r][0]}　·　${staff[r][1]}</small><p>${v?voices[r+'Intro']:world[id].pair[r==='m'?0:1]}</p></div>${v?btn('listen intro',icon('volume')+'聽口供','listen'):caseVoiceButton('partner.'+r,world[id].pair[r==='m'?0:1])}</div>
+ <div class="witnesses">${join(game.people,(p,i)=>`<section class="panel"><h3>${person(i)}${v?btn('listen '+tapeCast[i],icon('volume'),'hear',`aria-label="重聽${p.name}口供"`):''}</h3>${join(p.lines,(line,j)=>`<p>「${line}」${caseVoiceButton('statement.'+i+'.'+j,line)}</p>`)}</section>`)}</div>
  ${world[id].skill?'<div class="lesson">入門練習　·　'+world[id].skill+'　｜　揀一句口供，用一件證物指出矛盾。結案要兩件，證明邊個做過。</div>':v?'<div class="lesson">案件提示　·　先撳三道櫃門，再去收銀枱。返試音室揀一句原話，睇清楚要一件定兩件。只有便條受真假規則限制。</div>':''}
  <div class="actions">${btn('tab search','出發搜證'+icon('next'),'primary')}</div>`;
 }
@@ -128,7 +128,7 @@ function room(){
     <div class="progress">證物 ${s.found.length} / ${Object.keys(game.items).length}　·　關鍵口供　${game.required.length-pending().length} / ${game.required.length}　·　${pending().length?game.need:'關鍵口供已齊。'}</div>
     ${choosePeople('who',s.who)}
     <section class="panel quotes"><h2>${p.name}嘅口供</h2>
-    ${join(lines(s.who),([ref,line,source])=>btn('ask '+ref,`<span><small>${source} · ${needed(ref)===1?'要一件':'要兩件'}${s.log.some(q=>q.ref===ref&&q.success)?' · 已核對':s.log.some(q=>q.ref===ref)?' · 問過':''}</small>「${line}」</span>${icon('right')}`,'quote'))}</section>
+    ${join(lines(s.who),([ref,line,source])=>btn('ask '+ref,`<span><small>${source} · ${needed(ref)===1?'要一件':'要兩件'}${s.log.some(q=>q.ref===ref&&q.success)?' · 已核對':s.log.some(q=>q.ref===ref)?' · 問過':''}</small>「${line}」</span>${icon('right')}`,'quote')+caseVoiceButton('statement.'+ref.replace(':','.'),line))}</section>
     <div class="actions">${btn('tab search',icon('search')+'去搜證','sub')}${btn('tab report','整理推理'+icon('next'),'sub')}</div>`;
 }
 function dialogue(ch){
@@ -340,6 +340,7 @@ document.addEventListener('click',e=>{
       b.textContent=flipped?'還原倒影':'只翻轉鏡中倒影';break;
     }
     case 'sample':speak(['drum']);break;
+    case 'casevoice':speakCaseVoice(k);break;
     case 'listen':speak(k==='intro'?openingAudio:voices[k]?[k]:[k+'1',k+'2']);break;
     case 'stop':stopVoice();break;
     case 'mute':setMute();break;
